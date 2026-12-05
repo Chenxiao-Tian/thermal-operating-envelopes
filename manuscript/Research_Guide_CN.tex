@@ -1,0 +1,174 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,unicode-math,amsmath,amsthm,booktabs,longtable,array,graphicx}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{DejaVu Sans Mono}[Scale=MatchLowercase]
+\setmathfont{Latin Modern Math}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[margin=22mm,headheight=15pt]{geometry}
+\usepackage{xcolor,enumitem,fancyhdr,hyperref,caption,float}
+\definecolor{navy}{HTML}{17324D}
+\definecolor{teal}{HTML}{087F8C}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=navy,pdftitle={有限元热功率可行域研究：中文解读与元提示词}}
+\captionsetup{font=small,labelfont=bf}
+\renewcommand{\figurename}{图}
+\graphicspath{{../figures/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+\linespread{1.22}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=20pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small 有限元热功率可行域研究}
+\fancyhead[R]{\small 中文解读与元提示词}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\figcn}[2]{\begin{figure}[H]\centering\includegraphics[width=\linewidth]{#1}\caption{#2}\end{figure}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries 有限元热功率可行域研究\par}
+\vspace{6pt}
+{\large 选题判断、实际结果、论文解读与可复用元提示词\par}
+\vspace{8pt}
+{\small 2026 年 12 月 5 日\par}
+\end{center}
+
+\section{已经完成的成果与选题}
+
+本次已完成英文研究初稿、10 组专业科研图、完整有限元求解代码、原始数据和独立验证。正文研究的主题是：\textbf{在多个独立热源同时工作时，如何用有误差界支持的有限元计算，确定满足局部平均温度约束的功率组合，并据此安排网格细化。}
+
+英文题目为：\emph{Residual-Gram output bounds for adaptive finite-element thermal operating envelopes}。副标题明确限定为多个热源下的区域平均温度约束。中文可以译为：\textbf{保留残差相关性的有限元热功率可行域计算与自适应网格方法。}
+
+这是一份带真实计算和推导的研究初稿。当前证据支持“同一批有限元结果可以产生更紧的功率约束”，但尚不能证明提出的细化策略全面优于成熟多目标方法。这个区别直接影响论文的创新定位，已在正文中保留。
+
+\section{为什么选择这个问题}
+
+通常的热传导有限元分析回答：给定功率后，结构各处的温度是多少。工程设计还需要回答另一类问题：两个芯片、加热单元或功率模块同时运行时，功率能如何分配，哪些组合会触及温度限制？如果网格还不够细，计算结果与温度限值很接近时，能否给出明确的“仍无法判定”区域？
+
+这里把研究对象从一张温度云图推进到\textbf{带离散误差控制的功率可行域}。这个对象可以用于功率分配、设计筛选和后续优化，而且同一套离线有限元计算能够被多个功率查询复用。
+
+目标期刊选择 \emph{Finite Elements in Analysis and Design}。Elsevier 的官方范围强调数值方法、数学基础、实现和具有挑战性的工程应用，并指出将既有有限元技术直接套用到广泛研究的问题上通常不足以形成合适的投稿。因此，本稿必须以方法和误差控制为主线，而不能仅靠热传导场景和漂亮云图支撑创新。参考：\href{https://shop.elsevier.com/journals/finite-elements-in-analysis-and-design/0168-874X}{期刊官方范围}。
+
+\figcn{Figure_01_Model.pdf}{研究模型：四边保持基准温度的薄板、可调功率热源、有限面积温度传感区域和高导热通道。所有参数均采用无量纲形式；这是一项工程代表算例。}
+
+\section{真正增加了什么，哪些基础已有研究}
+
+\begin{longtable}{p{0.25\linewidth}p{0.67\linewidth}}
+\toprule 内容 & 本稿中的定位\\\midrule\endhead
+原始问题与伴随问题 & 成熟方法。用伴随问题把温度观测量的误差与数值残差联系起来。\\
+平衡通量与输出上下界 & 成熟理论。本稿明确引用 Ainsworth--Rankin、Mozolevski--Prudhomme、Parés 等研究。\\
+残差 Gram 矩阵 & 离线误差压缩已有先例；本稿保留跨热源内积，并分析其功率域解释和源基底变换不变性。\\
+功率可行域的内外近似 & 本稿将误差界写成可以直接查询的功率约束，给出二阶锥内域、外包集合和径向容量区间。\\
+面积导向细化 & 本稿提出的算法构件：根据未判定功率区域对局部误差的灵敏度分配网格。当前是可解释的启发式，尚无最优性证明。\\
+实证结果 & 在相同网格和离散场上比较完整 Gram 误差界与逐项相加界，隔离新增构件的真实作用；同时保留细化策略无明显优势的结果。\\\bottomrule
+\end{longtable}
+
+最稳妥的创新表述是：\textbf{“提出并验证一种保留跨热源残差相互关系的有限元功率域计算方法，把连续载荷空间中的输出误差界转化为设计可行域，并用该可行域的边界不确定性指导细化。”}
+
+目前不宜将其写成“首次提出误差认证”“首次得到安全域”或“全新有限元理论”。已有研究分别覆盖了这些基础组成部分。若要把论文进一步提升为创新性很强的投稿，需要在局部重构效率、真实工程边界条件或自适应收敛理论中形成更明显的新增结果。
+
+\section{用一个公式理解核心方法}
+
+令 $p=(p_1,\ldots,p_q)$ 为热源功率。$C_m p$ 是第 $m$ 个平均温度输出的修正预测，$G$ 保存不同热源残差之间的内积，$\eta_m$ 是该输出对应的伴随误差估计量。得到
+\[
+\left|J_m(u(p))-C_m p\right|
+\le \frac{\eta_m}{2}\sqrt{p^{\mathsf T}Gp}.
+\]
+
+右边是对该功率组合的误差半径。若把每个热源的误差逐项相加，会用
+\[
+\frac{\eta_m}{2}\sum_i p_i\sqrt{G_{ii}}
+\]
+代替它。三角不等式保证：对非负功率，后一种半径不小于前一种。完整矩阵保留了误差场的方向关系，因此组合载荷可以得到更紧的界。这里的“相关性”是确定性的内积关系，不是统计相关系数。
+
+如果某个功率组合满足所有传感器的“预测值＋误差半径”都不超过温度限值，就属于计算上可接受的内域；如果至少一项“预测值－误差半径”已经超过限值，就能判定它违反模型约束；两者之间是未判定带。
+
+\figcn{Figure_04_Operating_Envelopes.pdf}{功率域的阅读方式。横纵轴分别是两个热源的功率；绿色是模型约束下有误差界支持的内域，浅橙色是当前网格尚不能明确分类的区域。随着网格细化，不确定带逐步缩窄。虚线是较细有限元参考，仍属于数值近似。}
+
+\section{已经实际运行的计算与结果}
+
+\subsection{验证范围}
+
+主实验包含导热率对比 1、10、100，比较均匀细化、能量导向、多目标导向和本稿的功率域导向四种策略，共有 \textbf{89 个主要网格算例}。初始网格有 512 个三角形和 225 个自由 P1 未知量。所有主要策略都达到设定的 0.5\% 相对不确定带面积阈值。
+
+独立检查包括：线性调和函数补丁试验，制造解的二阶 $L^2$ 与一阶能量误差收敛，均值精确为 $1/12$ 的混合边界算例，以及均匀材料情形下的独立双正弦级数解。2048×2048 模态截断时，每个响应系数的计算截断上界小于 $2.445\times10^{-9}$。系数误差盒的四个顶点均落在有限元输出椭球内，最大归一化二次型为 0.072846，小于 1。
+
+\subsection{可以写进摘要的定量发现}
+
+\begin{longtable}{p{0.35\linewidth}p{0.57\linewidth}}
+\toprule 对照 & 实际观察\\\midrule\endhead
+两热源，最终均匀网格 & 导热率对比 1、10、100 时，完整 Gram 方法分别使未判定带面积缩小 20.51\%、22.67\%、22.53\%。\\
+两热源，全部 89 条记录 & 相同离散场下的面积缩减范围为 19.94\%--24.06\%。不得把最终网格统计误写成全部算例范围。\\
+四热源，2,052 个方向 & 在 64×64 网格上，误差半径的中位比值为 0.616556，即中位缩减 38.34\%；容量区间宽度的中位比值约为 0.616502。\\
+第二热源位置移动 & 在 64×64 网格上，未判定带面积缩小 19.46\%，显示该现象不只出现在原始热源位置。\\
+功率域细化与多目标细化 & 异质材料情形表现接近。均匀材料情形下，多目标策略先达到目标，说明本稿策略没有全面优势。\\\bottomrule
+\end{longtable}
+
+这些百分比度量的是\textbf{数值误差造成的不确定范围缩减}，不是实际设备的散热能力提高，也不是精确物理安全区域扩大。两个误差界计算的是同一个 PDE，同一个工程模型和同一个真实可行域。
+
+\figcn{Figure_06_Convergence.pdf}{四种细化策略的真实收敛曲线。纵轴是未判定带面积与内域面积之比。三组材料参数均展示完整过程；均匀材料情形中不利于新策略的结果也保留在图中。}
+
+\figcn{Figure_08_Four_Source_Study.pdf}{四热源补充实验。四个单热源方向与 2,048 个固定随机种子的单纯形方向一起构成 2,052 个测试方向；中位误差半径缩减约 38.34\%。该统计不代表某个真实设备的运行概率分布。}
+
+\section{10 组配图如何支撑论文}
+
+图组全部来自程序绘制的模型示意或实际计算数组，另有可编辑的 PDF/SVG 矢量输出及 PNG 预览。温度场的网格着色以高分辨率图像嵌入，坐标、文字、曲线和其他图表保留矢量形式。
+
+\begin{enumerate}
+\item 模型图：定义热源、传感区域、导热通道和边界条件。
+\item 温度场：展示单位热源响应与线性叠加。
+\item 残差相互关系：解释完整 Gram 半径为何比逐项相加更紧。
+\item 功率可行域：展示可接受区、未判定区及其收缩。
+\item 网格图：展示实际细化的位置和不同策略的相似性。
+\item 收敛图：公平比较四种策略，保留不利结果。
+\item 消融图：同一离散场隔离完整 Gram 矩阵的作用。
+\item 四热源图：检查方法能否超越两个参数的可视化特例。
+\item 验证图：独立制造解与精确均值验证。
+\item 达标代价图：同时给出首次达标的自由度和实际误差，避免掩盖均匀细化过度达到阈值的情况。
+\end{enumerate}
+
+\section{论文成熟度与投稿判断}
+
+\textbf{已经具备：}完整控制方程、弱形式、P1/RT$_0$ 离散、系数椭球与集合包含证明、条件性收敛推导、可复现算法、基线和消融、专业图组，以及 14 条已核查的研究文献。所有数字均有原始数据对应。
+
+\textbf{当前证据边界：}工程部分是二维理想化散热板；平均温度界不能代替全域最高温度界；导热系数和几何在每个离线模型中固定；材料参数的三个对比值并不构成连续材料参数认证。代码采用普通双精度，没有把舍入误差包成向外舍入的严格机器区间。
+
+\textbf{创新性判断：}目前最扎实的是同一计算结果上更紧的多载荷误差域和可查询的功率域。该贡献有研究价值，但由既有误差理论推导出的部分较多，单靠这些代数性质未必足以满足严格审稿人的强创新要求。新的网格策略还需要更有区分力的证据。因此，应把这份材料称为\textbf{可复现的方法研究初稿}，而非已经完成工业验证的成稿或可保证录用的论文。
+
+进一步提升投稿竞争力，优先做以下工作：
+\begin{enumerate}
+\item \textbf{增强工程代表性。}增加含接触热阻、对流边界或三维封装的独立算例，明确模型简化的影响；相应边界条件必须进入误差分析。
+\item \textbf{形成更强的方法贡献。}把全局通量重构改为可局部更新的重构，并研究如何按功率域误差预算分配局部求解精度；完整统计端到端计算量。
+\item \textbf{增强基线。}比较经过合理调参的多目标方法和不同输出分布，检查稀疏活动约束、大量热源及近相关源基底下的表现。
+\item \textbf{补强理论或严格计算。}建立当前标记策略的收敛性质，或增加经验证的线性代数与积分误差处理，使数学保证落实到机器精度层面。
+\end{enumerate}
+
+稿件中已说明 ChatGPT 在研究构思、推导草拟、代码、核查与写作中的辅助范围。正式投稿前，实际作者需要完成独立复核并承担最终内容责任；本次稿件没有代替作者声称已完成该步骤。
+
+这些属于下一阶段研究，不在本次结果中冒充已完成。相较于增加未经验证的复杂模块，把上述一至两项做扎实更有助于提高论文的实际质量。
+
+\section{便于向合作方说明的一段话}
+
+这篇研究围绕多热源散热结构的有限元误差控制展开。我们关注的对象是满足多个局部平均温度约束的功率组合。方法利用平衡通量和伴随问题，在已有误差理论基础上保留不同热源残差之间的相互关系，构造可查询的功率内域与边界不确定带。目前已完成二维模型、89 个主要网格算例和四热源补充验证，同一离散场下的不确定带可缩小约两成，四热源误差半径的中位数缩小约 38\%。自适应部分与传统多目标方法表现接近，后续重点是加强工程算例和重构效率。目标期刊为 Finite Elements in Analysis and Design，当前为可复现研究初稿。
+
+\section{关键原始文献入口}
+
+\begingroup\small\linespread{1.05}\selectfont
+\begin{enumerate}[itemsep=1pt,parsep=0pt,topsep=3pt]
+\item Ainsworth 与 Rankin，2012：\href{https://doi.org/10.1002/nme.3276}{有限元观测量的可计算保证界}。
+\item Parés 等，2021：\href{https://doi.org/10.1016/j.cma.2021.114088}{势函数与平衡通量重构的目标导向上下界}。
+\item Yano，2016：\href{https://doi.org/10.1051/m2an/2015039}{连续问题认证及有限元与降阶基的联合细化}。
+\item Casenave、Ern 与 Lelièvre，2014：\href{https://doi.org/10.1051/m2an/2013097}{离线在线误差界与舍入稳定性}。
+\item Endtmayer、Langer 与 Wick，2019：\href{https://doi.org/10.1515/jnma-2018-0038}{多目标误差估计}。
+\item Mell、Rey 与 Schoefs，2023：\href{https://doi.org/10.1016/j.strusafe.2023.102321}{利用离散误差估计构建安全与失效分类}。
+\end{enumerate}
+\endgroup
+
+\clearpage
+\section*{附录：本次实际执行的完整元提示词}
+\addcontentsline{toc}{section}{附录：完整元提示词}
+以下内容也以独立 Markdown 文件提供，可直接复用、修改或继续执行。
+\input{Meta_Prompt_Body.tex}
+\end{document}

@@ -1,0 +1,26 @@
+{
+  "training_seed": 20261205,
+  "test_seed": 20261206,
+  "signed_audit_seed": 20261207,
+  "q2_train_angles": 65,
+  "q2_test_angles": 1025,
+  "q8_train_per_alpha": 128,
+  "q8_test_per_alpha": 2048,
+  "dirichlet_alphas": [
+    0.2,
+    1.0,
+    5.0
+  ],
+  "field_normalization": "Energy greedy maximizes Jacobi residual norm squared / initial full-defect norm squared, over ALL primal and dual fields.",
+  "width_greedy": "Largest output interval width divided by its temperature limit; selects plus/minus balanced residual with largest Jacobi norm proxy.",
+  "capacity_greedy": "Ranks active radial endpoints by Jacobi proxy for guaranteed endpoint improvement times t/(endpoint^2*initial_inner_capacity).",
+  "timing": "Each strategy pays interpolation and its own factorization. Measured strategy time includes test metrics and audits; algorithm_seconds_excluding_evaluation_and_audits removes separately measured evaluation and audit costs. Coarse solve and fine assembly are listed separately. All-field oracle and flux refresh are additional comparisons, never used by selection. Attempted RHS solves include rejected exhaustion attempts.",
+  "algebra": "S_new=S_old\u2212bb^T; C_new=C_old+0.5*b_dual*b_primal^T. Original equilibrated fluxes retained throughout Ritz steps.",
+  "scope": "Finite training directions choose modes; nesting theorem holds for ALL real load vectors. q8 random test mixtures use a distinct seed, while pure-source axes are intentionally common. q2 evaluation uses a denser grid containing training angles. Test statistics are finite-sample workload results, not probability guarantees or q-dimensional volumes.",
+  "precision": "Ordinary IEEE double; small roundoff diagnosed, no machine-verified interval claim.",
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
+}

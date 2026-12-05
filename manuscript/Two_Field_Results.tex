@@ -1,0 +1,18 @@
+\subsection{Selective potential and flux updates}
+
+Figure~\ref{fig:twofield} evaluates the fixed alternating schedule with selective modes in both fields. At $\mathrm{Bi}=2$, seven potential and six flux updates first bring the test objective below the complete potential-only floor. After thirteen modes in each field, $B=0.00942679$, matching the full fine-field certificate to floating-point accuracy. The final reduction relative to the potential-only floor is 82.085\%. The corresponding reductions at $\mathrm{Bi}=0.5$ and 8 are 81.962\% and 81.758\%. These percentages compare numerical uncertainty measures, not changes in the physical admissible region.
+
+\figfull{Figure_15_Two_Field_Updates.pdf}{Alternating shared corrections on the $16\to64$ Robin meshes. Orange markers follow potential updates and teal squares follow divergence-free flux updates. The fixed-flux floor is crossed after 13 or 14 total updates in the mean capacity-gap metric. Every successive certificate is nested relative to its own predecessor. Crossing this mean level does not assert pointwise dominance over the all-field potential-only comparator at that intermediate step.}{fig:twofield}
+
+The potential system has 4,160 free unknowns; the gauged streamfunction system has 4,224, compared with 20,608 unknowns in the equivalent flux saddle system. A post-run constrained solve checks the first selected flux direction independently, with relative $M$-norm differences of approximately $5$--$6\times10^{-15}$. The audit is not used in target selection and is charged separately. No comparison is based solely on system dimension.
+
+All three complete sequences pass the saved finite-reference output and capacity checks. Direct volume and Robin-boundary integration gives Gram discrepancies at most $1.27\times10^{-16}$ and corrected-center discrepancies at most $3.17\times10^{-15}$. Transferred and updated fluxes retain the integrated source balance to roundoff. These independent physical checks test both signs in the center update and the boundary term.
+
+\begin{samepage}
+Figure~\ref{fig:directional-path} gives a more direct operating interpretation. Six sources each retain a power fraction of 0.05, while sources 1 and 4 share the remaining 0.70 as $w_1=0.70a$, $w_4=0.70(1-a)$, $0\le a\le1$. The total-power capacity changes with the allocation and its limiting sensor can switch. The uncertainty bands are obtained by evaluating the saved small matrices; the curve does not require additional PDE solves.
+\end{samepage}
+
+\figfull{Figure_18_Directional_Capacities.pdf}{Capacity along a prescribed eight-source allocation path at $\mathrm{Bi}=2$. The six unvaried fractions are 0.05 each. Left: initial, all-field potential-only and fully corrected two-field intervals, with the finite $n=256$ reference. Right: the sensor limiting that reference capacity. All powers are dimensionless; with the illustrative scales in Section~\ref{sec:model}, the total-power scale is 1 W.}{fig:directional-path}
+
+From a common coarse certificate, selective sequences take approximately 0.38--0.56 s for fine assembly, exact transfers, two factorizations, target selection, solves and updates. The batched comparison takes 0.24--0.43 s with the same preparation; both exclude coarse certification, reference calculations, evaluation and audits. At $\mathrm{Bi}=2$, matched totals are 0.564 s and 0.426 s. Repeated target scans and orthogonalization make the incremental algorithm slower here; its benefit is nested certificates at intermediate budgets.
+

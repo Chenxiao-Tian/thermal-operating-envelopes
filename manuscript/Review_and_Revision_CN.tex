@@ -1,0 +1,219 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,unicode-math,amsmath,booktabs,longtable,array,graphicx}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{DejaVu Sans Mono}[Scale=MatchLowercase]
+\setmathfont{Latin Modern Math}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[margin=22mm,headheight=15pt]{geometry}
+\usepackage{xcolor,enumitem,fancyhdr,hyperref,caption,float}
+\definecolor{navy}{HTML}{17324D}
+\definecolor{teal}{HTML}{087F8C}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=navy,pdftitle={有限元热功率论文：深度审阅与实质修订报告},pdfauthor={Chenxiao Tian; Zehui Zhu}}
+\captionsetup{font=small,labelfont=bf}
+\renewcommand{\figurename}{图}
+\graphicspath{{../figures/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+\linespread{1.18}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=20pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small 有限元热功率论文}
+\fancyhead[R]{\small 深度审阅与实质修订}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\figcn}[2]{\begin{figure}[H]\centering\includegraphics[width=\linewidth]{#1}\caption{#2}\end{figure}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries 深度审阅与实质修订报告\par}
+\vspace{6pt}
+{\large 共享 Ritz 修正与单调有限元热功率可行域\par}
+\vspace{10pt}
+{\normalsize Chenxiao Tian（田晨霄）\textsuperscript{1,†}\quad Zehui Zhu（Loris）\textsuperscript{2,†}\par}
+{\small \textsuperscript{1}Princeton University\quad \textsuperscript{2}University of Toronto\par}
+{\small \textsuperscript{†}共同第一作者\par}
+{\small \href{mailto:ct3471@alumni.princeton.edu}{ct3471@alumni.princeton.edu}\par}
+{\small \href{mailto:loris.zhu@alumni.utoronto.ca}{loris.zhu@alumni.utoronto.ca}\par}
+\vspace{7pt}
+{\small 2026 年 12 月 5 日\par}
+\end{center}
+
+\section{本次修订的结论}
+
+本次已把论文从“保留残差内积后误差界更紧”的数值研究，推进为一篇围绕\textbf{共享修正、全载荷区间嵌套与势场／通量互补修正}展开的方法论文。新增内容包括严格推导、真实运行的算法、对流边界工程模型、更接近的基线、独立物理积分核查以及可复现材料。
+
+修订后的英文题目为：
+
+\begin{quote}
+\textbf{Shared Ritz enrichment for nested finite-element thermal operating envelopes}
+
+Regional mean-temperature constraints with multiple sources and Robin cooling
+\end{quote}
+
+当前最有依据的创新主张是：\textbf{一个共享空间修正可以同时更新所有热源与观测量的证书；中心项与完整 Gram 矩阵配合变化，使每个功率组合的输出区间都包含于前一轮区间。势场与通量修正分别处理两类互补误差，并保持这一性质。}
+
+这份修订稿可以进入合作者逐条复核与正式投稿准备。是否达到目标期刊最终录用标准，仍需同行审稿判断。本报告是内部研究复核说明，不是期刊的正式审稿意见或录用结论。
+
+\section{作者信息已经怎样修改}
+
+作者顺序采用 Chenxiao Tian、Zehui Zhu（Loris），两人均加共同第一作者标记，并写明共同一作与同等贡献。邮箱已加入正文首页，作者姓名已写入 PDF 元数据。
+
+署名单位按用户确认填写：Chenxiao Tian 为 Princeton University（普林斯顿大学），Zehui Zhu 为 University of Toronto（多伦多大学）。通讯作者、经双方认可的具体 CRediT 贡献、资助和竞争利益声明仍待作者提供。两人的共同一作标记和联系邮箱已保留。
+
+\clearpage
+\section{原稿的主要问题与实际修改}
+
+\begin{longtable}{p{0.23\linewidth}p{0.67\linewidth}}
+\toprule 原稿问题 & 本次完成的修改\\\midrule\endhead
+核心改善主要来自已知范数不等式 & 将三角不等式对照降为解释性消融。主线改为共享势场与通量修正，给出完整矩阵更新、中心符号及所有载荷的区间嵌套证明。\\
+与已有目标导向富集研究的距离不清楚 & 新增 Hoang 等（2016）、Zahm 等（2017）、Creusé 等（2023）、Yano（2018）、Zhang（2020）等近邻文献，逐项界定本稿新增内容。\\
+新网格指标没有稳定胜出 & 将网格策略作为原始辅助研究保留；新的方法结论不依赖某种贪心规则总是获胜。实际比较能量、输出宽度与容量三种选择。\\
+两热源与部分传感器重合，独立右端项太少 & 加入 8 个独立热源与 5 个不重合的观测区域，共 13 个不同右端项；改变冷却强度、网格与温度阈值。\\
+工程边界较理想化 & 增加左边恒温、其余三条边对流的 Robin 模型；体域与边界缺陷共同进入理论和程序，提供量纲换算。\\
+只修正温度场存在误差下限 & 推导并实现无散通量共享修正；用离散 curl 流函数实现等价 SPD 求解，实际突破固定通量下限。\\
+计算代价与验证范围容易被误读 & 区分接受模态、尝试右端项、组装与分解、选择、更新、审计和参考解成本；保留批量求解更快的结果。\\
+浮点检验可能被写成严格机器证明 & 保留零缺陷仿射算例中的舍入极限；严格区分连续数学保证、有限参考对照与普通双精度计算。\\\bottomrule
+\end{longtable}
+
+与本稿最接近的 \href{https://doi.org/10.1016/j.cma.2015.08.016}{Hoang、Kerfriden 与 Bordas（2016）} 已讨论基于构成关系误差的两场认证和目标导向富集；\href{https://doi.org/10.1137/16M106385X}{Zahm、Billaud-Friess 与 Nouy（2017）} 已研究向量输出与原始／伴随空间。修订稿因此没有把一般的目标导向富集、Gram 压缩或误差认证称为首次发明。
+
+\section{新增理论为什么有实质意义}
+
+\subsection{一个势场修正同时影响所有输出}
+
+把所有热源和伴随问题的加权缺陷内积组成完整矩阵 $S$。对一个单位能量修正向量 $\phi$，求出所有原始残差与伴随残差在该向量上的作用，组成 $b=(b^u,b^z)$。保持通量不变，统一修正各温度和伴随场后，恰有
+\[
+S^+=S-bb^{\mathsf T},\qquad
+C^+=C+\frac12 b^z(b^u)^{\mathsf T}.
+\]
+
+这里 $C$ 是输出区间的中心矩阵。新的半径变小，同时中心也移动；两者必须一起处理。仅观察误差半径缩小，不能自动推出新区间包含于旧区间。
+
+论文证明，对每个载荷 $p$、每个观测量 $m$，
+\[
+L_m(p)\le L_m^+(p)
+\le J_m(u(p))
+\le U_m^+(p)\le U_m(p).
+\]
+因此已经确认可行的功率组合在后续修正中保持可行；内域单调扩大、外域单调收缩。这个结论对连续的全部载荷成立，不依赖画图时是否采样到了该方向。
+
+\subsection{如何选择一次求解的方向}
+
+论文进一步推导端点改进量的保证下界。对一个给定功率方向与传感器：
+\begin{itemize}
+\item 归一化原始残差与伴随残差的\textbf{差}，用于降低温度上界，扩大内可行域；
+\item 两者的\textbf{和}，用于提高温度下界，收缩外包集合。
+\end{itemize}
+在给定细空间中，求解相应 Ritz 问题会最大化该端点改进的\textbf{保证下界}。这不是对实际端点收益、所有传感器或整个运行域的全局最优性声明。实际容量选择还涉及活动约束切换，因此保留为启发式，并通过对照实验评价。
+
+\subsection{通量修正为什么使用相反的中心符号}
+
+势场修正无法消除原平衡通量中的全部误差。引入保持散度平衡的单位通量向量后，得到另一类共享更新：
+\[
+S^+=S-gg^{\mathsf T},\qquad
+C^+=C-\frac12 g^z(g^u)^{\mathsf T}.
+\]
+中心项的符号与势场修正相反，但同样保持所有输出区间嵌套。两类修正可以交替组合。
+
+在本文的二维单连通区域及自由 RT 边界系数条件下，
+\[
+\ker(\operatorname{div}|_{RT_0})=\operatorname{curl}(P_1)\cong P_1/\mathbb R.
+\]
+程序因此把通量修正实现为去除一个常数规范的 SPD 流函数问题；其结果另外用原混合 KKT 系统检验。这个拓扑和边界条件限制已写入正文，没有推广到未经研究的区域或边界。
+
+\section{实际新增的工程实验}
+
+主工程模型见图~1：8 个热源、5 个独立平均温度观测区、高导热通道，以及三条对流边界。使用三种无量纲冷却系数 $\mathrm{Bi}=0.5,2,8$。所有源项、材料分区和观测区都与网格对齐，避免未说明的数据投影误差。
+
+\figcn{Figure_11_Robin_Model.pdf}{新增工程模型与实际计算的等功率温度场。红色区域是热源，虚线区域是平均温度观测区；左边为零温升，另外三条边有 Robin 对流。该模型是工程代表算例，不是实物测量。}
+
+已完成的新增研究包括：
+\begin{itemize}
+\item 12 个 Robin 网格证书算例：3 种冷却强度与 4 个网格层级；
+\item 9 个共享势场修正配置、每配置 3 种选择策略，共 27 条修正序列；
+\item 3 个共享势场／通量交替修正算例；
+\item 独立 Robin 制造解、直接体域与边界积分核查、流函数与 KKT 等价性检验。
+\end{itemize}
+
+八源选择使用 392 个训练方向，评价使用 6,152 个方向。随机混合部分使用不同种子；8 个纯热源顶点有意共同保留。它们是压力测试方向，不能解释为真实设备运行概率或八维可行域体积。原来的 89 个 Dirichlet 网格算例与 Fourier 验证继续保留在复现材料中。
+
+\section{修订后最重要的结果}
+
+\subsection{共享通量修正实际突破了固定通量误差下限}
+
+指标 $B$ 是各测试方向的容量区间宽度除以该方向初始内界后的平均值。它描述数值不确定程度；不是物理功率增益。
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule $\mathrm{Bi}$ & 仅势场修正下限 & 双场最终 $B$ & 相对下限降低\\\midrule
+0.5 & 0.0385276 & 0.00694963 & 81.962\%\\
+2 & 0.0526194 & 0.00942679 & 82.085\%\\
+8 & 0.0801999 & 0.01463012 & 81.758\%\\\bottomrule
+\end{tabular}
+\end{center}
+
+主算例 $\mathrm{Bi}=2$ 中，初始 $B=0.116548$。13 个势场修正后达到固定通量下限；交替修正的第 13 步，即 7 个势场与 6 个通量模态，已经在平均指标上低于该下限。最终 13＋13 个模态得到 $B=0.00942679$，相对于初始指标降低约 91.91\%。
+
+“平均指标低于下限”不代表该中间状态在每个方向上都优于完整势场对照。每条修正序列相对于自己的前一步所满足的区间嵌套，则是严格的理论性质。
+
+\figcn{Figure_15_Two_Field_Updates.pdf}{三种冷却强度下的实际双场修正过程。橙色点对应势场修正，青色方块对应无散通量修正；虚线为仅修正势场可达到的下限，点线为完整细空间双场结果。}
+
+\subsection{把结果换成更容易理解的功率区间}
+
+当 8 个热源等比例分配功率、$\mathrm{Bi}=2$ 时，计算得到的总功率容量区间为
+\[
+\text{初始： }[2.643264,\ 2.861393],
+\]
+\[
+\text{双场修正后： }[2.733343,\ 2.751514].
+\]
+更细的有限元参考值为 2.742238，处于最终区间内。这个例子说明证书缩窄如何转化为更明确的设计判断。
+
+这些数值原本无量纲。论文给出一组仅作解释的尺度：长度 0.10 m、厚度 0.002 m、参考导热系数 10 W/(m·K)、温升尺度 50 K，此时功率尺度为 1 W，平均温升阈值为 15 K。它们不代表已经校准的实际设备参数。
+
+\figcn{Figure_18_Directional_Capacities.pdf}{沿一个明确的八热源功率分配路径查询总功率容量。左图是逐步收紧的区间，右图显示控制容量的传感器如何切换。查询使用保存的小矩阵，无需为每个功率重新求解 PDE。}
+
+\subsection{容量导向选择没有在所有情形中获胜}
+
+与输出宽度导向策略相比：
+\begin{itemize}
+\item 主算例 4 个势场模态时，容量策略的 $B$ 高出约 5.94\%，表现更差；
+\item 第三个传感器阈值收紧时，4 个模态的 $B$ 低约 7.28\%；
+\item 交替设置温度阈值时，8 个模态的 $B$ 低约 9.04\%，但单模态阶段反而更差。
+\end{itemize}
+这些结果全部保留。论文的主要贡献落在共享证书及单调更新机制，而不是某种目标选择规则普遍优越。
+
+\figcn{Figure_14_Constraint_Sensitivity.pdf}{容量策略与输出宽度策略的相同模态预算比较。数值小于 1 时容量策略更好，大于 1 时更差。颜色同时展示有利与不利情形。}
+
+\subsection{时间代价同样保留完整比较}
+
+从已有共同粗网格证书开始，双场增量序列的完整算法耗时约 0.38--0.56 秒；按相同准备成本计算，完整批量比较约为 0.24--0.43 秒。主算例分别约为 0.564 秒与 0.426 秒。这里均不包括共同粗证书、参考解、测试方向评估、输出文件与独立审计。
+
+因此，当前小规模稀疏直接求解环境中，批量求解更快。新方法已证明和测得的价值是：可以在中间修正预算停止，并立即保留对整个功率族成立、相对于前一步更紧的证书。论文没有把接受模态更少换算成未经测量的时间加速。
+
+\section{独立复核与修正的具体问题}
+
+本次内部复核发现并已修正的实质问题包括：Robin 系数必须有正下界；外集外必然违反温度约束的结论需限定物理非负载荷；通量筛选矩阵与非零 Robin 负载的符号必须明示；活动传感器切换不能当作单个传感器始终活动；右端项计数必须包括被拒绝的耗尽尝试；计时必须对双方收取相同准备成本。
+
+直接重算物理缺陷的检验独立于递推矩阵公式。双场算例中，Gram 矩阵与直接积分的最大差约为 $1.27\times10^{-16}$，中心差约为 $3.17\times10^{-15}$。流函数与独立 KKT 解的相对加权范数差约为 $5$--$6\times10^{-15}$。全部新工程查询均包含各自有限参考结果。
+
+这些数值不等同于严格机器区间证明。仿射精确表示算例中的理论缺陷为零，浮点中心误差可达 $10^{-15}$ 量级而计算半径更小，严格不膨胀区间会失败。论文保留这一检验，并明确普通双精度的边界。
+
+\begin{samepage}
+正文参考文献增至 19 条，按首次引用排序，新增近邻工作已核对 DOI。所有新增图均来自模型几何或实际数组，另有可编辑矢量文件。论文、图表、参数、原始结果和程序已进行相互核对。\par
+\end{samepage}
+
+\section{交付与下一步作者复核}
+
+本次交付包括：修订英文论文、这份中文报告、独立 Highlights、完整代码与数据及可编辑论文源文件。复现入口为 \texttt{run\_revision.py}；图可由保存数组重新绘制，完整复现命令和各数据字段解释见 README。
+
+作者复核应重点阅读新增共享更新证明、Robin 边界推导、目标筛选规则、强基线比较和不利结果。两人的单位和共同一作已按要求标注；通讯作者、贡献分工、资助、竞争利益以及双方投稿认可，需要由真实作者补齐。
+
+目前最准确的成熟度判断是：\textbf{已完成具有明确理论主线和实证支持的实质大修稿，具备进一步作者复核与投稿准备的内容基础。} 创新性的最终评价仍可能受到“这些性质在多大程度上属于经典投影与 CRE 理论推论”的审稿追问。新版已经正面说明继承关系，并以共享完整证书、相反符号的两场更新、全载荷嵌套和可执行工程验证回应这一问题。
+
+若后续审稿要求更强工程证据，最有针对性的扩展是三维封装、接触热阻或实物校准；若要求更强性能证据，应研究大型迭代求解或真正受限的空间查询预算。它们是后续研究方向，不被写成此次已完成的结果。
+
+\end{document}
+

@@ -1,0 +1,4 @@
+Shared spatial corrections update bounds for every thermal load combination.
+Nested output intervals preserve and expand certified operating regions.
+Nested flux refinement overcomes the saturation of potential-only updates.
+Robin-cooled benchmarks compare capacity and output-width selection.

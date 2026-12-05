@@ -1,0 +1,6534 @@
+[
+  {
+    "nnode": 289,
+    "ndof": 225,
+    "ntri": 512,
+    "fe_residual": 4.996003610813204e-16,
+    "equil_residual": 8.326672684688674e-17,
+    "gram_min_eig": 0.036272684109578304,
+    "time_primal_dual": 0.0031386839982587844,
+    "time_flux": 0.006513744010590017,
+    "time_total": 0.009653137996792793,
+    "strategy": "energy",
+    "step": 0,
+    "contrast": 1.0,
+    "J": [
+      [
+        0.28201158293617,
+        0.036087306250260597
+      ],
+      [
+        0.03608730625026061,
+        0.2902823612233037
+      ],
+      [
+        0.09709708055190851,
+        0.09021406093510022
+      ]
+    ],
+    "C": [
+      [
+        0.3002700102306632,
+        0.03614411660517546
+      ],
+      [
+        0.03614411660517549,
+        0.3084451390407893
+      ],
+      [
+        0.0968087024993936,
+        0.09068695551132541
+      ]
+    ],
+    "G": [
+      [
+        0.036516854588986014,
+        0.00011362070982963336
+      ],
+      [
+        0.00011362070982963348,
+        0.03632555563497116
+      ]
+    ],
+    "Z2": [
+      0.036516854588986014,
+      0.03632555563497116,
+      0.03640158064274571
+    ],
+    "area_in": 0.05191889352156534,
+    "triangle_area_in": 0.0487744335725707,
+    "area_out": 0.09030900070569473,
+    "triangle_area_out": 0.09792633318921815,
+    "area_gap": 0.038390107184129385,
+    "triangle_area_gap": 0.04915189961664745,
+    "relative_area_gap": 0.7394246021091232,
+    "triangle_relative_area_gap": 1.0077390144062899,
+    "max_relative_radial_gap": 0.44030601284889226,
+    "triangle_max_relative_radial_gap": 0.4900953389408965,
+    "reference_area": 0.06740281900352077,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.014925428062784426,
+    "relative_raw_output_error": 0.07482455830743694,
+    "series_reference_all_outputs_covered": true,
+    "series_reference_all_capacities_covered": true,
+    "relative_center_output_error_series": 0.015007351874630207,
+    "relative_raw_output_error_series": 0.07490150060294305,
+    "assembly_solve_seconds": 0.009653137996792793
+  },
+  {
+    "nnode": 355,
+    "ndof": 291,
+    "ntri": 644,
+    "fe_residual": 4.718447854656915e-16,
+    "equil_residual": 1.7607443281164592e-16,
+    "gram_min_eig": 0.017369385198545084,
+    "time_primal_dual": 0.0036299320054240525,
+    "time_flux": 0.007795768004143611,
+    "time_total": 0.011426356999436393,
+    "strategy": "energy",
+    "step": 1,
+    "contrast": 1.0,
+    "J": [
+      [
+        0.2947094140751077,
+        0.036119192948600456
+      ],
+      [
+        0.03611919294860047,
+        0.3028694677920667
+      ],
+      [
+        0.09677721018185502,
+        0.09054465026087898
+      ]
+    ],
+    "C": [
+      [
+        0.30347227508393615,
+        0.03615965344750911
+      ],
+      [
+        0.03615965344750915,
+        0.31157510301996977
+      ],
+      [
+        0.09656517847658555,
+        0.09089768839614473
+      ]
+    ],
+    "G": [
+      [
+        0.017525722017656217,
+        8.092099781697852e-05
+      ],
+      [
+        8.092099781697854e-05,
+        0.017411270455805178
+      ]
+    ],
+    "Z2": [
+      0.017525722017656217,
+      0.017411270455805178,
+      0.035111756138878875
+    ],
+    "area_in": 0.05648236511536939,
+    "triangle_area_in": 0.054044169111679,
+    "area_out": 0.08152501802563843,
+    "triangle_area_out": 0.08582564549960024,
+    "area_gap": 0.02504265291026904,
+    "triangle_area_gap": 0.03178147638792124,
+    "relative_area_gap": 0.4433711807060058,
+    "triangle_relative_area_gap": 0.5880648534395402,
+    "max_relative_radial_gap": 0.2873986605952781,
+    "triangle_max_relative_radial_gap": 0.30914058825133633,
+    "reference_area": 0.06740281900352077,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.006624181076276603,
+    "relative_raw_output_error": 0.03316768233733462,
+    "series_reference_all_outputs_covered": true,
+    "series_reference_all_capacities_covered": true,
+    "relative_center_output_error_series": 0.006637969686539519,
+    "relative_raw_output_error_series": 0.03324808903052827,
+    "assembly_solve_seconds": 0.011426356999436393
+  },
+  {
+    "nnode": 626,
+    "ndof": 562,
+    "ntri": 1186,
+    "fe_residual": 4.649058915617843e-16,
+    "equil_residual": 2.8492833092919057e-16,
+    "gram_min_eig": 0.008222585124703637,
+    "time_primal_dual": 0.005581530000199564,
+    "time_flux": 0.013125112993293442,
+    "time_total": 0.018707392999203876,
+    "strategy": "energy",
+    "step": 2,
+    "contrast": 1.0,
+    "J": [
+      [
+        0.299938447464292,
+        0.036163322334873155
+      ],
+      [
+        0.036163322334873134,
+        0.30787896057795194
+      ],
+      [
+        0.09665242818004986,
+        0.0910082279179259
+      ]
+    ],
+    "C": [
+      [
+        0.30406275625480506,
+        0.0361347382750486
+      ],
+      [
+        0.036134738275048574,
+        0.3120530246641259
+      ],
+      [
+        0.09632926179318482,
+        0.09109920341580265
+      ]
+    ],
+    "G": [
+      [
+        0.008248617581025287,
+        -5.7168119649512444e-05
+      ],
+      [
+        -5.716811964951246e-05,
+        0.008348128172346935
+      ]
+    ],
+    "Z2": [
+      0.008248617581025287,
+      0.008348128172346935,
+      0.027462639312453276
+    ],
+    "area_in": 0.06065209448638181,
+    "triangle_area_in": 0.0589711314506264,
+    "area_out": 0.07559762073503176,
+    "triangle_area_out": 0.07794674773754161,
+    "area_gap": 0.014945526248649948,
+    "triangle_area_gap": 0.018975616286915208,
+    "relative_area_gap": 0.24641401711206626,
+    "triangle_relative_area_gap": 0.3217780602158286,
+    "max_relative_radial_gap": 0.16948452481123188,
+    "triangle_max_relative_radial_gap": 0.17831276678418848,
+    "reference_area": 0.06740281900352077,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.004421923227807485,
+    "relative_raw_output_error": 0.016013162565149563,
+    "series_reference_all_outputs_covered": true,
+    "series_reference_all_capacities_covered": true,
+    "relative_center_output_error_series": 0.004435742406637294,
+    "relative_raw_output_error_series": 0.01609499591546152,
+    "assembly_solve_seconds": 0.018707392999203876
+  },
+  {
+    "nnode": 1168,
+    "ndof": 1083,
+    "ntri": 2249,
+    "fe_residual": 6.38378239159465e-16,
+    "equil_residual": 5.342948306008566e-16,
+    "gram_min_eig": 0.004178905196266314,
+    "time_primal_dual": 0.009857951998128556,
+    "time_flux": 0.027029320001020096,
+    "time_total": 0.03688802200485952,
+    "strategy": "energy",
+    "step": 3,
+    "contrast": 1.0,
+    "J": [
+      [
+        0.3024176860972508,
+        0.03610932616406404
+      ],
+      [
+        0.03610932616406402,
+        0.31041755359769
+      ],
+      [
+        0.09625592088834227,
+        0.09124429346211295
+      ]
+    ],
+    "C": [
+      [
+        0.3045078394498679,
+        0.03611236567603507
+      ],
+      [
+        0.03611236567603506,
+        0.3125201900330157
+      ],
+      [
+        0.09630380755410116,
+        0.09136774594131843
+      ]
+    ],
+    "G": [
+      [
+        0.0041803067052331435,
+        6.079023941680148e-06
+      ],
+      [
+        6.079023941680141e-06,
+        0.00420527287065023
+      ]
+    ],
+    "Z2": [
+      0.0041803067052331435,
+      0.00420527287065023,
+      0.00962145167281994
+    ],
+    "area_in": 0.0644222931236351,
+    "triangle_area_in": 0.0636523207433979,
+    "area_out": 0.0707361967528793,
+    "triangle_area_out": 0.07162527496085001,
+    "area_gap": 0.006313903629244208,
+    "triangle_area_gap": 0.007972954217452116,
+    "relative_area_gap": 0.0980080547137149,
+    "triangle_relative_area_gap": 0.12525787158010387,
+    "max_relative_radial_gap": 0.06809600221500997,
+    "triangle_max_relative_radial_gap": 0.0712762579499263,
+    "reference_area": 0.06740281900352077,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.00148715496354217,
+    "relative_raw_output_error": 0.007879699841995833,
+    "series_reference_all_outputs_covered": true,
+    "series_reference_all_capacities_covered": true,
+    "relative_center_output_error_series": 0.0015010148785918839,
+    "relative_raw_output_error_series": 0.00796220961243756,
+    "assembly_solve_seconds": 0.03688802200485952
+  },
+  {
+    "nnode": 2358,
+    "ndof": 2263,
+    "ntri": 4619,
+    "fe_residual": 9.063930161978817e-16,
+    "equil_residual": 4.718447854656915e-16,
+    "gram_min_eig": 0.0020677754729929733,
+    "time_primal_dual": 0.020101429006899707,
+    "time_flux": 0.05343551599071361,
+    "time_total": 0.07353775799856521,
+    "strategy": "energy",
+    "step": 4,
+    "contrast": 1.0,
+    "J": [
+      [
+        0.30368188990256506,
+        0.036109668990101255
+      ],
+      [
+        0.03610966899010123,
+        0.3116632127277194
+      ],
+      [
+        0.09635503216075426,
+        0.09135318030928447
+      ]
+    ],
+    "C": [
+      [
+        0.3047158310240546,
+        0.03611059759106384
+      ],
+      [
+        0.036110597591063755,
+        0.3127132529400002
+      ],
+      [
+        0.09631824618634655,
+        0.09140805694552613
+      ]
+    ],
+    "G": [
+      [
+        0.002067882242971529,
+        1.8572019238031292e-06
+      ],
+      [
+        1.8572019238031328e-06,
+        0.0021000804245574728
+      ]
+    ],
+    "Z2": [
+      0.002067882242971529,
+      0.0021000804245574728,
+      0.007591718076938241
+    ],
+    "area_in": 0.06552471639579716,
+    "triangle_area_in": 0.06503068503705337,
+    "area_out": 0.06943340484074906,
+    "triangle_area_out": 0.0699726018187623,
+    "area_gap": 0.003908688444951902,
+    "triangle_area_gap": 0.004941916781708938,
+    "relative_area_gap": 0.059652123045321734,
+    "triangle_relative_area_gap": 0.07599361407454218,
+    "max_relative_radial_gap": 0.04200008131108458,
+    "triangle_max_relative_radial_gap": 0.044120385173803116,
+    "reference_area": 0.06740281900352077,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.0010466159627927861,
+    "relative_raw_output_error": 0.00377001076034058,
+    "series_reference_all_outputs_covered": true,
+    "series_reference_all_capacities_covered": true,
+    "relative_center_output_error_series": 0.0010604819927694706,
+    "relative_raw_output_error_series": 0.003849957700883191,
+    "assembly_solve_seconds": 0.07353775799856521
+  },
+  {
+    "nnode": 4381,
+    "ndof": 4227,
+    "ntri": 8606,
+    "fe_residual": 8.881784197001252e-16,
+    "equil_residual": 4.36282954208167e-16,
+    "gram_min_eig": 0.001088467773978073,
+    "time_primal_dual": 0.03898822100018151,
+    "time_flux": 0.11683339200681075,
+    "time_total": 0.15582247500424273,
+    "strategy": "energy",
+    "step": 5,
+    "contrast": 1.0,
+    "J": [
+      [
+        0.3042146259064617,
+        0.036106763970671384
+      ],
+      [
+        0.03610676397067138,
+        0.3122182102722521
+      ],
+      [
+        0.09629698385324763,
+        0.09144760755218152
+      ]
+    ],
+    "C": [
+      [
+        0.3047588709692559,
+        0.03610720354890218
+      ],
+      [
+        0.0361072035489021,
+        0.31277973410663634
+      ],
+      [
+        0.09630778889163491,
+        0.09147519705287963
+      ]
+    ],
+    "G": [
+      [
+        0.0010884901255810535,
+        8.791564589286592e-07
+      ],
+      [
+        8.791564589286575e-07,
+        0.0011230476687602547
+      ]
+    ],
+    "Z2": [
+      0.0010884901255810535,
+      0.0011230476687602547,
+      0.0026070482367731495
+    ],
+    "area_in": 0.06658031348741777,
+    "triangle_area_in": 0.06636348082603898,
+    "area_out": 0.06826171514934093,
+    "triangle_area_out": 0.06848696141290148,
+    "area_gap": 0.0016814016619231542,
+    "triangle_area_gap": 0.0021234805868625,
+    "relative_area_gap": 0.025253736034765027,
+    "triangle_relative_area_gap": 0.031997727672375374,
+    "max_relative_radial_gap": 0.017645756861015882,
+    "triangle_max_relative_radial_gap": 0.01864414794961248,
+    "reference_area": 0.06740281900352077,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.0003128749810173577,
+    "relative_raw_output_error": 0.0019959637273951614,
+    "series_reference_all_outputs_covered": true,
+    "series_reference_all_capacities_covered": true,
+    "relative_center_output_error_series": 0.0003267511957279958,
+    "relative_raw_output_error_series": 0.002076053034293127,
+    "assembly_solve_seconds": 0.15582247500424273
+  },
+  {
+    "nnode": 8411,
+    "ndof": 8232,
+    "ntri": 16641,
+    "fe_residual": 1.2030307305899157e-15,
+    "equil_residual": 3.5735303605122226e-16,
+    "gram_min_eig": 0.000579348569530333,
+    "time_primal_dual": 0.0793433220096631,
+    "time_flux": 0.30401240300852805,
+    "time_total": 0.38335667000501417,
+    "strategy": "energy",
+    "step": 6,
+    "contrast": 1.0,
+    "J": [
+      [
+        0.30450719266839193,
+        0.03610730635673378
+      ],
+      [
+        0.03610730635673373,
+        0.3125325773909965
+      ],
+      [
+        0.09631302573774275,
+        0.0914644543736392
+      ]
+    ],
+    "C": [
+      [
+        0.304800063751566,
+        0.03610622729652352
+      ],
+      [
+        0.03610622729652323,
+        0.31282261590610727
+      ],
+      [
+        0.09630558559236341,
+        0.09148093854719114
+      ]
+    ],
+    "G": [
+      [
+        0.0005857421663329342,
+        -2.158120427150316e-06
+      ],
+      [
+        -2.1581204271503143e-06,
+        0.0005800770301952578
+      ]
+    ],
+    "Z2": [
+      0.0005857421663329342,
+      0.0005800770301952578,
+      0.0020032556624990506
+    ],
+    "area_in": 0.06688204198340504,
+    "triangle_area_in": 0.06674290406711814,
+    "area_out": 0.0679437079416871,
+    "triangle_area_out": 0.06808639655752814,
+    "area_gap": 0.0010616659582820542,
+    "triangle_area_gap": 0.001343492490410006,
+    "relative_area_gap": 0.015873707303157368,
+    "triangle_relative_area_gap": 0.020129368195590653,
+    "max_relative_radial_gap": 0.011311476399132693,
+    "triangle_max_relative_radial_gap": 0.011750917253069544,
+    "reference_area": 0.06740281900352077,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.00025012903319206653,
+    "relative_raw_output_error": 0.0010248035120370119,
+    "series_reference_all_outputs_covered": true,
+    "series_reference_all_capacities_covered": true,
+    "relative_center_output_error_series": 0.0002640061188514469,
+    "relative_raw_output_error_series": 0.0011078833705240067,
+    "assembly_solve_seconds": 0.38335667000501417
+  },
+  {
+    "nnode": 15597,
+    "ndof": 15317,
+    "ntri": 30912,
+    "fe_residual": 1.7763568394002505e-15,
+    "equil_residual": 1.9949319973733282e-16,
+    "gram_min_eig": 0.00030313467835638744,
+    "time_primal_dual": 0.1538166209938936,
+    "time_flux": 0.6475584339932539,
+    "time_total": 0.8013760449975962,
+    "strategy": "energy",
+    "step": 7,
+    "contrast": 1.0,
+    "J": [
+      [
+        0.304670432739038,
+        0.03610646148035232
+      ],
+      [
+        0.036106461480352216,
+        0.3126854098508438
+      ],
+      [
+        0.09629704139797064,
+        0.091489910903493
+      ]
+    ],
+    "C": [
+      [
+        0.30482203844917716,
+        0.03610597231877822
+      ],
+      [
+        0.03610597231877851,
+        0.3128432131333851
+      ],
+      [
+        0.09630135636397179,
+        0.09149856953938487
+      ]
+    ],
+    "G": [
+      [
+        0.00030321142024963724,
+        -9.783231561213893e-07
+      ],
+      [
+        -9.78323156121389e-07,
+        0.000315606565057023
+      ]
+    ],
+    "Z2": [
+      0.00030321142024963724,
+      0.000315606565057023,
+      0.0007787851210065079
+    ],
+    "area_in": 0.06716141918227346,
+    "triangle_area_in": 0.06709763504539963,
+    "area_out": 0.06764596291306918,
+    "triangle_area_out": 0.0677103946436293,
+    "area_gap": 0.00048454373079571955,
+    "triangle_area_gap": 0.0006127595982296646,
+    "relative_area_gap": 0.007214614233816097,
+    "triangle_relative_area_gap": 0.009132357613126885,
+    "max_relative_radial_gap": 0.0050587860302432185,
+    "triangle_max_relative_radial_gap": 0.005362253413915493,
+    "reference_area": 0.06740281900352077,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 5.744865134825655e-05,
+    "relative_raw_output_error": 0.000502562478400752,
+    "series_reference_all_outputs_covered": true,
+    "series_reference_all_capacities_covered": true,
+    "relative_center_output_error_series": 7.839466099446458e-05,
+    "relative_raw_output_error_series": 0.0005827716299752973,
+    "assembly_solve_seconds": 0.8013760449975962
+  },
+  {
+    "nnode": 29587,
+    "ndof": 29246,
+    "ntri": 58831,
+    "fe_residual": 1.5729605118419698e-15,
+    "equil_residual": 1.9081958235744878e-16,
+    "gram_min_eig": 0.000163974111705165,
+    "time_primal_dual": 0.3423781909950776,
+    "time_flux": 2.1588619469985133,
+    "time_total": 2.501241192992893,
+    "strategy": "energy",
+    "step": 8,
+    "contrast": 1.0,
+    "J": [
+      [
+        0.30475020569289096,
+        0.03610586921421139
+      ],
+      [
+        0.03610586921421122,
+        0.3127736615568071
+      ],
+      [
+        0.09630107690772033,
+        0.09149524795381715
+      ]
+    ],
+    "C": [
+      [
+        0.3048326241615366,
+        0.03610577667383198
+      ],
+      [
+        0.036105776673831726,
+        0.3128556684631082
+      ],
+      [
+        0.09629972626510007,
+        0.09149898373613746
+      ]
+    ],
+    "G": [
+      [
+        0.00016483693723791672,
+        -1.8508077786441033e-07
+      ],
+      [
+        -1.8508077786441033e-07,
+        0.00016401381254042618
+      ]
+    ],
+    "Z2": [
+      0.00016483693723791672,
+      0.00016401381254042618,
+      0.0005413094274614352
+    ],
+    "area_in": 0.06725660112250526,
+    "triangle_area_in": 0.06721796964148491,
+    "area_out": 0.06755015487863825,
+    "triangle_area_out": 0.06758910729809733,
+    "area_gap": 0.0002935537561329915,
+    "triangle_area_gap": 0.0003711376566124247,
+    "relative_area_gap": 0.004364683186982567,
+    "triangle_relative_area_gap": 0.005521405341338511,
+    "max_relative_radial_gap": 0.003106698434816546,
+    "triangle_max_relative_radial_gap": 0.0032329304464534,
+    "reference_area": 0.06740281900352077,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 5.292210017231197e-05,
+    "relative_raw_output_error": 0.00022756788101393615,
+    "series_reference_all_outputs_covered": true,
+    "series_reference_all_capacities_covered": true,
+    "relative_center_output_error_series": 6.680192317388324e-05,
+    "relative_raw_output_error_series": 0.000310714041671034,
+    "assembly_solve_seconds": 2.501241192992893
+  },
+  {
+    "nnode": 289,
+    "ndof": 225,
+    "ntri": 512,
+    "fe_residual": 4.996003610813204e-16,
+    "equil_residual": 8.326672684688674e-17,
+    "gram_min_eig": 0.036272684109578304,
+    "time_primal_dual": 0.0033601780014578253,
+    "time_flux": 0.006318276995443739,
+    "time_total": 0.00967924200813286,
+    "strategy": "envelope",
+    "step": 0,
+    "contrast": 1.0,
+    "J": [
+      [
+        0.28201158293617,
+        0.036087306250260597
+      ],
+      [
+        0.03608730625026061,
+        0.2902823612233037
+      ],
+      [
+        0.09709708055190851,
+        0.09021406093510022
+      ]
+    ],
+    "C": [
+      [
+        0.3002700102306632,
+        0.03614411660517546
+      ],
+      [
+        0.03614411660517549,
+        0.3084451390407893
+      ],
+      [
+        0.0968087024993936,
+        0.09068695551132541
+      ]
+    ],
+    "G": [
+      [
+        0.036516854588986014,
+        0.00011362070982963336
+      ],
+      [
+        0.00011362070982963348,
+        0.03632555563497116
+      ]
+    ],
+    "Z2": [
+      0.036516854588986014,
+      0.03632555563497116,
+      0.03640158064274571
+    ],
+    "area_in": 0.05191889352156534,
+    "triangle_area_in": 0.0487744335725707,
+    "area_out": 0.09030900070569473,
+    "triangle_area_out": 0.09792633318921815,
+    "area_gap": 0.038390107184129385,
+    "triangle_area_gap": 0.04915189961664745,
+    "relative_area_gap": 0.7394246021091232,
+    "triangle_relative_area_gap": 1.0077390144062899,
+    "max_relative_radial_gap": 0.44030601284889226,
+    "triangle_max_relative_radial_gap": 0.4900953389408965,
+    "reference_area": 0.06740281900352077,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.014925428062784426,
+    "relative_raw_output_error": 0.07482455830743694,
+    "series_reference_all_outputs_covered": true,
+    "series_reference_all_capacities_covered": true,
+    "relative_center_output_error_series": 0.015007351874630207,
+    "relative_raw_output_error_series": 0.07490150060294305,
+    "assembly_solve_seconds": 0.00967924200813286
+  },
+  {
+    "nnode": 373,
+    "ndof": 309,
+    "ntri": 680,
+    "fe_residual": 4.996003610813204e-16,
+    "equil_residual": 2.0990154059319366e-16,
+    "gram_min_eig": 0.01702685031405382,
+    "time_primal_dual": 0.003925305005395785,
+    "time_flux": 0.0077445339993573725,
+    "time_total": 0.01167051300581079,
+    "strategy": "envelope",
+    "step": 1,
+    "contrast": 1.0,
+    "J": [
+      [
+        0.2948170866318482,
+        0.03608557579590444
+      ],
+      [
+        0.03608557579590444,
+        0.2989731701443984
+      ],
+      [
+        0.09640745844200087,
+        0.09095039379937361
+      ]
+    ],
+    "C": [
+      [
+        0.303330540853682,
+        0.03607717487990708
+      ],
+      [
+        0.036077174879907116,
+        0.3099148030845916
+      ],
+      [
+        0.09626947588031315,
+        0.0911004767397837
+      ]
+    ],
+    "G": [
+      [
+        0.017026908443667013,
+        -1.6801831994828383e-05
+      ],
+      [
+        -1.680183199482841e-05,
+        0.02188326588038655
+      ]
+    ],
+    "Z2": [
+      0.017026908443667013,
+      0.02188326588038655,
+      0.01619039334537463
+    ],
+    "area_in": 0.059434613642889086,
+    "triangle_area_in": 0.057530407089509294,
+    "area_out": 0.07781708801338491,
+    "triangle_area_out": 0.08076827236831043,
+    "area_gap": 0.018382474370495824,
+    "triangle_area_gap": 0.02323786527880113,
+    "relative_area_gap": 0.3092890361994496,
+    "triangle_relative_area_gap": 0.4039231852235332,
+    "max_relative_radial_gap": 0.18874391021589468,
+    "triangle_max_relative_radial_gap": 0.2203832926285921,
+    "reference_area": 0.06740281900352077,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.009358793936626057,
+    "relative_raw_output_error": 0.04433367201373789,
+    "series_reference_all_outputs_covered": true,
+    "series_reference_all_capacities_covered": true,
+    "relative_center_output_error_series": 0.009438292380214023,
+    "relative_raw_output_error_series": 0.044410363741478796,
+    "assembly_solve_seconds": 0.01167051300581079
+  },
+  {
+    "nnode": 660,
+    "ndof": 596,
+    "ntri": 1254,
+    "fe_residual": 6.800116025829084e-16,
+    "equil_residual": 1.6306400674181987e-16,
+    "gram_min_eig": 0.009030142382357085,
+    "time_primal_dual": 0.006284962990321219,
+    "time_flux": 0.014250854001147673,
+    "time_total": 0.02053663699189201,
+    "strategy": "envelope",
+    "step": 2,
+    "contrast": 1.0,
+    "J": [
+      [
+        0.2984236312338316,
+        0.03602242449186469
+      ],
+      [
+        0.03602242449186468,
+        0.3072821974504212
+      ],
+      [
+        0.09591668670333839,
+        0.09104259468373191
+      ]
+    ],
+    "C": [
+      [
+        0.3035907004414652,
+        0.03605548983406726
+      ],
+      [
+        0.036055489834067395,
+        0.31179894551304305
+      ],
+      [
+        0.09623564168776941,
+        0.09132779627567184
+      ]
+    ],
+    "G": [
+      [
+        0.010334138415266331,
+        6.61306844051123e-05
+      ],
+      [
+        6.61306844051123e-05,
+        0.009033496125243965
+      ]
+    ],
+    "Z2": [
+      0.010334138415266331,
+      0.009033496125243965,
+      0.007023478474902968
+    ],
+    "area_in": 0.06351444900229039,
+    "triangle_area_in": 0.0625368232326019,
+    "area_out": 0.07206653601010718,
+    "triangle_area_out": 0.07326427755383207,
+    "area_gap": 0.008552087007816789,
+    "triangle_area_gap": 0.010727454321230165,
+    "relative_area_gap": 0.13464789732346402,
+    "triangle_relative_area_gap": 0.17153820368089456,
+    "max_relative_radial_gap": 0.09262734566104734,
+    "triangle_max_relative_radial_gap": 0.09262734566104734,
+    "reference_area": 0.06740281900352077,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.0040314746991799485,
+    "relative_raw_output_error": 0.020982712966263667,
+    "series_reference_all_outputs_covered": true,
+    "series_reference_all_capacities_covered": true,
+    "relative_center_output_error_series": 0.00411430450759801,
+    "relative_raw_output_error_series": 0.021064133023487343,
+    "assembly_solve_seconds": 0.02053663699189201
+  },
+  {
+    "nnode": 1219,
+    "ndof": 1132,
+    "ntri": 2349,
+    "fe_residual": 6.643990912991171e-16,
+    "equil_residual": 1.3921155894713877e-16,
+    "gram_min_eig": 0.004445215908677695,
+    "time_primal_dual": 0.011409608006943017,
+    "time_flux": 0.02596297999843955,
+    "time_total": 0.03737330000149086,
+    "strategy": "envelope",
+    "step": 3,
+    "contrast": 1.0,
+    "J": [
+      [
+        0.3022439935918717,
+        0.03608869874273388
+      ],
+      [
+        0.03608869874273385,
+        0.3096226569920213
+      ],
+      [
+        0.09617199462067048,
+        0.09132561838603986
+      ]
+    ],
+    "C": [
+      [
+        0.30446663367946464,
+        0.03608438561612442
+      ],
+      [
+        0.03608438561612435,
+        0.312424199840786
+      ],
+      [
+        0.09627378875921827,
+        0.09142062656816843
+      ]
+    ],
+    "G": [
+      [
+        0.004445280175182727,
+        -8.626253219731726e-06
+      ],
+      [
+        -8.62625321973172e-06,
+        0.00560308569752822
+      ]
+    ],
+    "Z2": [
+      0.004445280175182727,
+      0.00560308569752822,
+      0.0035531855352093676
+    ],
+    "area_in": 0.06536884394824546,
+    "triangle_area_in": 0.06483796757055153,
+    "area_out": 0.06970390310003552,
+    "triangle_area_out": 0.07029335554714894,
+    "area_gap": 0.004335059151790055,
+    "triangle_area_gap": 0.005455387976597406,
+    "relative_area_gap": 0.06631690098760588,
+    "triangle_relative_area_gap": 0.08413878751923069,
+    "max_relative_radial_gap": 0.04215104182411224,
+    "triangle_max_relative_radial_gap": 0.048457561996477716,
+    "reference_area": 0.06740281900352077,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.0013375190433146725,
+    "relative_raw_output_error": 0.010292637543352795,
+    "series_reference_all_outputs_covered": true,
+    "series_reference_all_capacities_covered": true,
+    "relative_center_output_error_series": 0.0014176611900574303,
+    "relative_raw_output_error_series": 0.010372061046475096,
+    "assembly_solve_seconds": 0.03737330000149086
+  },
+  {
+    "nnode": 2353,
+    "ndof": 2260,
+    "ntri": 4611,
+    "fe_residual": 9.957312752106873e-16,
+    "equil_residual": 1.3704315460216776e-16,
+    "gram_min_eig": 0.0024821782192898114,
+    "time_primal_dual": 0.02222403499763459,
+    "time_flux": 0.05366591400525067,
+    "time_total": 0.07589092700800393,
+    "strategy": "envelope",
+    "step": 4,
+    "contrast": 1.0,
+    "J": [
+      [
+        0.3031436069366403,
+        0.03606367118912374
+      ],
+      [
+        0.03606367118912371,
+        0.31136105306106565
+      ],
+      [
+        0.0961841931634184,
+        0.09136419812710371
+      ]
+    ],
+    "C": [
+      [
+        0.30454360325883423,
+        0.036087570017746
+      ],
+      [
+        0.036087570017746054,
+        0.3126057364317923
+      ],
+      [
+        0.09627666128870106,
+        0.0914544702026204
+      ]
+    ],
+    "G": [
+      [
+        0.0027999926443854017,
+        4.779765724312059e-05
+      ],
+      [
+        4.7797657243120574e-05,
+        0.002489366741450955
+      ]
+    ],
+    "Z2": [
+      0.0027999926443854017,
+      0.002489366741450955,
+      0.0018025955884044926
+    ],
+    "area_in": 0.06633963544328933,
+    "triangle_area_in": 0.06606525201343345,
+    "area_out": 0.06860403779662297,
+    "triangle_area_out": 0.0688934912165316,
+    "area_gap": 0.002264402353333639,
+    "triangle_area_gap": 0.0028282392030981457,
+    "relative_area_gap": 0.03413347598615267,
+    "triangle_relative_area_gap": 0.04280978452217305,
+    "max_relative_radial_gap": 0.02361040759768195,
+    "triangle_max_relative_radial_gap": 0.02361040759768195,
+    "reference_area": 0.06740281900352077,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.000905353864813267,
+    "relative_raw_output_error": 0.005498222718880572,
+    "series_reference_all_outputs_covered": true,
+    "series_reference_all_capacities_covered": true,
+    "relative_center_output_error_series": 0.000988443657340489,
+    "relative_raw_output_error_series": 0.005580930545072907,
+    "assembly_solve_seconds": 0.07589092700800393
+  },
+  {
+    "nnode": 4284,
+    "ndof": 4123,
+    "ntri": 8405,
+    "fe_residual": 9.43689570931383e-16,
+    "equil_residual": 4.3281350725621337e-16,
+    "gram_min_eig": 0.0012900620890973424,
+    "time_primal_dual": 0.036662825994426385,
+    "time_flux": 0.11035035600070842,
+    "time_total": 0.14701395999873057,
+    "strategy": "envelope",
+    "step": 5,
+    "contrast": 1.0,
+    "J": [
+      [
+        0.304096551680213,
+        0.03610431411350114
+      ],
+      [
+        0.03610431411350111,
+        0.3119635637308015
+      ],
+      [
+        0.09626291606383108,
+        0.09145417558745277
+      ]
+    ],
+    "C": [
+      [
+        0.30474168449272926,
+        0.03610049262799152
+      ],
+      [
+        0.03610049262799139,
+        0.3127520952560865
+      ],
+      [
+        0.09629123493281924,
+        0.09148515445726789
+      ]
+    ],
+    "G": [
+      [
+        0.0012902656250219145,
+        -7.642971022132897e-06
+      ],
+      [
+        -7.642971022132893e-06,
+        0.0015770630505635157
+      ]
+    ],
+    "Z2": [
+      0.0012902656250219145,
+      0.0015770630505635157,
+      0.0009963362301115548
+    ],
+    "area_in": 0.0668147311994772,
+    "triangle_area_in": 0.06665832237971124,
+    "area_out": 0.06803879557357606,
+    "triangle_area_out": 0.06819992460952579,
+    "area_gap": 0.00122406437409886,
+    "triangle_area_gap": 0.0015416022298145454,
+    "relative_area_gap": 0.018320276862962784,
+    "triangle_relative_area_gap": 0.023126928113086778,
+    "max_relative_radial_gap": 0.011844594666069977,
+    "triangle_max_relative_radial_gap": 0.013426752242656971,
+    "reference_area": 0.06740281900352077,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.00028940289512519827,
+    "relative_raw_output_error": 0.00280994019586887,
+    "series_reference_all_outputs_covered": true,
+    "series_reference_all_capacities_covered": true,
+    "relative_center_output_error_series": 0.0003696291526458748,
+    "relative_raw_output_error_series": 0.0028899641815769185,
+    "assembly_solve_seconds": 0.14701395999873057
+  },
+  {
+    "nnode": 8223,
+    "ndof": 8047,
+    "ntri": 16268,
+    "fe_residual": 1.3322676295501878e-15,
+    "equil_residual": 2.2985086056692694e-16,
+    "gram_min_eig": 0.0007173014714328288,
+    "time_primal_dual": 0.08225850299641024,
+    "time_flux": 0.28515545699337963,
+    "time_total": 0.36741481100034434,
+    "strategy": "envelope",
+    "step": 6,
+    "contrast": 1.0,
+    "J": [
+      [
+        0.3043825683204654,
+        0.03609748085143847
+      ],
+      [
+        0.036097480851438456,
+        0.3124417299578682
+      ],
+      [
+        0.09626890681169303,
+        0.09146813930166771
+      ]
+    ],
+    "C": [
+      [
+        0.3047667905662936,
+        0.03610145034742121
+      ],
+      [
+        0.03610145034742153,
+        0.3128009968831803
+      ],
+      [
+        0.0962927106611241,
+        0.09149264042289756
+      ]
+    ],
+    "G": [
+      [
+        0.0007684444916427859,
+        7.938991960642522e-06
+      ],
+      [
+        7.938991960642522e-06,
+        0.0007185338506136515
+      ]
+    ],
+    "Z2": [
+      0.0007684444916427859,
+      0.0007185338506136515,
+      0.0005114986194250726
+    ],
+    "area_in": 0.06709763773892391,
+    "triangle_area_in": 0.0670179475199695,
+    "area_out": 0.06773460468883657,
+    "triangle_area_out": 0.06781548286224467,
+    "area_gap": 0.0006369669499126651,
+    "triangle_area_gap": 0.0007975353422751685,
+    "relative_area_gap": 0.009493135248532828,
+    "triangle_relative_area_gap": 0.011900324790423116,
+    "max_relative_radial_gap": 0.006532075297125561,
+    "triangle_max_relative_radial_gap": 0.006626190868764397,
+    "reference_area": 0.06740281900352077,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.00017315906058207567,
+    "relative_raw_output_error": 0.0014336497903995554,
+    "series_reference_all_outputs_covered": true,
+    "series_reference_all_capacities_covered": true,
+    "relative_center_output_error_series": 0.0002563097461534235,
+    "relative_raw_output_error_series": 0.0015166956471505027,
+    "assembly_solve_seconds": 0.36741481100034434
+  },
+  {
+    "nnode": 15214,
+    "ndof": 14933,
+    "ntri": 30145,
+    "fe_residual": 1.2030307305899157e-15,
+    "equil_residual": 2.1337098754514727e-16,
+    "gram_min_eig": 0.0003641484155816504,
+    "time_primal_dual": 0.15786686399951577,
+    "time_flux": 0.6332739150093403,
+    "time_total": 0.7911418550065719,
+    "strategy": "envelope",
+    "step": 7,
+    "contrast": 1.0,
+    "J": [
+      [
+        0.3046351728771183,
+        0.03610499265749318
+      ],
+      [
+        0.03610499265749315,
+        0.31260713230353787
+      ],
+      [
+        0.09628774077699513,
+        0.09148791648239883
+      ]
+    ],
+    "C": [
+      [
+        0.30481725995793213,
+        0.03610423773748638
+      ],
+      [
+        0.036104237737486125,
+        0.31283347775369963
+      ],
+      [
+        0.09629570469454013,
+        0.09149909460024323
+      ]
+    ],
+    "G": [
+      [
+        0.0003641741616052186,
+        -1.5098400240714755e-06
+      ],
+      [
+        -1.5098400240714757e-06,
+        0.00045269090029760904
+      ]
+    ],
+    "Z2": [
+      0.0003641741616052186,
+      0.00045269090029760904,
+      0.0002802949926141372
+    ],
+    "area_in": 0.06723437469307804,
+    "triangle_area_in": 0.06718974746573717,
+    "area_out": 0.06758106340701547,
+    "triangle_area_out": 0.06762610718223186,
+    "area_gap": 0.0003466887139374347,
+    "triangle_area_gap": 0.0004363597164946942,
+    "relative_area_gap": 0.00515642058872494,
+    "triangle_relative_area_gap": 0.00649443900227802,
+    "max_relative_radial_gap": 0.0033233522555493555,
+    "triangle_max_relative_radial_gap": 0.0037932536816624508,
+    "reference_area": 0.06740281900352077,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 5.17105212663753e-05,
+    "relative_raw_output_error": 0.0007527762890965629,
+    "series_reference_all_outputs_covered": true,
+    "series_reference_all_capacities_covered": true,
+    "relative_center_output_error_series": 0.00010951125894194784,
+    "relative_raw_output_error_series": 0.0008329653611424224,
+    "assembly_solve_seconds": 0.7911418550065719
+  },
+  {
+    "nnode": 28407,
+    "ndof": 28072,
+    "ntri": 56477,
+    "fe_residual": 1.7765736798347476e-15,
+    "equil_residual": 1.4311468676808659e-16,
+    "gram_min_eig": 0.00021095748026810987,
+    "time_primal_dual": 0.32969131199934054,
+    "time_flux": 1.9064662259916076,
+    "time_total": 2.236159553998732,
+    "strategy": "envelope",
+    "step": 8,
+    "contrast": 1.0,
+    "J": [
+      [
+        0.30471787591995275,
+        0.036103892478909626
+      ],
+      [
+        0.036103892478909626,
+        0.3127432176715052
+      ],
+      [
+        0.09629007276216121,
+        0.09149532780024405
+      ]
+    ],
+    "C": [
+      [
+        0.30482450429949937,
+        0.036104651172598985
+      ],
+      [
+        0.036104651172598194,
+        0.31284919710441184
+      ],
+      [
+        0.0962960544498305,
+        0.09150185563361156
+      ]
+    ],
+    "G": [
+      [
+        0.00021325675905569055,
+        1.517387355243251e-06
+      ],
+      [
+        1.517387355243251e-06,
+        0.00021195886574528153
+      ]
+    ],
+    "Z2": [
+      0.00021325675905569055,
+      0.00021195886574528153,
+      0.00015101013738575938
+    ],
+    "area_in": 0.06731251121188202,
+    "triangle_area_in": 0.06728911720797465,
+    "area_out": 0.06749701842817386,
+    "triangle_area_out": 0.06752052843537576,
+    "area_gap": 0.00018450721629184597,
+    "triangle_area_gap": 0.00023141122740111264,
+    "relative_area_gap": 0.0027410538244675786,
+    "triangle_relative_area_gap": 0.003439058751296671,
+    "max_relative_radial_gap": 0.001865309141439694,
+    "triangle_max_relative_radial_gap": 0.0019400657830122865,
+    "reference_area": 0.06740281900352077,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 3.195396539810154e-05,
+    "relative_raw_output_error": 0.0003336298790585328,
+    "series_reference_all_outputs_covered": true,
+    "series_reference_all_capacities_covered": true,
+    "relative_center_output_error_series": 6.69881323835324e-05,
+    "relative_raw_output_error_series": 0.00041676721906040384,
+    "assembly_solve_seconds": 2.236159553998732
+  },
+  {
+    "nnode": 289,
+    "ndof": 225,
+    "ntri": 512,
+    "fe_residual": 4.996003610813204e-16,
+    "equil_residual": 8.326672684688674e-17,
+    "gram_min_eig": 0.036272684109578304,
+    "time_primal_dual": 0.0036722319928230718,
+    "time_flux": 0.007253057992784306,
+    "time_total": 0.010926071990979835,
+    "strategy": "goal",
+    "step": 0,
+    "contrast": 1.0,
+    "J": [
+      [
+        0.28201158293617,
+        0.036087306250260597
+      ],
+      [
+        0.03608730625026061,
+        0.2902823612233037
+      ],
+      [
+        0.09709708055190851,
+        0.09021406093510022
+      ]
+    ],
+    "C": [
+      [
+        0.3002700102306632,
+        0.03614411660517546
+      ],
+      [
+        0.03614411660517549,
+        0.3084451390407893
+      ],
+      [
+        0.0968087024993936,
+        0.09068695551132541
+      ]
+    ],
+    "G": [
+      [
+        0.036516854588986014,
+        0.00011362070982963336
+      ],
+      [
+        0.00011362070982963348,
+        0.03632555563497116
+      ]
+    ],
+    "Z2": [
+      0.036516854588986014,
+      0.03632555563497116,
+      0.03640158064274571
+    ],
+    "area_in": 0.05191889352156534,
+    "triangle_area_in": 0.0487744335725707,
+    "area_out": 0.09030900070569473,
+    "triangle_area_out": 0.09792633318921815,
+    "area_gap": 0.038390107184129385,
+    "triangle_area_gap": 0.04915189961664745,
+    "relative_area_gap": 0.7394246021091232,
+    "triangle_relative_area_gap": 1.0077390144062899,
+    "max_relative_radial_gap": 0.44030601284889226,
+    "triangle_max_relative_radial_gap": 0.4900953389408965,
+    "reference_area": 0.06740281900352077,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.014925428062784426,
+    "relative_raw_output_error": 0.07482455830743694,
+    "series_reference_all_outputs_covered": true,
+    "series_reference_all_capacities_covered": true,
+    "relative_center_output_error_series": 0.015007351874630207,
+    "relative_raw_output_error_series": 0.07490150060294305,
+    "assembly_solve_seconds": 0.010926071990979835
+  },
+  {
+    "nnode": 382,
+    "ndof": 318,
+    "ntri": 698,
+    "fe_residual": 4.440892098500626e-16,
+    "equil_residual": 2.5673907444456745e-16,
+    "gram_min_eig": 0.01684759030483067,
+    "time_primal_dual": 0.00361703299859073,
+    "time_flux": 0.008645905996672809,
+    "time_total": 0.012263691998668946,
+    "strategy": "goal",
+    "step": 1,
+    "contrast": 1.0,
+    "J": [
+      [
+        0.29478955261394646,
+        0.036075511850920255
+      ],
+      [
+        0.03607551185092025,
+        0.3031283408566685
+      ],
+      [
+        0.09640788297921293,
+        0.09107643270289756
+      ]
+    ],
+    "C": [
+      [
+        0.3033199801707584,
+        0.036069549808617526
+      ],
+      [
+        0.036069549808617575,
+        0.31155246935942554
+      ],
+      [
+        0.09628530184241507,
+        0.09116115016853493
+      ]
+    ],
+    "G": [
+      [
+        0.017060855113623413,
+        -1.1924084605523721e-05
+      ],
+      [
+        -1.1924084605523721e-05,
+        0.016848257005513657
+      ]
+    ],
+    "Z2": [
+      0.017060855113623413,
+      0.016848257005513657,
+      0.017983930897011377
+    ],
+    "area_in": 0.059478854456534364,
+    "triangle_area_in": 0.05759940588255151,
+    "area_out": 0.07740015580994156,
+    "triangle_area_out": 0.08025827561956239,
+    "area_gap": 0.017921301353407193,
+    "triangle_area_gap": 0.02265886973701088,
+    "relative_area_gap": 0.30130542219005957,
+    "triangle_relative_area_gap": 0.39338721276420135,
+    "max_relative_radial_gap": 0.20012435577449153,
+    "triangle_max_relative_radial_gap": 0.20841088654171966,
+    "reference_area": 0.06740281900352077,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.004919607531947234,
+    "relative_raw_output_error": 0.032904777504508924,
+    "series_reference_all_outputs_covered": true,
+    "series_reference_all_capacities_covered": true,
+    "relative_center_output_error_series": 0.005002363478721559,
+    "relative_raw_output_error_series": 0.032985206062205695,
+    "assembly_solve_seconds": 0.012263691998668946
+  },
+  {
+    "nnode": 700,
+    "ndof": 636,
+    "ntri": 1334,
+    "fe_residual": 5.551115123125783e-16,
+    "equil_residual": 1.9081958235744878e-16,
+    "gram_min_eig": 0.00844484901484568,
+    "time_primal_dual": 0.006112815986853093,
+    "time_flux": 0.013253594006528147,
+    "time_total": 0.019367219996638596,
+    "strategy": "goal",
+    "step": 2,
+    "contrast": 1.0,
+    "J": [
+      [
+        0.2996064609429607,
+        0.03603056192780586
+      ],
+      [
+        0.0360305619278059,
+        0.3077397283968998
+      ],
+      [
+        0.09594613702987448,
+        0.09104700262799484
+      ]
+    ],
+    "C": [
+      [
+        0.3038750859124255,
+        0.03605944269598474
+      ],
+      [
+        0.036059442695984774,
+        0.3119802068097112
+      ],
+      [
+        0.09624434154734306,
+        0.09131989540779199
+      ]
+    ],
+    "G": [
+      [
+        0.008537249938928232,
+        5.776153635726789e-05
+      ],
+      [
+        5.776153635726787e-05,
+        0.008480956825622239
+      ]
+    ],
+    "Z2": [
+      0.008537249938928232,
+      0.008480956825622239,
+      0.007609427707282989
+    ],
+    "area_in": 0.06362711177758817,
+    "triangle_area_in": 0.06266975093382911,
+    "area_out": 0.07189048789048885,
+    "triangle_area_out": 0.07305449338492187,
+    "area_gap": 0.008263376112900678,
+    "triangle_area_gap": 0.010384742451092763,
+    "relative_area_gap": 0.1298719348095782,
+    "triangle_relative_area_gap": 0.16570581973522863,
+    "max_relative_radial_gap": 0.0874050497260829,
+    "triangle_max_relative_radial_gap": 0.09104153354009933,
+    "reference_area": 0.06740281900352077,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.003098511411050692,
+    "relative_raw_output_error": 0.017102287250422503,
+    "series_reference_all_outputs_covered": true,
+    "series_reference_all_capacities_covered": true,
+    "relative_center_output_error_series": 0.0031814188094411813,
+    "relative_raw_output_error_series": 0.01718403002358595,
+    "assembly_solve_seconds": 0.019367219996638596
+  },
+  {
+    "nnode": 1311,
+    "ndof": 1218,
+    "ntri": 2527,
+    "fe_residual": 5.551115123125783e-16,
+    "equil_residual": 2.0209528495129803e-16,
+    "gram_min_eig": 0.004133125638289125,
+    "time_primal_dual": 0.011537539001437835,
+    "time_flux": 0.028719882990117185,
+    "time_total": 0.04025810900202487,
+    "strategy": "goal",
+    "step": 3,
+    "contrast": 1.0,
+    "J": [
+      [
+        0.30241502497439765,
+        0.03608860775331273
+      ],
+      [
+        0.03608860775331274,
+        0.31046232988794586
+      ],
+      [
+        0.09621271722864598,
+        0.09134634309453549
+      ]
+    ],
+    "C": [
+      [
+        0.3044819895475706,
+        0.03608984767113864
+      ],
+      [
+        0.03608984767113863,
+        0.31253271941724003
+      ],
+      [
+        0.09627495483306639,
+        0.09142713278986989
+      ]
+    ],
+    "G": [
+      [
+        0.004133929146343978,
+        2.479835651292651e-06
+      ],
+      [
+        2.4798356512926577e-06,
+        0.004140779058588123
+      ]
+    ],
+    "Z2": [
+      0.004133929146343978,
+      0.004140779058588123,
+      0.00395888437897169
+    ],
+    "area_in": 0.06545933385538241,
+    "triangle_area_in": 0.06495196118068026,
+    "area_out": 0.06958100492274485,
+    "triangle_area_out": 0.07014007251636463,
+    "area_gap": 0.004121671067362442,
+    "triangle_area_gap": 0.0051881113356843644,
+    "relative_area_gap": 0.06296536833797212,
+    "triangle_relative_area_gap": 0.07987613062602257,
+    "max_relative_radial_gap": 0.042921640544875246,
+    "triangle_max_relative_radial_gap": 0.04481685457534367,
+    "reference_area": 0.06740281900352077,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.0011074856068472078,
+    "relative_raw_output_error": 0.007888429999407847,
+    "series_reference_all_outputs_covered": true,
+    "series_reference_all_capacities_covered": true,
+    "relative_center_output_error_series": 0.0011905585890706475,
+    "relative_raw_output_error_series": 0.007970939043805279,
+    "assembly_solve_seconds": 0.04025810900202487
+  },
+  {
+    "nnode": 2780,
+    "ndof": 2681,
+    "ntri": 5459,
+    "fe_residual": 7.962380754733545e-16,
+    "equil_residual": 1.9386212470398623e-16,
+    "gram_min_eig": 0.0019785654512732417,
+    "time_primal_dual": 0.025567989010596648,
+    "time_flux": 0.06965032400330529,
+    "time_total": 0.09521913900971413,
+    "strategy": "goal",
+    "step": 4,
+    "contrast": 1.0,
+    "J": [
+      [
+        0.30365507331075375,
+        0.036072711336828316
+      ],
+      [
+        0.03607271133682831,
+        0.31167101474127984
+      ],
+      [
+        0.09619069204816769,
+        0.09138832835556301
+      ]
+    ],
+    "C": [
+      [
+        0.30466002171089795,
+        0.03609394224963274
+      ],
+      [
+        0.03609394224963281,
+        0.31268907067156326
+      ],
+      [
+        0.09627455484682476,
+        0.09146531559590394
+      ]
+    ],
+    "G": [
+      [
+        0.0020098968002863994,
+        4.2461825607883585e-05
+      ],
+      [
+        4.2461825607883585e-05,
+        0.002036111860564368
+      ]
+    ],
+    "Z2": [
+      0.0020098968002863994,
+      0.002036111860564368,
+      0.0018892960157387358
+    ],
+    "area_in": 0.06645766396624161,
+    "triangle_area_in": 0.06621236103699972,
+    "area_out": 0.06846013168437795,
+    "triangle_area_out": 0.06871718194467677,
+    "area_gap": 0.002002467718136336,
+    "triangle_area_gap": 0.0025048209076770495,
+    "relative_area_gap": 0.030131479179790702,
+    "triangle_relative_area_gap": 0.037830110094961664,
+    "max_relative_radial_gap": 0.020447629472134733,
+    "triangle_max_relative_radial_gap": 0.021439465061068662,
+    "reference_area": 0.06740281900352077,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.0005234280882624463,
+    "relative_raw_output_error": 0.003820291182683942,
+    "series_reference_all_outputs_covered": true,
+    "series_reference_all_capacities_covered": true,
+    "relative_center_output_error_series": 0.000606549643679858,
+    "relative_raw_output_error_series": 0.0039031385541973907,
+    "assembly_solve_seconds": 0.09521913900971413
+  },
+  {
+    "nnode": 5086,
+    "ndof": 4912,
+    "ntri": 9996,
+    "fe_residual": 1.1102230246251565e-15,
+    "equil_residual": 1.1449174941446927e-16,
+    "gram_min_eig": 0.001069134401089325,
+    "time_primal_dual": 0.04598711899598129,
+    "time_flux": 0.14113260099838953,
+    "time_total": 0.18712040199898183,
+    "strategy": "goal",
+    "step": 5,
+    "contrast": 1.0,
+    "J": [
+      [
+        0.30421995960047654,
+        0.036104070271777415
+      ],
+      [
+        0.03610407027177739,
+        0.31223234916781945
+      ],
+      [
+        0.09627234667661583,
+        0.09147097897829078
+      ]
+    ],
+    "C": [
+      [
+        0.30475480351022693,
+        0.036102218322419846
+      ],
+      [
+        0.036102218322420145,
+        0.3127793110282933
+      ],
+      [
+        0.09628953295134632,
+        0.09148876430670148
+      ]
+    ],
+    "G": [
+      [
+        0.0010696878194889504,
+        -3.703898718880815e-06
+      ],
+      [
+        -3.7038987188808143e-06,
+        0.0010939237209402956
+      ]
+    ],
+    "Z2": [
+      0.0010696878194889504,
+      0.0010939237209402956,
+      0.0009642029569636576
+    ],
+    "area_in": 0.06690356531340577,
+    "triangle_area_in": 0.0667702272720952,
+    "area_out": 0.06794289269849482,
+    "triangle_area_out": 0.06807954454878085,
+    "area_gap": 0.0010393273850890505,
+    "triangle_area_gap": 0.001309317276685651,
+    "relative_area_gap": 0.01553470850500094,
+    "triangle_relative_area_gap": 0.019609297888863775,
+    "max_relative_radial_gap": 0.01060303052625308,
+    "triangle_max_relative_radial_gap": 0.01115916732204465,
+    "reference_area": 0.06740281900352077,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.00021248414707527666,
+    "relative_raw_output_error": 0.001967108709967415,
+    "series_reference_all_outputs_covered": true,
+    "series_reference_all_capacities_covered": true,
+    "relative_center_output_error_series": 0.00029563156217241016,
+    "relative_raw_output_error_series": 0.0020501102015612472,
+    "assembly_solve_seconds": 0.18712040199898183
+  },
+  {
+    "nnode": 10085,
+    "ndof": 9897,
+    "ntri": 19980,
+    "fe_residual": 1.2490009027033011e-15,
+    "equil_residual": 1.9081958235744878e-16,
+    "gram_min_eig": 0.0005463012006437164,
+    "time_primal_dual": 0.10681473799922969,
+    "time_flux": 0.348985762000666,
+    "time_total": 0.4558013740024762,
+    "strategy": "goal",
+    "step": 6,
+    "contrast": 1.0,
+    "J": [
+      [
+        0.30451198235903204,
+        0.03609770774049255
+      ],
+      [
+        0.036097707740492486,
+        0.31254085214934046
+      ],
+      [
+        0.09626751113112013,
+        0.09147612566473251
+      ]
+    ],
+    "C": [
+      [
+        0.3047913528265608,
+        0.03610302792117701
+      ],
+      [
+        0.03610302792117655,
+        0.31281855338099085
+      ],
+      [
+        0.09629095547287553,
+        0.09149562297851083
+      ]
+    ],
+    "G": [
+      [
+        0.0005587409350448105,
+        1.064036136243806e-05
+      ],
+      [
+        1.064036136243806e-05,
+        0.0005554024632810687
+      ]
+    ],
+    "Z2": [
+      0.0005587409350448105,
+      0.0005554024632810687,
+      0.000519220077930284
+    ],
+    "area_in": 0.06713918321829918,
+    "triangle_area_in": 0.06707053610458799,
+    "area_out": 0.06768951355096516,
+    "triangle_area_out": 0.06775906066105421,
+    "area_gap": 0.0005503303326659797,
+    "triangle_area_gap": 0.0006885245564662162,
+    "relative_area_gap": 0.008196857725787526,
+    "triangle_relative_area_gap": 0.010265678440269951,
+    "max_relative_radial_gap": 0.005609340919576988,
+    "triangle_max_relative_radial_gap": 0.0058340460120899235,
+    "reference_area": 0.06740281900352077,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 9.257939163698805e-05,
+    "relative_raw_output_error": 0.0010090903129286847,
+    "series_reference_all_outputs_covered": true,
+    "series_reference_all_capacities_covered": true,
+    "relative_center_output_error_series": 0.00017573677862346248,
+    "relative_raw_output_error_series": 0.0010921714782052405,
+    "assembly_solve_seconds": 0.4558013740024762
+  },
+  {
+    "nnode": 17970,
+    "ndof": 17652,
+    "ntri": 35620,
+    "fe_residual": 1.2771901591879242e-15,
+    "equil_residual": 1.9255430583342559e-16,
+    "gram_min_eig": 0.00029936322270948256,
+    "time_primal_dual": 0.2236981169990031,
+    "time_flux": 0.9431317199923797,
+    "time_total": 1.1668308839871315,
+    "strategy": "goal",
+    "step": 7,
+    "contrast": 1.0,
+    "J": [
+      [
+        0.3046699783378568,
+        0.03610571367770258
+      ],
+      [
+        0.03610571367770259,
+        0.312688741029147
+      ],
+      [
+        0.09629003217461424,
+        0.09149606860003569
+      ]
+    ],
+    "C": [
+      [
+        0.30481974638794107,
+        0.036105108373884635
+      ],
+      [
+        0.03610510837388462,
+        0.3128426613976216
+      ],
+      [
+        0.09629505355794764,
+        0.09150141259981169
+      ]
+    ],
+    "G": [
+      [
+        0.0002995361001398672,
+        -1.210607646623624e-06
+      ],
+      [
+        -1.210607646623624e-06,
+        0.00030784073692751937
+      ]
+    ],
+    "Z2": [
+      0.0002995361001398672,
+      0.00030784073692751937,
+      0.0002790305704722904
+    ],
+    "area_in": 0.06725839940548164,
+    "triangle_area_in": 0.06722007999718928,
+    "area_out": 0.06755417029434523,
+    "triangle_area_out": 0.06759279842320678,
+    "area_gap": 0.0002957708888635807,
+    "triangle_area_gap": 0.00037271842601750704,
+    "relative_area_gap": 0.004397530888007944,
+    "triangle_relative_area_gap": 0.005544748325695116,
+    "max_relative_radial_gap": 0.00300676107693496,
+    "triangle_max_relative_radial_gap": 0.003170704691258537,
+    "reference_area": 0.06740281900352077,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 2.953923230628601e-05,
+    "relative_raw_output_error": 0.0004919143826691187,
+    "series_reference_all_outputs_covered": true,
+    "series_reference_all_capacities_covered": true,
+    "relative_center_output_error_series": 8.259577798807139e-05,
+    "relative_raw_output_error_series": 0.0005738883587681157,
+    "assembly_solve_seconds": 1.1668308839871315
+  },
+  {
+    "nnode": 289,
+    "ndof": 225,
+    "ntri": 512,
+    "fe_residual": 4.996003610813204e-16,
+    "equil_residual": 8.326672684688674e-17,
+    "gram_min_eig": 0.036272684109578304,
+    "time_primal_dual": 0.004208005004329607,
+    "time_flux": 0.006922765998751856,
+    "time_total": 0.011132093000924215,
+    "strategy": "uniform",
+    "step": 0,
+    "contrast": 1.0,
+    "J": [
+      [
+        0.28201158293617,
+        0.036087306250260597
+      ],
+      [
+        0.03608730625026061,
+        0.2902823612233037
+      ],
+      [
+        0.09709708055190851,
+        0.09021406093510022
+      ]
+    ],
+    "C": [
+      [
+        0.3002700102306632,
+        0.03614411660517546
+      ],
+      [
+        0.03614411660517549,
+        0.3084451390407893
+      ],
+      [
+        0.0968087024993936,
+        0.09068695551132541
+      ]
+    ],
+    "G": [
+      [
+        0.036516854588986014,
+        0.00011362070982963336
+      ],
+      [
+        0.00011362070982963348,
+        0.03632555563497116
+      ]
+    ],
+    "Z2": [
+      0.036516854588986014,
+      0.03632555563497116,
+      0.03640158064274571
+    ],
+    "area_in": 0.05191889352156534,
+    "triangle_area_in": 0.0487744335725707,
+    "area_out": 0.09030900070569473,
+    "triangle_area_out": 0.09792633318921815,
+    "area_gap": 0.038390107184129385,
+    "triangle_area_gap": 0.04915189961664745,
+    "relative_area_gap": 0.7394246021091232,
+    "triangle_relative_area_gap": 1.0077390144062899,
+    "max_relative_radial_gap": 0.44030601284889226,
+    "triangle_max_relative_radial_gap": 0.4900953389408965,
+    "reference_area": 0.06740281900352077,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.014925428062784426,
+    "relative_raw_output_error": 0.07482455830743694,
+    "series_reference_all_outputs_covered": true,
+    "series_reference_all_capacities_covered": true,
+    "relative_center_output_error_series": 0.015007351874630207,
+    "relative_raw_output_error_series": 0.07490150060294305,
+    "assembly_solve_seconds": 0.011132093000924215
+  },
+  {
+    "nnode": 1089,
+    "ndof": 961,
+    "ntri": 2048,
+    "fe_residual": 4.85722573273506e-16,
+    "equil_residual": 3.3306690738754696e-16,
+    "gram_min_eig": 0.00993018923669436,
+    "time_primal_dual": 0.0076790339953731745,
+    "time_flux": 0.019391968002310023,
+    "time_total": 0.027071682998212054,
+    "strategy": "uniform",
+    "step": 1,
+    "contrast": 1.0,
+    "J": [
+      [
+        0.2986182592788797,
+        0.03610320666416435
+      ],
+      [
+        0.03610320666416436,
+        0.3067036084245627
+      ],
+      [
+        0.09650319670021397,
+        0.09117979652469986
+      ]
+    ],
+    "C": [
+      [
+        0.30361305792414306,
+        0.036115770118333716
+      ],
+      [
+        0.036115770118333744,
+        0.31167401681336676
+      ],
+      [
+        0.09642408714251358,
+        0.09130331460477022
+      ]
+    ],
+    "G": [
+      [
+        0.009989597290525922,
+        2.512690833852052e-05
+      ],
+      [
+        2.512690833852052e-05,
+        0.009940816777607287
+      ]
+    ],
+    "Z2": [
+      0.009989597290525922,
+      0.009940816777607287,
+      0.009959511391811247
+    ],
+    "area_in": 0.06266127176986373,
+    "triangle_area_in": 0.061499753889976666,
+    "area_out": 0.07282836280318922,
+    "triangle_area_out": 0.07430488490095549,
+    "area_gap": 0.010167091033325484,
+    "triangle_area_gap": 0.012805131010978826,
+    "relative_area_gap": 0.16225478267766721,
+    "triangle_relative_area_gap": 0.20821434560351676,
+    "max_relative_radial_gap": 0.10908672756778759,
+    "triangle_max_relative_radial_gap": 0.11391360834453271,
+    "reference_area": 0.06740281900352077,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.003958128088036269,
+    "relative_raw_output_error": 0.02034421051303678,
+    "series_reference_all_outputs_covered": true,
+    "series_reference_all_capacities_covered": true,
+    "relative_center_output_error_series": 0.0040409639963315805,
+    "relative_raw_output_error_series": 0.02042568367137212,
+    "assembly_solve_seconds": 0.027071682998212054
+  },
+  {
+    "nnode": 4225,
+    "ndof": 3969,
+    "ntri": 8192,
+    "fe_residual": 1.0026701691145945e-15,
+    "equil_residual": 2.914335439641036e-16,
+    "gram_min_eig": 0.002560825542397766,
+    "time_primal_dual": 0.026210172989522107,
+    "time_flux": 0.1167425280000316,
+    "time_total": 0.14295344999118242,
+    "strategy": "uniform",
+    "step": 2,
+    "contrast": 1.0,
+    "J": [
+      [
+        0.30324258593933157,
+        0.036105282112571156
+      ],
+      [
+        0.03610528211257112,
+        0.3112810685092517
+      ],
+      [
+        0.09634896265898056,
+        0.09142378622510128
+      ]
+    ],
+    "C": [
+      [
+        0.30453037956238466,
+        0.03610832451642839
+      ],
+      [
+        0.036108324516428286,
+        0.3125627353662136
+      ],
+      [
+        0.09632874079760265,
+        0.09145485328872763
+      ]
+    ],
+    "G": [
+      [
+        0.0025755872461003136,
+        6.084807713190604e-06
+      ],
+      [
+        6.0848077131906045e-06,
+        0.0025633337139240727
+      ]
+    ],
+    "Z2": [
+      0.0025755872461003136,
+      0.0025633337139240727,
+      0.0025679884373221696
+    ],
+    "area_in": 0.06613644238845427,
+    "triangle_area_in": 0.06580997766457938,
+    "area_out": 0.06874669030939193,
+    "triangle_area_out": 0.06909403349354128,
+    "area_gap": 0.0026102479209376556,
+    "triangle_area_gap": 0.003284055828961893,
+    "relative_area_gap": 0.039467619162311306,
+    "triangle_relative_area_gap": 0.049902096087922794,
+    "max_relative_radial_gap": 0.027059216782177865,
+    "triangle_max_relative_radial_gap": 0.028180176279399952,
+    "reference_area": 0.06740281900352077,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.0009487359098915701,
+    "relative_raw_output_error": 0.005173509309665991,
+    "series_reference_all_outputs_covered": true,
+    "series_reference_all_capacities_covered": true,
+    "relative_center_output_error_series": 0.0010318220945472667,
+    "relative_raw_output_error_series": 0.005256244140677047,
+    "assembly_solve_seconds": 0.14295344999118242
+  },
+  {
+    "nnode": 16641,
+    "ndof": 16129,
+    "ntri": 32768,
+    "fe_residual": 1.2758891165809416e-15,
+    "equil_residual": 2.220446049250313e-16,
+    "gram_min_eig": 0.0006465307862055838,
+    "time_primal_dual": 0.13533525400271174,
+    "time_flux": 1.1235840570006985,
+    "time_total": 1.258920380991185,
+    "strategy": "uniform",
+    "step": 3,
+    "contrast": 1.0,
+    "J": [
+      [
+        0.3044407014806694,
+        0.036105687439815425
+      ],
+      [
+        0.036105687439815466,
+        0.3124674355038011
+      ],
+      [
+        0.09631007627605233,
+        0.09148477274597143
+      ]
+    ],
+    "C": [
+      [
+        0.3047658093576104,
+        0.03610644194783169
+      ],
+      [
+        0.036106441947831754,
+        0.3127910098723967
+      ],
+      [
+        0.09630499301011984,
+        0.09149254879293968
+      ]
+    ],
+    "G": [
+      [
+        0.0006502157538774769,
+        1.5090160303200925e-06
+      ],
+      [
+        1.5090160303200925e-06,
+        0.0006471487371844029
+      ]
+    ],
+    "Z2": [
+      0.0006502157538774769,
+      0.0006471487371844029,
+      0.0006483112424496009
+    ],
+    "area_in": 0.06707899267655026,
+    "triangle_area_in": 0.06699463599502639,
+    "area_out": 0.06773751688631083,
+    "triangle_area_out": 0.06782307443129379,
+    "area_gap": 0.0006585242097605637,
+    "triangle_area_gap": 0.000828438436267398,
+    "relative_area_gap": 0.009817145181889012,
+    "triangle_relative_area_gap": 0.01236574277870396,
+    "max_relative_radial_gap": 0.006764537963268249,
+    "triangle_max_relative_radial_gap": 0.007040363024041967,
+    "reference_area": 0.06740281900352077,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.00017637804246719557,
+    "relative_raw_output_error": 0.0012429364459023823,
+    "series_reference_all_outputs_covered": true,
+    "series_reference_all_capacities_covered": true,
+    "relative_center_output_error_series": 0.0002595284603316369,
+    "relative_raw_output_error_series": 0.0013259981633450945,
+    "assembly_solve_seconds": 1.258920380991185
+  },
+  {
+    "nnode": 66049,
+    "ndof": 65025,
+    "ntri": 131072,
+    "fe_residual": 1.3322676295501878e-15,
+    "equil_residual": 1.474514954580286e-16,
+    "gram_min_eig": 0.00016211603952040208,
+    "time_primal_dual": 0.5322747820027871,
+    "time_flux": 14.509106994999456,
+    "time_total": 15.041384605006897,
+    "strategy": "uniform",
+    "step": 4,
+    "contrast": 1.0,
+    "J": [
+      [
+        0.3047435940662298,
+        0.03610578175480934
+      ],
+      [
+        0.036105781754809274,
+        0.31276738895670764
+      ],
+      [
+        0.09630033474438399,
+        0.09150001581128749
+      ]
+    ],
+    "C": [
+      [
+        0.3048251125378323,
+        0.036105970001942295
+      ],
+      [
+        0.03610597000194248,
+        0.312848523937784
+      ],
+      [
+        0.09629906219032244,
+        0.09150196036771732
+      ]
+    ],
+    "G": [
+      [
+        0.0001630369431990312,
+        3.764942667897435e-07
+      ],
+      [
+        3.764942667897435e-07,
+        0.00016226996216857362
+      ]
+    ],
+    "Z2": [
+      0.0001630369431990312,
+      0.00016226996216857362,
+      0.00016256051512554136
+    ],
+    "area_in": 0.06732006710757095,
+    "triangle_area_in": 0.06729881379712721,
+    "area_out": 0.06748519661603547,
+    "triangle_area_out": 0.06750654555726637,
+    "area_gap": 0.00016512950846452046,
+    "triangle_area_gap": 0.0002077317601391626,
+    "relative_area_gap": 0.0024529017209780775,
+    "triangle_relative_area_gap": 0.003086707601791788,
+    "max_relative_radial_gap": 0.001691982011942096,
+    "triangle_max_relative_radial_gap": 0.0017608342110579458,
+    "reference_area": 0.06740281900352077,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 2.0391967828455018e-05,
+    "relative_raw_output_error": 0.0002492581766849719,
+    "series_reference_all_outputs_covered": true,
+    "series_reference_all_capacities_covered": true,
+    "relative_center_output_error_series": 6.49928938787747e-05,
+    "relative_raw_output_error_series": 0.00033240253346675713,
+    "assembly_solve_seconds": 15.041384605006897
+  },
+  {
+    "nnode": 289,
+    "ndof": 225,
+    "ntri": 512,
+    "fe_residual": 9.298117831235686e-16,
+    "equil_residual": 1.942890293094024e-16,
+    "gram_min_eig": 0.03635156317701214,
+    "time_primal_dual": 0.0050686659960774705,
+    "time_flux": 0.007031290006125346,
+    "time_total": 0.012100650987122208,
+    "strategy": "energy",
+    "step": 0,
+    "contrast": 10.0,
+    "J": [
+      [
+        0.250260009198475,
+        0.02485094728581085
+      ],
+      [
+        0.024850947285810852,
+        0.24926135157854135
+      ],
+      [
+        0.058828204765483984,
+        0.05590043044134659
+      ]
+    ],
+    "C": [
+      [
+        0.26872289069982724,
+        0.025159420803373442
+      ],
+      [
+        0.025159420803373463,
+        0.2677685714809576
+      ],
+      [
+        0.059723046781747606,
+        0.05705740749806
+      ]
+    ],
+    "G": [
+      [
+        0.036925763002704184,
+        0.0006169470351252317
+      ],
+      [
+        0.0006169470351252316,
+        0.03701443980483256
+      ]
+    ],
+    "Z2": [
+      0.036925763002704184,
+      0.03701443980483256,
+      0.010905205690622236
+    ],
+    "area_in": 0.11539415891172651,
+    "triangle_area_in": 0.10977919143616952,
+    "area_out": 0.1672122953924262,
+    "triangle_area_out": 0.1774975990227163,
+    "area_gap": 0.0518181364806997,
+    "triangle_area_gap": 0.06771840758654679,
+    "relative_area_gap": 0.44905337470624673,
+    "triangle_relative_area_gap": 0.6168601417138445,
+    "max_relative_radial_gap": 0.2950110478965847,
+    "triangle_max_relative_radial_gap": 0.4162048663349379,
+    "reference_area": 0.13535297200322133,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.017684354851661494,
+    "relative_raw_output_error": 0.08557855004341154,
+    "assembly_solve_seconds": 0.012100650987122208
+  },
+  {
+    "nnode": 353,
+    "ndof": 289,
+    "ntri": 640,
+    "fe_residual": 9.298117831235686e-16,
+    "equil_residual": 1.942890293094024e-16,
+    "gram_min_eig": 0.01755644936031034,
+    "time_primal_dual": 0.005025050006224774,
+    "time_flux": 0.007954012005939148,
+    "time_total": 0.01297979500668589,
+    "strategy": "energy",
+    "step": 1,
+    "contrast": 10.0,
+    "J": [
+      [
+        0.262965303583809,
+        0.024860538137267702
+      ],
+      [
+        0.024860538137267716,
+        0.26198218454379163
+      ],
+      [
+        0.05871137265529492,
+        0.056023144995193556
+      ]
+    ],
+    "C": [
+      [
+        0.2720447893732149,
+        0.025181445718112115
+      ],
+      [
+        0.025181445718112094,
+        0.27110224450331477
+      ],
+      [
+        0.059670128637619876,
+        0.05714100255011765
+      ]
+    ],
+    "G": [
+      [
+        0.018158971578812008,
+        0.0006418151616887142
+      ],
+      [
+        0.0006418151616887142,
+        0.018240119919045703
+      ]
+    ],
+    "Z2": [
+      0.018158971578812008,
+      0.018240119919045703,
+      0.010663652112812722
+    ],
+    "area_in": 0.12200693147877342,
+    "triangle_area_in": 0.11812705408170986,
+    "area_out": 0.15189327483527082,
+    "triangle_area_out": 0.1569570829007872,
+    "area_gap": 0.029886343356497397,
+    "triangle_area_gap": 0.038830028819077336,
+    "relative_area_gap": 0.24495611023294178,
+    "triangle_relative_area_gap": 0.32871410466410306,
+    "max_relative_radial_gap": 0.19677825112549507,
+    "triangle_max_relative_radial_gap": 0.27124933293768505,
+    "reference_area": 0.13535297200322133,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.0054546926939304085,
+    "relative_raw_output_error": 0.03891185883326431,
+    "assembly_solve_seconds": 0.01297979500668589
+  },
+  {
+    "nnode": 627,
+    "ndof": 563,
+    "ntri": 1188,
+    "fe_residual": 3.0531133177191805e-15,
+    "equil_residual": 4.649058915617843e-16,
+    "gram_min_eig": 0.008157749229840285,
+    "time_primal_dual": 0.006303178000962362,
+    "time_flux": 0.012168201996246353,
+    "time_total": 0.01847207799437456,
+    "strategy": "energy",
+    "step": 2,
+    "contrast": 10.0,
+    "J": [
+      [
+        0.26834292880418265,
+        0.024920125068951277
+      ],
+      [
+        0.024920125068951263,
+        0.267512087970383
+      ],
+      [
+        0.05885252744824297,
+        0.056487189542491205
+      ]
+    ],
+    "C": [
+      [
+        0.27269992281926736,
+        0.025158947488557168
+      ],
+      [
+        0.025158947488557248,
+        0.2717960405053359
+      ],
+      [
+        0.05955986150355997,
+        0.057153773768141944
+      ]
+    ],
+    "G": [
+      [
+        0.008713988030168606,
+        0.0004776448392115984
+      ],
+      [
+        0.0004776448392115984,
+        0.008567905069905398
+      ]
+    ],
+    "Z2": [
+      0.008713988030168606,
+      0.008567905069905398,
+      0.00658829173194372
+    ],
+    "area_in": 0.1283673498462399,
+    "triangle_area_in": 0.12623445139700182,
+    "area_out": 0.1437540502306084,
+    "triangle_area_out": 0.1461467722675309,
+    "area_gap": 0.015386700384368485,
+    "triangle_area_gap": 0.019912320870529077,
+    "relative_area_gap": 0.11986459487399932,
+    "triangle_relative_area_gap": 0.15774078035088615,
+    "max_relative_radial_gap": 0.10413680763182713,
+    "triangle_max_relative_radial_gap": 0.1384508498917925,
+    "reference_area": 0.13535297200322133,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.0029525628697107524,
+    "relative_raw_output_error": 0.01888263601172373,
+    "assembly_solve_seconds": 0.01847207799437456
+  },
+  {
+    "nnode": 1120,
+    "ndof": 1037,
+    "ntri": 2155,
+    "fe_residual": 2.1094237467877974e-15,
+    "equil_residual": 3.8510861166685117e-16,
+    "gram_min_eig": 0.004189468117158918,
+    "time_primal_dual": 0.010143249004613608,
+    "time_flux": 0.02482954399602022,
+    "time_total": 0.034973522007931024,
+    "strategy": "energy",
+    "step": 3,
+    "contrast": 10.0,
+    "J": [
+      [
+        0.27099935297923483,
+        0.025058206180701946
+      ],
+      [
+        0.02505820618070194,
+        0.270001735003364
+      ],
+      [
+        0.059219727263863126,
+        0.05682164830314443
+      ]
+    ],
+    "C": [
+      [
+        0.2731728473598401,
+        0.025163204477351937
+      ],
+      [
+        0.025163204477352093,
+        0.27223644617244885
+      ],
+      [
+        0.05956264400818374,
+        0.057203756649468154
+      ]
+    ],
+    "G": [
+      [
+        0.004346988761207082,
+        0.0002099965932996088
+      ],
+      [
+        0.00020999659329960877,
+        0.004469422338168563
+      ]
+    ],
+    "Z2": [
+      0.004346988761207082,
+      0.004469422338168563,
+      0.0036125622353162055
+    ],
+    "area_in": 0.13164626420284536,
+    "triangle_area_in": 0.13048261465145153,
+    "area_out": 0.13960682219062015,
+    "triangle_area_out": 0.14083704305289957,
+    "area_gap": 0.007960557987774786,
+    "triangle_area_gap": 0.01035442840144804,
+    "relative_area_gap": 0.060469304130870496,
+    "triangle_relative_area_gap": 0.07935485067575518,
+    "max_relative_radial_gap": 0.053584372385512155,
+    "triangle_max_relative_radial_gap": 0.07099597087094515,
+    "reference_area": 0.13535297200322133,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.0012938457424688126,
+    "relative_raw_output_error": 0.009491939087176,
+    "assembly_solve_seconds": 0.034973522007931024
+  },
+  {
+    "nnode": 2280,
+    "ndof": 2190,
+    "ntri": 4468,
+    "fe_residual": 3.406996906818449e-15,
+    "equil_residual": 3.0357660829594124e-16,
+    "gram_min_eig": 0.002032801014421724,
+    "time_primal_dual": 0.019823045004159212,
+    "time_flux": 0.052912216997356154,
+    "time_total": 0.0727360780001618,
+    "strategy": "energy",
+    "step": 4,
+    "contrast": 10.0,
+    "J": [
+      [
+        0.2722603529056051,
+        0.025090479577273953
+      ],
+      [
+        0.025090479577273946,
+        0.2713656813496086
+      ],
+      [
+        0.059312675847104306,
+        0.05700084606679692
+      ]
+    ],
+    "C": [
+      [
+        0.2733636654815404,
+        0.0251642788597703
+      ],
+      [
+        0.025164278859770156,
+        0.2724447467338273
+      ],
+      [
+        0.05954962729517414,
+        0.05721878010476045
+      ]
+    ],
+    "G": [
+      [
+        0.0022066251518689023,
+        0.00014759856499170924
+      ],
+      [
+        0.0001475985649917092,
+        0.0021581307684337752
+      ]
+    ],
+    "Z2": [
+      0.0022066251518689023,
+      0.0021581307684337752,
+      0.0023381472252695626
+    ],
+    "area_in": 0.13330972718834516,
+    "triangle_area_in": 0.13267919377525417,
+    "area_out": 0.13764041647730485,
+    "triangle_area_out": 0.13828584911543798,
+    "area_gap": 0.004330689288959688,
+    "triangle_area_gap": 0.005606655340183814,
+    "relative_area_gap": 0.03248592117243719,
+    "triangle_relative_area_gap": 0.0422572309994659,
+    "max_relative_radial_gap": 0.03054402807069223,
+    "triangle_max_relative_radial_gap": 0.03952457317688239,
+    "reference_area": 0.13535297200322133,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.0005296899671904093,
+    "relative_raw_output_error": 0.004559721578541889,
+    "assembly_solve_seconds": 0.0727360780001618
+  },
+  {
+    "nnode": 4181,
+    "ndof": 4046,
+    "ntri": 8225,
+    "fe_residual": 3.552713678800501e-15,
+    "equil_residual": 5.776629175002768e-16,
+    "gram_min_eig": 0.0010720318941886552,
+    "time_primal_dual": 0.03728413399949204,
+    "time_flux": 0.13034706100006588,
+    "time_total": 0.1676319539983524,
+    "strategy": "energy",
+    "step": 5,
+    "contrast": 10.0,
+    "J": [
+      [
+        0.2728798275246112,
+        0.0251287913642352
+      ],
+      [
+        0.025128791364235174,
+        0.2719374718781922
+      ],
+      [
+        0.05945166099471745,
+        0.0571161553275857
+      ]
+    ],
+    "C": [
+      [
+        0.27344491602097143,
+        0.025166036192545062
+      ],
+      [
+        0.02516603619254486,
+        0.27252120215619524
+      ],
+      [
+        0.05956183486644636,
+        0.05723596733543519
+      ]
+    ],
+    "G": [
+      [
+        0.0011301769927116415,
+        7.448965661699633e-05
+      ],
+      [
+        7.448965661699633e-05,
+        0.0011674605559996668
+      ]
+    ],
+    "Z2": [
+      0.0011301769927116415,
+      0.0011674605559996668,
+      0.0010874824143916105
+    ],
+    "area_in": 0.13430655312943124,
+    "triangle_area_in": 0.13398724895238817,
+    "area_out": 0.1364876419052564,
+    "triangle_area_out": 0.13681140524091218,
+    "area_gap": 0.002181088775825152,
+    "triangle_area_gap": 0.0028241562885240046,
+    "relative_area_gap": 0.016239630345685638,
+    "triangle_relative_area_gap": 0.02107779889956213,
+    "max_relative_radial_gap": 0.014886542740161126,
+    "triangle_max_relative_radial_gap": 0.01939604447819424,
+    "reference_area": 0.13535297200322133,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.0002492113541362939,
+    "relative_raw_output_error": 0.0023906403555227678,
+    "assembly_solve_seconds": 0.1676319539983524
+  },
+  {
+    "nnode": 8243,
+    "ndof": 8079,
+    "ntri": 16320,
+    "fe_residual": 5.032432803808717e-15,
+    "equil_residual": 3.5735303605122226e-16,
+    "gram_min_eig": 0.0005532044962817082,
+    "time_primal_dual": 0.0800444670021534,
+    "time_flux": 0.25316778299747966,
+    "time_total": 0.333213006000733,
+    "strategy": "energy",
+    "step": 6,
+    "contrast": 10.0,
+    "J": [
+      [
+        0.27318772513902884,
+        0.025148457885158126
+      ],
+      [
+        0.025148457885158126,
+        0.2722788083071836
+      ],
+      [
+        0.05949447857358109,
+        0.05718143947805269
+      ]
+    ],
+    "C": [
+      [
+        0.27349047291832823,
+        0.02516927712053682
+      ],
+      [
+        0.025169277120536876,
+        0.2725719885532751
+      ],
+      [
+        0.05956355427939102,
+        0.0572433025071172
+      ]
+    ],
+    "G": [
+      [
+        0.0006054955585834923,
+        4.163847075302403e-05
+      ],
+      [
+        4.163847075302402e-05,
+        0.0005863604921695807
+      ]
+    ],
+    "Z2": [
+      0.0006054955585834923,
+      0.0005863604921695807,
+      0.0006796557861495267
+    ],
+    "area_in": 0.1347545753042163,
+    "triangle_area_in": 0.13457714339597543,
+    "area_out": 0.13596183411229038,
+    "triangle_area_out": 0.13614015596517132,
+    "area_gap": 0.0012072588080740687,
+    "triangle_area_gap": 0.0015630125691958874,
+    "relative_area_gap": 0.008958944847316772,
+    "triangle_relative_area_gap": 0.011614249862600588,
+    "max_relative_radial_gap": 0.008556110363576811,
+    "triangle_max_relative_radial_gap": 0.010974037650681081,
+    "reference_area": 0.13535297200322133,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 7.641610528318253e-05,
+    "relative_raw_output_error": 0.0011690564876179054,
+    "assembly_solve_seconds": 0.333213006000733
+  },
+  {
+    "nnode": 15027,
+    "ndof": 14771,
+    "ntri": 29796,
+    "fe_residual": 7.328339324264022e-15,
+    "equil_residual": 5.689893001203927e-16,
+    "gram_min_eig": 0.0002965649009773957,
+    "time_primal_dual": 0.15002511600323487,
+    "time_flux": 0.5480648939992534,
+    "time_total": 0.6980909410049208,
+    "strategy": "energy",
+    "step": 7,
+    "contrast": 10.0,
+    "J": [
+      [
+        0.2733531481285833,
+        0.025159037305640463
+      ],
+      [
+        0.02515903730564046,
+        0.27242982145072897
+      ],
+      [
+        0.05953305857489211,
+        0.05721008380343475
+      ]
+    ],
+    "C": [
+      [
+        0.27350964469124844,
+        0.025169225341456374
+      ],
+      [
+        0.02516922534145583,
+        0.2725907402119632
+      ],
+      [
+        0.05956412527425428,
+        0.05724520407748492
+      ]
+    ],
+    "G": [
+      [
+        0.0003129931253027401,
+        2.037607162084027e-05
+      ],
+      [
+        2.037607162084027e-05,
+        0.00032183752244124386
+      ]
+    ],
+    "Z2": [
+      0.0003129931253027401,
+      0.00032183752244124386,
+      0.0003212586806838112
+    ],
+    "area_in": 0.13503648698837376,
+    "triangle_area_in": 0.1349453937345001,
+    "area_out": 0.13565205359122567,
+    "triangle_area_out": 0.13574348296590072,
+    "area_gap": 0.0006155666028519191,
+    "triangle_area_gap": 0.0007980892314006227,
+    "relative_area_gap": 0.004558520564185868,
+    "triangle_relative_area_gap": 0.005914164309830632,
+    "max_relative_radial_gap": 0.004238912934323333,
+    "triangle_max_relative_radial_gap": 0.005502537666765798,
+    "reference_area": 0.13535297200322133,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 8.600315063955295e-05,
+    "relative_raw_output_error": 0.000584443738384173,
+    "assembly_solve_seconds": 0.6980909410049208
+  },
+  {
+    "nnode": 289,
+    "ndof": 225,
+    "ntri": 512,
+    "fe_residual": 9.298117831235686e-16,
+    "equil_residual": 1.942890293094024e-16,
+    "gram_min_eig": 0.03635156317701214,
+    "time_primal_dual": 0.0032985299912979826,
+    "time_flux": 0.007180590997450054,
+    "time_total": 0.010479930002475157,
+    "strategy": "envelope",
+    "step": 0,
+    "contrast": 10.0,
+    "J": [
+      [
+        0.250260009198475,
+        0.02485094728581085
+      ],
+      [
+        0.024850947285810852,
+        0.24926135157854135
+      ],
+      [
+        0.058828204765483984,
+        0.05590043044134659
+      ]
+    ],
+    "C": [
+      [
+        0.26872289069982724,
+        0.025159420803373442
+      ],
+      [
+        0.025159420803373463,
+        0.2677685714809576
+      ],
+      [
+        0.059723046781747606,
+        0.05705740749806
+      ]
+    ],
+    "G": [
+      [
+        0.036925763002704184,
+        0.0006169470351252317
+      ],
+      [
+        0.0006169470351252316,
+        0.03701443980483256
+      ]
+    ],
+    "Z2": [
+      0.036925763002704184,
+      0.03701443980483256,
+      0.010905205690622236
+    ],
+    "area_in": 0.11539415891172651,
+    "triangle_area_in": 0.10977919143616952,
+    "area_out": 0.1672122953924262,
+    "triangle_area_out": 0.1774975990227163,
+    "area_gap": 0.0518181364806997,
+    "triangle_area_gap": 0.06771840758654679,
+    "relative_area_gap": 0.44905337470624673,
+    "triangle_relative_area_gap": 0.6168601417138445,
+    "max_relative_radial_gap": 0.2950110478965847,
+    "triangle_max_relative_radial_gap": 0.4162048663349379,
+    "reference_area": 0.13535297200322133,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.017684354851661494,
+    "relative_raw_output_error": 0.08557855004341154,
+    "assembly_solve_seconds": 0.010479930002475157
+  },
+  {
+    "nnode": 379,
+    "ndof": 315,
+    "ntri": 692,
+    "fe_residual": 1.5543122344752192e-15,
+    "equil_residual": 1.7867651802561113e-16,
+    "gram_min_eig": 0.016843332004328363,
+    "time_primal_dual": 0.003916264002327807,
+    "time_flux": 0.0075313440029276535,
+    "time_total": 0.011448167002527043,
+    "strategy": "envelope",
+    "step": 1,
+    "contrast": 10.0,
+    "J": [
+      [
+        0.26344991368341164,
+        0.024921731510690433
+      ],
+      [
+        0.02492173151069044,
+        0.26225366387822496
+      ],
+      [
+        0.058956086755295574,
+        0.05631804380953908
+      ]
+    ],
+    "C": [
+      [
+        0.27205282258423313,
+        0.025173699509887047
+      ],
+      [
+        0.025173699509887043,
+        0.271025621522652
+      ],
+      [
+        0.05963818989731812,
+        0.057101578160006654
+      ]
+    ],
+    "G": [
+      [
+        0.017205817801642986,
+        0.0005039359983932113
+      ],
+      [
+        0.0005039359983932113,
+        0.017543915288853983
+      ]
+    ],
+    "Z2": [
+      0.017205817801642986,
+      0.017543915288853983,
+      0.007922047579529594
+    ],
+    "area_in": 0.12374527484955497,
+    "triangle_area_in": 0.12030909440208895,
+    "area_out": 0.15020891514641904,
+    "triangle_area_out": 0.1547078710299507,
+    "area_gap": 0.02646364029686407,
+    "triangle_area_gap": 0.034398776627861755,
+    "relative_area_gap": 0.2138557640203847,
+    "triangle_relative_area_gap": 0.2859200029625066,
+    "max_relative_radial_gap": 0.16338873581507096,
+    "triangle_max_relative_radial_gap": 0.2240015035298618,
+    "reference_area": 0.13535297200322133,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.00573578599874443,
+    "relative_raw_output_error": 0.03791593016219812,
+    "assembly_solve_seconds": 0.011448167002527043
+  },
+  {
+    "nnode": 676,
+    "ndof": 612,
+    "ntri": 1286,
+    "fe_residual": 4.440892098500626e-15,
+    "equil_residual": 3.5735303605122226e-16,
+    "gram_min_eig": 0.008339008962834179,
+    "time_primal_dual": 0.006570512996404432,
+    "time_flux": 0.014711263007484376,
+    "time_total": 0.02128257900767494,
+    "strategy": "envelope",
+    "step": 2,
+    "contrast": 10.0,
+    "J": [
+      [
+        0.2683143950644672,
+        0.024973631764986886
+      ],
+      [
+        0.024973631764986893,
+        0.2673151790601227
+      ],
+      [
+        0.05912258950526089,
+        0.056776137444357194
+      ]
+    ],
+    "C": [
+      [
+        0.2725932123133883,
+        0.025130934667985803
+      ],
+      [
+        0.02513093466798579,
+        0.2717110450531641
+      ],
+      [
+        0.05952635494115116,
+        0.05716458390433636
+      ]
+    ],
+    "G": [
+      [
+        0.008557634497840801,
+        0.0003146058059976225
+      ],
+      [
+        0.00031460580599762257,
+        0.008791731986082196
+      ]
+    ],
+    "Z2": [
+      0.008557634497840801,
+      0.008791731986082196,
+      0.0035460862533757465
+    ],
+    "area_in": 0.12978478727419845,
+    "triangle_area_in": 0.12803824558029397,
+    "area_out": 0.14253436470127556,
+    "triangle_area_out": 0.14453601432117116,
+    "area_gap": 0.012749577427077108,
+    "triangle_area_gap": 0.01649776874087719,
+    "relative_area_gap": 0.09823630099374332,
+    "triangle_relative_area_gap": 0.1288503186380454,
+    "max_relative_radial_gap": 0.0750015633449819,
+    "triangle_max_relative_radial_gap": 0.10012340638237258,
+    "reference_area": 0.13535297200322133,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.0033427185958350976,
+    "relative_raw_output_error": 0.019347636191643147,
+    "assembly_solve_seconds": 0.02128257900767494
+  },
+  {
+    "nnode": 1270,
+    "ndof": 1182,
+    "ntri": 2450,
+    "fe_residual": 2.2967738821932926e-15,
+    "equil_residual": 3.885780586188048e-16,
+    "gram_min_eig": 0.00416761830775941,
+    "time_primal_dual": 0.011033150003640912,
+    "time_flux": 0.024155065009836107,
+    "time_total": 0.03518884700315539,
+    "strategy": "envelope",
+    "step": 3,
+    "contrast": 10.0,
+    "J": [
+      [
+        0.27105207360679856,
+        0.025088237791676626
+      ],
+      [
+        0.025088237791676616,
+        0.27009827033835826
+      ],
+      [
+        0.059386195662069506,
+        0.0570301370529361
+      ]
+    ],
+    "C": [
+      [
+        0.2731878934327813,
+        0.025152008754920418
+      ],
+      [
+        0.02515200875492036,
+        0.2722602699017953
+      ],
+      [
+        0.05954866791825627,
+        0.05721700762941518
+      ]
+    ],
+    "G": [
+      [
+        0.004271639651963992,
+        0.00012754192648670076
+      ],
+      [
+        0.00012754192648670076,
+        0.004323999126872323
+      ]
+    ],
+    "Z2": [
+      0.004271639651963992,
+      0.004323999126872323,
+      0.0017421415769500166
+    ],
+    "area_in": 0.13249716194800473,
+    "triangle_area_in": 0.1316021186860737,
+    "area_out": 0.1387464687073134,
+    "triangle_area_out": 0.13970374646025566,
+    "area_gap": 0.006249306759308654,
+    "triangle_area_gap": 0.008101627774181969,
+    "relative_area_gap": 0.04716558956757912,
+    "triangle_relative_area_gap": 0.0615615299743597,
+    "max_relative_radial_gap": 0.03641082651308089,
+    "triangle_max_relative_radial_gap": 0.04813716760565341,
+    "reference_area": 0.13535297200322133,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.0012064478005319927,
+    "relative_raw_output_error": 0.009137796816669678,
+    "assembly_solve_seconds": 0.03518884700315539
+  },
+  {
+    "nnode": 2610,
+    "ndof": 2515,
+    "ntri": 5123,
+    "fe_residual": 4.217112770099618e-15,
+    "equil_residual": 3.903127820947816e-16,
+    "gram_min_eig": 0.0019905702115492097,
+    "time_primal_dual": 0.022183438995853066,
+    "time_flux": 0.05498123999859672,
+    "time_total": 0.07716536898806226,
+    "strategy": "envelope",
+    "step": 4,
+    "contrast": 10.0,
+    "J": [
+      [
+        0.2723258569469922,
+        0.02510841060695338
+      ],
+      [
+        0.025108410606953385,
+        0.27130420918139886
+      ],
+      [
+        0.05943267531366821,
+        0.05711063140362275
+      ]
+    ],
+    "C": [
+      [
+        0.27334599206545596,
+        0.025156995468139036
+      ],
+      [
+        0.02515699546813884,
+        0.2723944837250506
+      ],
+      [
+        0.059549604446988424,
+        0.057224455208541705
+      ]
+    ],
+    "G": [
+      [
+        0.002040270236923535,
+        9.716972236957226e-05
+      ],
+      [
+        9.716972236957224e-05,
+        0.0021805490872995902
+      ]
+    ],
+    "Z2": [
+      0.002040270236923535,
+      0.0021805490872995902,
+      0.0008941421145619423
+    ],
+    "area_in": 0.13393747961028502,
+    "triangle_area_in": 0.13349260931474638,
+    "area_out": 0.13705427399954948,
+    "triangle_area_out": 0.13751462829727457,
+    "area_gap": 0.00311679438926446,
+    "triangle_area_gap": 0.004022018982528186,
+    "relative_area_gap": 0.02327051694815618,
+    "triangle_relative_area_gap": 0.030129150993259447,
+    "max_relative_radial_gap": 0.01810271765924399,
+    "triangle_max_relative_radial_gap": 0.023920098019698906,
+    "reference_area": 0.13535297200322133,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.0007140810614121911,
+    "relative_raw_output_error": 0.004713780263647469,
+    "assembly_solve_seconds": 0.07716536898806226
+  },
+  {
+    "nnode": 4703,
+    "ndof": 4544,
+    "ntri": 9245,
+    "fe_residual": 4.218847493575595e-15,
+    "equil_residual": 7.598088824778415e-16,
+    "gram_min_eig": 0.001109400167374559,
+    "time_primal_dual": 0.041057125010411255,
+    "time_flux": 0.11196409800322726,
+    "time_total": 0.15302197000710294,
+    "strategy": "envelope",
+    "step": 5,
+    "contrast": 10.0,
+    "J": [
+      [
+        0.27287766273877173,
+        0.02514918704063693
+      ],
+      [
+        0.02514918704063691,
+        0.27194847564452285
+      ],
+      [
+        0.05951785568100617,
+        0.05719081462860839
+      ]
+    ],
+    "C": [
+      [
+        0.273447874582696,
+        0.02516676402998844
+      ],
+      [
+        0.025166764029988447,
+        0.2725230929104017
+      ],
+      [
+        0.05956235075227564,
+        0.0572418533957149
+      ]
+    ],
+    "G": [
+      [
+        0.0011404236878396836,
+        3.5153978699744024e-05
+      ],
+      [
+        3.5153978699744024e-05,
+        0.0011492345317501722
+      ]
+    ],
+    "Z2": [
+      0.0011404236878396836,
+      0.0011492345317501722,
+      0.0004734982891550835
+    ],
+    "area_in": 0.13455621464191225,
+    "triangle_area_in": 0.13431129351282842,
+    "area_out": 0.13622622106778962,
+    "triangle_area_out": 0.13647544300119402,
+    "area_gap": 0.0016700064258773628,
+    "triangle_area_gap": 0.002164149488365602,
+    "relative_area_gap": 0.012411217351213897,
+    "triangle_relative_area_gap": 0.016112937577798688,
+    "max_relative_radial_gap": 0.009723071459264702,
+    "triangle_max_relative_radial_gap": 0.012724599504686063,
+    "reference_area": 0.13535297200322133,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.00024227507543905005,
+    "relative_raw_output_error": 0.0023502727658450792,
+    "assembly_solve_seconds": 0.15302197000710294
+  },
+  {
+    "nnode": 9180,
+    "ndof": 8996,
+    "ntri": 18174,
+    "fe_residual": 5.329070518200751e-15,
+    "equil_residual": 5.811323644522304e-16,
+    "gram_min_eig": 0.0005718318261632273,
+    "time_primal_dual": 0.09516820499266032,
+    "time_flux": 0.27990741399116814,
+    "time_total": 0.3750771269988036,
+    "strategy": "envelope",
+    "step": 6,
+    "contrast": 10.0,
+    "J": [
+      [
+        0.27318850999939553,
+        0.025154227457480114
+      ],
+      [
+        0.025154227457480152,
+        0.27223637156077063
+      ],
+      [
+        0.05953181021039721,
+        0.057212902322332
+      ]
+    ],
+    "C": [
+      [
+        0.2734798532683617,
+        0.025167037425422062
+      ],
+      [
+        0.025167037425422378,
+        0.2725525223215979
+      ],
+      [
+        0.05956143917158985,
+        0.05724269564246988
+      ]
+    ],
+    "G": [
+      [
+        0.000582686537918972,
+        2.5619935877312567e-05
+      ],
+      [
+        2.5619935877312567e-05,
+        0.0006323015216399617
+      ]
+    ],
+    "Z2": [
+      0.000582686537918972,
+      0.0006323015216399617,
+      0.00023781990415182395
+    ],
+    "area_in": 0.13493316128937224,
+    "triangle_area_in": 0.13480640428291704,
+    "area_out": 0.135808265677894,
+    "triangle_area_out": 0.1359361523861357,
+    "area_gap": 0.000875104388521758,
+    "triangle_area_gap": 0.0011297481032186696,
+    "relative_area_gap": 0.006485465693974546,
+    "triangle_relative_area_gap": 0.008380522492445365,
+    "max_relative_radial_gap": 0.0049624524419407375,
+    "triangle_max_relative_radial_gap": 0.006564171169429151,
+    "reference_area": 0.13535297200322133,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.0001343125506154619,
+    "relative_raw_output_error": 0.001294119457260752,
+    "assembly_solve_seconds": 0.3750771269988036
+  },
+  {
+    "nnode": 16529,
+    "ndof": 16245,
+    "ntri": 32772,
+    "fe_residual": 5.773159728050814e-15,
+    "equil_residual": 1.038232000372119e-15,
+    "gram_min_eig": 0.00030606011896887775,
+    "time_primal_dual": 0.16047913100919686,
+    "time_flux": 0.6580954680102877,
+    "time_total": 0.8185756450111512,
+    "strategy": "envelope",
+    "step": 7,
+    "contrast": 10.0,
+    "J": [
+      [
+        0.2733554947964863,
+        0.025163811460964206
+      ],
+      [
+        0.025163811460964174,
+        0.2724300977792102
+      ],
+      [
+        0.059551082035776505,
+        0.05723126433917287
+      ]
+    ],
+    "C": [
+      [
+        0.27351213589996415,
+        0.02516926607310499
+      ],
+      [
+        0.025169266073104577,
+        0.27259136722700494
+      ],
+      [
+        0.059564638716659575,
+        0.05724686236525279
+      ]
+    ],
+    "G": [
+      [
+        0.0003132822069319973,
+        1.090922426803116e-05
+      ],
+      [
+        1.090922426803116e-05,
+        0.0003225388955689337
+      ]
+    ],
+    "Z2": [
+      0.0003132822069319973,
+      0.0003225388955689337,
+      0.0001437759459215846
+    ],
+    "area_in": 0.13510399400612605,
+    "triangle_area_in": 0.1350335414895332,
+    "area_out": 0.13557961907659172,
+    "triangle_area_out": 0.1356503988121259,
+    "area_gap": 0.0004756250704656684,
+    "triangle_area_gap": 0.000616857322592701,
+    "relative_area_gap": 0.0035204367862292953,
+    "triangle_relative_area_gap": 0.004568178511710849,
+    "max_relative_radial_gap": 0.0028064524524950927,
+    "triangle_max_relative_radial_gap": 0.0036807082305618387,
+    "reference_area": 0.13535297200322133,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 9.46238860334466e-05,
+    "relative_raw_output_error": 0.000583430020497905,
+    "assembly_solve_seconds": 0.8185756450111512
+  },
+  {
+    "nnode": 289,
+    "ndof": 225,
+    "ntri": 512,
+    "fe_residual": 9.298117831235686e-16,
+    "equil_residual": 1.942890293094024e-16,
+    "gram_min_eig": 0.03635156317701214,
+    "time_primal_dual": 0.003316582995466888,
+    "time_flux": 0.006889334006700665,
+    "time_total": 0.010206621009274386,
+    "strategy": "goal",
+    "step": 0,
+    "contrast": 10.0,
+    "J": [
+      [
+        0.250260009198475,
+        0.02485094728581085
+      ],
+      [
+        0.024850947285810852,
+        0.24926135157854135
+      ],
+      [
+        0.058828204765483984,
+        0.05590043044134659
+      ]
+    ],
+    "C": [
+      [
+        0.26872289069982724,
+        0.025159420803373442
+      ],
+      [
+        0.025159420803373463,
+        0.2677685714809576
+      ],
+      [
+        0.059723046781747606,
+        0.05705740749806
+      ]
+    ],
+    "G": [
+      [
+        0.036925763002704184,
+        0.0006169470351252317
+      ],
+      [
+        0.0006169470351252316,
+        0.03701443980483256
+      ]
+    ],
+    "Z2": [
+      0.036925763002704184,
+      0.03701443980483256,
+      0.010905205690622236
+    ],
+    "area_in": 0.11539415891172651,
+    "triangle_area_in": 0.10977919143616952,
+    "area_out": 0.1672122953924262,
+    "triangle_area_out": 0.1774975990227163,
+    "area_gap": 0.0518181364806997,
+    "triangle_area_gap": 0.06771840758654679,
+    "relative_area_gap": 0.44905337470624673,
+    "triangle_relative_area_gap": 0.6168601417138445,
+    "max_relative_radial_gap": 0.2950110478965847,
+    "triangle_max_relative_radial_gap": 0.4162048663349379,
+    "reference_area": 0.13535297200322133,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.017684354851661494,
+    "relative_raw_output_error": 0.08557855004341154,
+    "assembly_solve_seconds": 0.010206621009274386
+  },
+  {
+    "nnode": 377,
+    "ndof": 313,
+    "ntri": 688,
+    "fe_residual": 1.3322676295501878e-15,
+    "equil_residual": 1.3530843112619095e-16,
+    "gram_min_eig": 0.01686040845284373,
+    "time_primal_dual": 0.004400481004267931,
+    "time_flux": 0.009963702003005892,
+    "time_total": 0.014364941001986153,
+    "strategy": "goal",
+    "step": 1,
+    "contrast": 10.0,
+    "J": [
+      [
+        0.263443702827775,
+        0.024926796461187724
+      ],
+      [
+        0.02492679646118772,
+        0.26224771137126623
+      ],
+      [
+        0.05893861076954644,
+        0.05633281435111496
+      ]
+    ],
+    "C": [
+      [
+        0.27205218170226714,
+        0.025174949017104237
+      ],
+      [
+        0.025174949017104306,
+        0.27102333594586725
+      ],
+      [
+        0.05963626151741321,
+        0.05710540037084933
+      ]
+    ],
+    "G": [
+      [
+        0.01721695774898395,
+        0.0004963051118329058
+      ],
+      [
+        0.0004963051118329058,
+        0.017551249149201763
+      ]
+    ],
+    "Z2": [
+      0.01721695774898395,
+      0.017551249149201763,
+      0.008009028255505429
+    ],
+    "area_in": 0.12370152259226523,
+    "triangle_area_in": 0.12024927348813072,
+    "area_out": 0.15025373054296393,
+    "triangle_area_out": 0.15477236877160172,
+    "area_gap": 0.026552207950698695,
+    "triangle_area_gap": 0.034523095283471,
+    "relative_area_gap": 0.21464738181289728,
+    "triangle_relative_area_gap": 0.28709608201398923,
+    "max_relative_radial_gap": 0.16429550870199858,
+    "triangle_max_relative_radial_gap": 0.22542647539357502,
+    "reference_area": 0.13535297200322133,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.005744170693861774,
+    "relative_raw_output_error": 0.037937767081598614,
+    "assembly_solve_seconds": 0.014364941001986153
+  },
+  {
+    "nnode": 684,
+    "ndof": 620,
+    "ntri": 1302,
+    "fe_residual": 3.3306690738754696e-15,
+    "equil_residual": 2.0209528495129803e-16,
+    "gram_min_eig": 0.008183016135339945,
+    "time_primal_dual": 0.009033994007040747,
+    "time_flux": 0.01841181299823802,
+    "time_total": 0.027446724008768797,
+    "strategy": "goal",
+    "step": 2,
+    "contrast": 10.0,
+    "J": [
+      [
+        0.2682920060735363,
+        0.024956401286341537
+      ],
+      [
+        0.024956401286341547,
+        0.26742437986604317
+      ],
+      [
+        0.05912869848008923,
+        0.05675212555930713
+      ]
+    ],
+    "C": [
+      [
+        0.27260633462752293,
+        0.025125639083093496
+      ],
+      [
+        0.025125639083093555,
+        0.27164442832209074
+      ],
+      [
+        0.05953060604125569,
+        0.05717295014069363
+      ]
+    ],
+    "G": [
+      [
+        0.008628657107971928,
+        0.0003384755935033955
+      ],
+      [
+        0.00033847559350339544,
+        0.008440096912093582
+      ]
+    ],
+    "Z2": [
+      0.008628657107971928,
+      0.008440096912093582,
+      0.003518605624628318
+    ],
+    "area_in": 0.12986326832896253,
+    "triangle_area_in": 0.12814865081905943,
+    "area_out": 0.14246568045981434,
+    "triangle_area_out": 0.1444262223495772,
+    "area_gap": 0.012602412130851809,
+    "triangle_area_gap": 0.01627757153051776,
+    "relative_area_gap": 0.09704370060152859,
+    "triangle_relative_area_gap": 0.1270210136937065,
+    "max_relative_radial_gap": 0.07478561632896456,
+    "triangle_max_relative_radial_gap": 0.09870979693078649,
+    "reference_area": 0.13535297200322133,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.0034656779085720834,
+    "relative_raw_output_error": 0.01906882006912168,
+    "assembly_solve_seconds": 0.027446724008768797
+  },
+  {
+    "nnode": 1290,
+    "ndof": 1204,
+    "ntri": 2492,
+    "fe_residual": 2.662800535624399e-15,
+    "equil_residual": 3.365363543395006e-16,
+    "gram_min_eig": 0.004000957680258252,
+    "time_primal_dual": 0.015795868006534874,
+    "time_flux": 0.034583764005219564,
+    "time_total": 0.05038045400578994,
+    "strategy": "goal",
+    "step": 3,
+    "contrast": 10.0,
+    "J": [
+      [
+        0.2711498170021922,
+        0.02508319458467324
+      ],
+      [
+        0.02508319458467325,
+        0.27015187768525456
+      ],
+      [
+        0.05936835071495989,
+        0.05702347607714403
+      ]
+    ],
+    "C": [
+      [
+        0.2732002769959668,
+        0.025155152534828862
+      ],
+      [
+        0.025155152534828782,
+        0.2722559545060822
+      ],
+      [
+        0.05954866669305521,
+        0.05721944407263469
+      ]
+    ],
+    "G": [
+      [
+        0.004100919987547602,
+        0.00014391590031036027
+      ],
+      [
+        0.00014391590031036027,
+        0.004208153641653876
+      ]
+    ],
+    "Z2": [
+      0.004100919987547602,
+      0.004208153641653876,
+      0.0018076204127903763
+    ],
+    "area_in": 0.1325298577129061,
+    "triangle_area_in": 0.13164687736188102,
+    "area_out": 0.13870050862572214,
+    "triangle_area_out": 0.13964213758875557,
+    "area_gap": 0.006170650912816045,
+    "triangle_area_gap": 0.007995260226874551,
+    "relative_area_gap": 0.04656045829448688,
+    "triangle_relative_area_gap": 0.06073262341723889,
+    "max_relative_radial_gap": 0.03644460423129818,
+    "triangle_max_relative_radial_gap": 0.04823033561701782,
+    "reference_area": 0.13535297200322133,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.0012222789367274947,
+    "relative_raw_output_error": 0.00894113693511642,
+    "assembly_solve_seconds": 0.05038045400578994
+  },
+  {
+    "nnode": 2618,
+    "ndof": 2526,
+    "ntri": 5142,
+    "fe_residual": 3.2612801348363973e-15,
+    "equil_residual": 4.0766001685454967e-16,
+    "gram_min_eig": 0.0019263183235953445,
+    "time_primal_dual": 0.023987346998183057,
+    "time_flux": 0.06329119100701064,
+    "time_total": 0.08730878599453717,
+    "strategy": "goal",
+    "step": 4,
+    "contrast": 10.0,
+    "J": [
+      [
+        0.2722629620044565,
+        0.025103720941373895
+      ],
+      [
+        0.025103720941373874,
+        0.2714539626095045
+      ],
+      [
+        0.05943122674555837,
+        0.057104495714416934
+      ]
+    ],
+    "C": [
+      [
+        0.2733344164612269,
+        0.0251575943373309
+      ],
+      [
+        0.02515759433733102,
+        0.2724439220380421
+      ],
+      [
+        0.05954874734154319,
+        0.057227668303262876
+      ]
+    ],
+    "G": [
+      [
+        0.0021429089135386577,
+        0.00010774679191312168
+      ],
+      [
+        0.00010774679191312168,
+        0.001979918857074698
+      ]
+    ],
+    "Z2": [
+      0.0021429089135386577,
+      0.001979918857074698,
+      0.0009223872577550635
+    ],
+    "area_in": 0.13392722310948357,
+    "triangle_area_in": 0.133490894554284,
+    "area_out": 0.1370337394537648,
+    "triangle_area_out": 0.1374845797932437,
+    "area_gap": 0.0031065163442812183,
+    "triangle_area_gap": 0.003993685238959682,
+    "relative_area_gap": 0.023195555557376756,
+    "triangle_relative_area_gap": 0.02991728576165659,
+    "max_relative_radial_gap": 0.018673084472967907,
+    "triangle_max_relative_radial_gap": 0.023894219759545584,
+    "reference_area": 0.13535297200322133,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.0006327226106780855,
+    "relative_raw_output_error": 0.0045501821723839125,
+    "assembly_solve_seconds": 0.08730878599453717
+  },
+  {
+    "nnode": 4848,
+    "ndof": 4690,
+    "ntri": 9536,
+    "fe_residual": 4.440892098500626e-15,
+    "equil_residual": 7.28583859910259e-16,
+    "gram_min_eig": 0.0010575103727184687,
+    "time_primal_dual": 0.044105503999162465,
+    "time_flux": 0.12933122499089222,
+    "time_total": 0.17343752899614628,
+    "strategy": "goal",
+    "step": 5,
+    "contrast": 10.0,
+    "J": [
+      [
+        0.27290352710704785,
+        0.025147413048256836
+      ],
+      [
+        0.02514741304825686,
+        0.2719701280903397
+      ],
+      [
+        0.05951387455438124,
+        0.057191545472632416
+      ]
+    ],
+    "C": [
+      [
+        0.2734455676255187,
+        0.0251660344541681
+      ],
+      [
+        0.025166034454167832,
+        0.27252498399855485
+      ],
+      [
+        0.05956140628677592,
+        0.05724277152220135
+      ]
+    ],
+    "G": [
+      [
+        0.0010840810369335029,
+        3.7242811819061147e-05
+      ],
+      [
+        3.7242811819061147e-05,
+        0.0011097118164221302
+      ]
+    ],
+    "Z2": [
+      0.0010840810369335029,
+      0.0011097118164221302,
+      0.0004807219776714597
+    ],
+    "area_in": 0.13457753171602885,
+    "triangle_area_in": 0.13433878690126874,
+    "area_out": 0.1362052078203837,
+    "triangle_area_out": 0.13644790158979372,
+    "area_gap": 0.0016276761043548527,
+    "triangle_area_gap": 0.0021091146885249823,
+    "relative_area_gap": 0.012094709150925736,
+    "triangle_relative_area_gap": 0.01569996824576851,
+    "max_relative_radial_gap": 0.009573418175357624,
+    "triangle_max_relative_radial_gap": 0.012555437945254473,
+    "reference_area": 0.13535297200322133,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.0002353375716502457,
+    "relative_raw_output_error": 0.00227084023138445,
+    "assembly_solve_seconds": 0.17343752899614628
+  },
+  {
+    "nnode": 9334,
+    "ndof": 9153,
+    "ntri": 18485,
+    "fe_residual": 6.587612400021925e-15,
+    "equil_residual": 6.249341322206448e-16,
+    "gram_min_eig": 0.0005471732745143813,
+    "time_primal_dual": 0.12101465600426309,
+    "time_flux": 0.3468100190075347,
+    "time_total": 0.46782573900418356,
+    "strategy": "goal",
+    "step": 6,
+    "contrast": 10.0,
+    "J": [
+      [
+        0.27318226260004697,
+        0.0251527039296499
+      ],
+      [
+        0.02515270392964991,
+        0.2722807985282538
+      ],
+      [
+        0.05953036297282586,
+        0.05721057833561422
+      ]
+    ],
+    "C": [
+      [
+        0.2734791856881963,
+        0.025166926554442554
+      ],
+      [
+        0.02516692655444231,
+        0.2725630532812014
+      ],
+      [
+        0.05956105247172426,
+        0.05724350521332925
+      ]
+    ],
+    "G": [
+      [
+        0.0005938461762873358,
+        2.8445249579858075e-05
+      ],
+      [
+        2.8445249579858075e-05,
+        0.0005645095058804215
+      ]
+    ],
+    "Z2": [
+      0.0005938461762873358,
+      0.0005645095058804215,
+      0.000250236091745335
+    ],
+    "area_in": 0.1349362466444504,
+    "triangle_area_in": 0.1348130425102241,
+    "area_out": 0.13579789211796914,
+    "triangle_area_out": 0.135922152666498,
+    "area_gap": 0.0008616454735187462,
+    "triangle_area_gap": 0.0011091101562738792,
+    "relative_area_gap": 0.006385574632064094,
+    "triangle_relative_area_gap": 0.00822702414857053,
+    "max_relative_radial_gap": 0.005098311189556643,
+    "triangle_max_relative_radial_gap": 0.006545766066821283,
+    "reference_area": 0.13535297200322133,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.00010341631226445091,
+    "relative_raw_output_error": 0.00118902866229178,
+    "assembly_solve_seconds": 0.46782573900418356
+  },
+  {
+    "nnode": 17009,
+    "ndof": 16729,
+    "ntri": 33736,
+    "fe_residual": 5.329070518200751e-15,
+    "equil_residual": 1.0937431516033769e-15,
+    "gram_min_eig": 0.00029242846775956195,
+    "time_primal_dual": 0.16818106500431895,
+    "time_flux": 0.7422997630055761,
+    "time_total": 0.9104823719972046,
+    "strategy": "goal",
+    "step": 7,
+    "contrast": 10.0,
+    "J": [
+      [
+        0.27335967844993136,
+        0.025162617456381695
+      ],
+      [
+        0.025162617456381688,
+        0.27243634770051334
+      ],
+      [
+        0.05954918334129108,
+        0.057230700966855695
+      ]
+    ],
+    "C": [
+      [
+        0.27351096144879183,
+        0.02516901056910824
+      ],
+      [
+        0.025169010569108207,
+        0.2725906254154526
+      ],
+      [
+        0.05956441367028421,
+        0.057247008564762794
+      ]
+    ],
+    "G": [
+      [
+        0.0003025659976975641,
+        1.2786225440760448e-05
+      ],
+      [
+        1.2786225440760448e-05,
+        0.0003085554298520823
+      ]
+    ],
+    "Z2": [
+      0.0003025659976975641,
+      0.0003085554298520823,
+      0.00014564822309882846
+    ],
+    "area_in": 0.1351098054814593,
+    "triangle_area_in": 0.1350414832078163,
+    "area_out": 0.13557522226080568,
+    "triangle_area_out": 0.13564383981571065,
+    "area_gap": 0.00046541677934638925,
+    "triangle_area_gap": 0.0006023566078943443,
+    "relative_area_gap": 0.00344472984538681,
+    "triangle_relative_area_gap": 0.004460530154036989,
+    "max_relative_radial_gap": 0.0027810478266016613,
+    "triangle_max_relative_radial_gap": 0.003630715443515328,
+    "reference_area": 0.13535297200322133,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 9.08453409943078e-05,
+    "relative_raw_output_error": 0.000560502029198989,
+    "assembly_solve_seconds": 0.9104823719972046
+  },
+  {
+    "nnode": 289,
+    "ndof": 225,
+    "ntri": 512,
+    "fe_residual": 9.298117831235686e-16,
+    "equil_residual": 1.942890293094024e-16,
+    "gram_min_eig": 0.03635156317701214,
+    "time_primal_dual": 0.003078339999774471,
+    "time_flux": 0.006401010003173724,
+    "time_total": 0.009479966000071727,
+    "strategy": "uniform",
+    "step": 0,
+    "contrast": 10.0,
+    "J": [
+      [
+        0.250260009198475,
+        0.02485094728581085
+      ],
+      [
+        0.024850947285810852,
+        0.24926135157854135
+      ],
+      [
+        0.058828204765483984,
+        0.05590043044134659
+      ]
+    ],
+    "C": [
+      [
+        0.26872289069982724,
+        0.025159420803373442
+      ],
+      [
+        0.025159420803373463,
+        0.2677685714809576
+      ],
+      [
+        0.059723046781747606,
+        0.05705740749806
+      ]
+    ],
+    "G": [
+      [
+        0.036925763002704184,
+        0.0006169470351252317
+      ],
+      [
+        0.0006169470351252316,
+        0.03701443980483256
+      ]
+    ],
+    "Z2": [
+      0.036925763002704184,
+      0.03701443980483256,
+      0.010905205690622236
+    ],
+    "area_in": 0.11539415891172651,
+    "triangle_area_in": 0.10977919143616952,
+    "area_out": 0.1672122953924262,
+    "triangle_area_out": 0.1774975990227163,
+    "area_gap": 0.0518181364806997,
+    "triangle_area_gap": 0.06771840758654679,
+    "relative_area_gap": 0.44905337470624673,
+    "triangle_relative_area_gap": 0.6168601417138445,
+    "max_relative_radial_gap": 0.2950110478965847,
+    "triangle_max_relative_radial_gap": 0.4162048663349379,
+    "reference_area": 0.13535297200322133,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.017684354851661494,
+    "relative_raw_output_error": 0.08557855004341154,
+    "assembly_solve_seconds": 0.009479966000071727
+  },
+  {
+    "nnode": 1089,
+    "ndof": 961,
+    "ntri": 2048,
+    "fe_residual": 4.218847493575595e-15,
+    "equil_residual": 3.5041414214731503e-16,
+    "gram_min_eig": 0.009977765347417782,
+    "time_primal_dual": 0.007502054999349639,
+    "time_flux": 0.020306074002292007,
+    "time_total": 0.027808918996015564,
+    "strategy": "uniform",
+    "step": 1,
+    "contrast": 10.0,
+    "J": [
+      [
+        0.26714635456483427,
+        0.02505137502131117
+      ],
+      [
+        0.025051375021311165,
+        0.26620708513425456
+      ],
+      [
+        0.05925951625256984,
+        0.056780167635264625
+      ]
+    ],
+    "C": [
+      [
+        0.27224406721864625,
+        0.02516592789695266
+      ],
+      [
+        0.02516592789695269,
+        0.27131654452134096
+      ],
+      [
+        0.0596006458672902,
+        0.05719725005574355
+      ]
+    ],
+    "G": [
+      [
+        0.010195425307622935,
+        0.0002291057512822239
+      ],
+      [
+        0.0002291057512822239,
+        0.010218918774171689
+      ]
+    ],
+    "Z2": [
+      0.010195425307622935,
+      0.010218918774171689,
+      0.0035440889174558335
+    ],
+    "area_in": 0.1291758078773051,
+    "triangle_area_in": 0.12722053664566377,
+    "area_out": 0.14350697612232913,
+    "triangle_area_out": 0.1458073579661056,
+    "area_gap": 0.014331168245024034,
+    "triangle_area_gap": 0.018586821320441843,
+    "relative_area_gap": 0.11094312844272042,
+    "triangle_relative_area_gap": 0.14609922116749194,
+    "max_relative_radial_gap": 0.08143319190749919,
+    "triangle_max_relative_radial_gap": 0.10887002786581562,
+    "reference_area": 0.13535297200322133,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.0046685277631529735,
+    "relative_raw_output_error": 0.023412706239460627,
+    "assembly_solve_seconds": 0.027808918996015564
+  },
+  {
+    "nnode": 4225,
+    "ndof": 3969,
+    "ntri": 8192,
+    "fe_residual": 8.219119829178112e-15,
+    "equil_residual": 3.903127820947816e-16,
+    "gram_min_eig": 0.0025793910796326285,
+    "time_primal_dual": 0.027590602010604925,
+    "time_flux": 0.1091643940017093,
+    "time_total": 0.13675585499731824,
+    "strategy": "uniform",
+    "step": 2,
+    "contrast": 10.0,
+    "J": [
+      [
+        0.27187592626315904,
+        0.025127278993553052
+      ],
+      [
+        0.025127278993553045,
+        0.2709521283596798
+      ],
+      [
+        0.05944585812272155,
+        0.05708620294645653
+      ]
+    ],
+    "C": [
+      [
+        0.2732058476440784,
+        0.02516909183466792
+      ],
+      [
+        0.025169091834667826,
+        0.2722852863513482
+      ],
+      [
+        0.05957360926527267,
+        0.05723558770250873
+      ]
+    ],
+    "G": [
+      [
+        0.00265984276183322,
+        8.362568222769216e-05
+      ],
+      [
+        8.362568222769216e-05,
+        0.0026663159833358293
+      ]
+    ],
+    "Z2": [
+      0.00265984276183322,
+      0.0026663159833358293,
+      0.0011755688501631006
+    ],
+    "area_in": 0.1335585417548111,
+    "triangle_area_in": 0.1329816197546275,
+    "area_out": 0.13752635135334684,
+    "triangle_area_out": 0.13812695840905126,
+    "area_gap": 0.0039678095985357376,
+    "triangle_area_gap": 0.0051453386544237645,
+    "relative_area_gap": 0.029708392637439136,
+    "triangle_relative_area_gap": 0.03869210394577644,
+    "max_relative_radial_gap": 0.023513389786076113,
+    "triangle_max_relative_radial_gap": 0.030845840026826204,
+    "reference_area": 0.13535297200322133,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.0011146743349383676,
+    "relative_raw_output_error": 0.0060053974897411955,
+    "assembly_solve_seconds": 0.13675585499731824
+  },
+  {
+    "nnode": 16641,
+    "ndof": 16129,
+    "ntri": 32768,
+    "fe_residual": 6.438859861956914e-15,
+    "equil_residual": 6.110563444128303e-16,
+    "gram_min_eig": 0.0006532706907985375,
+    "time_primal_dual": 0.14482534299895633,
+    "time_flux": 0.751086642005248,
+    "time_total": 0.8959130650036968,
+    "strategy": "uniform",
+    "step": 3,
+    "contrast": 10.0,
+    "J": [
+      [
+        0.27311112764023515,
+        0.025154890279471348
+      ],
+      [
+        0.025154890279471324,
+        0.2721913751833858
+      ],
+      [
+        0.05952001605744005,
+        0.05719202115678661
+      ]
+    ],
+    "C": [
+      [
+        0.2734524490064197,
+        0.025170048953973186
+      ],
+      [
+        0.025170048953973415,
+        0.2725336570688549
+      ],
+      [
+        0.059567259146761954,
+        0.057245574859604895
+      ]
+    ],
+    "G": [
+      [
+        0.0006826427323572184,
+        3.031734899537386e-05
+      ],
+      [
+        3.031734899537386e-05,
+        0.0006845637709295524
+      ]
+    ],
+    "Z2": [
+      0.0006826427323572184,
+      0.0006845637709295524,
+      0.0003980959653725017
+    ],
+    "area_in": 0.13482307247386333,
+    "triangle_area_in": 0.13466037801015426,
+    "area_out": 0.13592948596179766,
+    "triangle_area_out": 0.1360941919621802,
+    "area_gap": 0.0011064134879343324,
+    "triangle_area_gap": 0.0014338139520259363,
+    "relative_area_gap": 0.008206410576712089,
+    "triangle_relative_area_gap": 0.010647630529581741,
+    "max_relative_radial_gap": 0.006917126523501193,
+    "triangle_max_relative_radial_gap": 0.008997097507667322,
+    "reference_area": 0.13535297200322133,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.00020352019816201916,
+    "relative_raw_output_error": 0.0014591897836087437,
+    "assembly_solve_seconds": 0.8959130650036968
+  },
+  {
+    "nnode": 66049,
+    "ndof": 65025,
+    "ntri": 131072,
+    "fe_residual": 5.329070518200751e-15,
+    "equil_residual": 1.087671619437458e-15,
+    "gram_min_eig": 0.00016452250321675273,
+    "time_primal_dual": 0.5582147840032121,
+    "time_flux": 11.672364906000439,
+    "time_total": 12.23059943401313,
+    "strategy": "uniform",
+    "step": 4,
+    "contrast": 10.0,
+    "J": [
+      [
+        0.2734269602004764,
+        0.02516482286173668
+      ],
+      [
+        0.0251648228617367,
+        0.272508309065674
+      ],
+      [
+        0.059548379533844197,
+        0.05722887595453151
+      ]
+    ],
+    "C": [
+      [
+        0.27351455519539025,
+        0.025170306634185385
+      ],
+      [
+        0.025170306634185815,
+        0.2725962083389352
+      ],
+      [
+        0.0595657170934251,
+        0.05724811693792374
+      ]
+    ],
+    "G": [
+      [
+        0.0001751899897928359,
+        1.0967544862563428e-05
+      ],
+      [
+        1.0967544862563427e-05,
+        0.00017579854649596606
+      ]
+    ],
+    "Z2": [
+      0.0001751899897928359,
+      0.00017579854649596606,
+      0.00013720420464165248
+    ],
+    "area_in": 0.1351807913655594,
+    "triangle_area_in": 0.13513497230095398,
+    "area_out": 0.135493637024863,
+    "triangle_area_out": 0.13553954814210595,
+    "area_gap": 0.00031284565930359,
+    "triangle_area_gap": 0.00040457584115197176,
+    "relative_area_gap": 0.0023142759865755233,
+    "triangle_relative_area_gap": 0.0029938648320507015,
+    "max_relative_radial_gap": 0.0020649626623228667,
+    "triangle_max_relative_radial_gap": 0.0026680580409619396,
+    "reference_area": 0.13535297200322133,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.00011272991049627374,
+    "relative_raw_output_error": 0.0002965099764624931,
+    "assembly_solve_seconds": 12.23059943401313
+  },
+  {
+    "nnode": 289,
+    "ndof": 225,
+    "ntri": 512,
+    "fe_residual": 3.552713678800501e-15,
+    "equil_residual": 2.1315414711065017e-16,
+    "gram_min_eig": 0.03642807294586881,
+    "time_primal_dual": 0.0037669189914595336,
+    "time_flux": 0.006164937003632076,
+    "time_total": 0.009932471992215142,
+    "strategy": "energy",
+    "step": 0,
+    "contrast": 100.0,
+    "J": [
+      [
+        0.22886397696955693,
+        0.00648986090806137
+      ],
+      [
+        0.00648986090806137,
+        0.22586778029645238
+      ],
+      [
+        0.01565265757440683,
+        0.014966729781370446
+      ]
+    ],
+    "C": [
+      [
+        0.2471894915676015,
+        0.006587578519769474
+      ],
+      [
+        0.006587578519769493,
+        0.24416747242271344
+      ],
+      [
+        0.015935700801989975,
+        0.015331509069198791
+      ]
+    ],
+    "G": [
+      [
+        0.03665102919608916,
+        0.00019543522341627231
+      ],
+      [
+        0.00019543522341627231,
+        0.03659938425252211
+      ]
+    ],
+    "Z2": [
+      0.03665102919608916,
+      0.03659938425252211,
+      0.0025392287079137633
+    ],
+    "area_in": 0.1644530565592932,
+    "triangle_area_in": 0.1570953899401772,
+    "area_out": 0.23116890651893976,
+    "triangle_area_out": 0.24494732281456316,
+    "area_gap": 0.06671584995964655,
+    "triangle_area_gap": 0.08785193287438597,
+    "relative_area_gap": 0.4056832469732315,
+    "triangle_relative_area_gap": 0.5592266769116553,
+    "max_relative_radial_gap": 0.2527795096464587,
+    "triangle_max_relative_radial_gap": 0.3726794253679821,
+    "reference_area": 0.18618425453623574,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.019713352256795567,
+    "relative_raw_output_error": 0.09318318700254943,
+    "assembly_solve_seconds": 0.009932471992215142
+  },
+  {
+    "nnode": 353,
+    "ndof": 289,
+    "ntri": 640,
+    "fe_residual": 4.440892098500626e-15,
+    "equil_residual": 2.7755575615628914e-16,
+    "gram_min_eig": 0.017618971209739792,
+    "time_primal_dual": 0.003411509998841211,
+    "time_flux": 0.007045249003567733,
+    "time_total": 0.010457322001457214,
+    "strategy": "energy",
+    "step": 1,
+    "contrast": 100.0,
+    "J": [
+      [
+        0.24160065693592403,
+        0.006492197912243636
+      ],
+      [
+        0.0064921979122436356,
+        0.23861476929602776
+      ],
+      [
+        0.015629254761220134,
+        0.01499211717593181
+      ]
+    ],
+    "C": [
+      [
+        0.2505228748953665,
+        0.006596291769384878
+      ],
+      [
+        0.006596291769384857,
+        0.24752037221465048
+      ],
+      [
+        0.015932952116403512,
+        0.015353942693404036
+      ]
+    ],
+    "G": [
+      [
+        0.017844435918885078,
+        0.00020818771428245299
+      ],
+      [
+        0.00020818771428245304,
+        0.01781120583724517
+      ]
+    ],
+    "Z2": [
+      0.017844435918885078,
+      0.01781120583724517,
+      0.002525436380492934
+    ],
+    "area_in": 0.17393915291250928,
+    "triangle_area_in": 0.16997364920628744,
+    "area_out": 0.20485595268087808,
+    "triangle_area_out": 0.21021589549507214,
+    "area_gap": 0.030916799768368808,
+    "triangle_area_gap": 0.0402422462887847,
+    "relative_area_gap": 0.1777449139580428,
+    "triangle_relative_area_gap": 0.23675579406984992,
+    "max_relative_radial_gap": 0.11489100839006425,
+    "triangle_max_relative_radial_gap": 0.1647076582487079,
+    "reference_area": 0.18618425453623574,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.006252087885075374,
+    "relative_raw_output_error": 0.04200641480096746,
+    "assembly_solve_seconds": 0.010457322001457214
+  },
+  {
+    "nnode": 623,
+    "ndof": 559,
+    "ntri": 1180,
+    "fe_residual": 4.440892098500626e-15,
+    "equil_residual": 4.193694003173931e-16,
+    "gram_min_eig": 0.008083888819909462,
+    "time_primal_dual": 0.0055655510077485815,
+    "time_flux": 0.015193972998531535,
+    "time_total": 0.020760197003255598,
+    "strategy": "energy",
+    "step": 2,
+    "contrast": 100.0,
+    "J": [
+      [
+        0.24700843028031755,
+        0.006501477441661713
+      ],
+      [
+        0.006501477441661713,
+        0.24415079938565465
+      ],
+      [
+        0.015624309345867293,
+        0.015103479054943315
+      ]
+    ],
+    "C": [
+      [
+        0.2511791643791507,
+        0.006586430636045498
+      ],
+      [
+        0.0065864306360454445,
+        0.24824878124161076
+      ],
+      [
+        0.01590118191883013,
+        0.015347993460763125
+      ]
+    ],
+    "G": [
+      [
+        0.008341468197665507,
+        0.00016990638876735072
+      ],
+      [
+        0.00016990638876735066,
+        0.008195963711911506
+      ]
+    ],
+    "Z2": [
+      0.008341468197665507,
+      0.008195963711911506,
+      0.0019043407702078376
+    ],
+    "area_in": 0.18051077384854464,
+    "triangle_area_in": 0.17855999867094197,
+    "area_out": 0.1947423202311421,
+    "triangle_area_out": 0.19698292632905953,
+    "area_gap": 0.014231546382597465,
+    "triangle_area_gap": 0.018422927658117566,
+    "relative_area_gap": 0.07884042641431625,
+    "triangle_relative_area_gap": 0.10317499885328812,
+    "max_relative_radial_gap": 0.05186067645468593,
+    "triangle_max_relative_radial_gap": 0.07271066442690688,
+    "reference_area": 0.18618425453623574,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.003412103086846044,
+    "relative_raw_output_error": 0.019960064516743783,
+    "assembly_solve_seconds": 0.020760197003255598
+  },
+  {
+    "nnode": 1082,
+    "ndof": 1001,
+    "ntri": 2081,
+    "fe_residual": 3.552713678800501e-15,
+    "equil_residual": 2.246466901389965e-16,
+    "gram_min_eig": 0.004221049544357563,
+    "time_primal_dual": 0.00994271099625621,
+    "time_flux": 0.021890226009418257,
+    "time_total": 0.031833693996304646,
+    "strategy": "energy",
+    "step": 3,
+    "contrast": 100.0,
+    "J": [
+      [
+        0.24953224069980098,
+        0.0065413784038844975
+      ],
+      [
+        0.006541378403884493,
+        0.24654801731064244
+      ],
+      [
+        0.01574769324581142,
+        0.01520750824894432
+      ]
+    ],
+    "C": [
+      [
+        0.2516801159236324,
+        0.006580681062409455
+      ],
+      [
+        0.0065806810624094774,
+        0.24869989898478145
+      ],
+      [
+        0.015879936421040138,
+        0.01532964596115492
+      ]
+    ],
+    "G": [
+      [
+        0.00429575044766207,
+        7.860531704975332e-05
+      ],
+      [
+        7.860531704975332e-05,
+        0.0043037633482764445
+      ]
+    ],
+    "Z2": [
+      0.00429575044766207,
+      0.0043037633482764445,
+      0.0010896508041254361
+    ],
+    "area_in": 0.18310365127818157,
+    "triangle_area_in": 0.18205833769689708,
+    "area_out": 0.1904515056752341,
+    "triangle_area_out": 0.19157598456614788,
+    "area_gap": 0.0073478543970525445,
+    "triangle_area_gap": 0.009517646869250801,
+    "relative_area_gap": 0.04012948046507966,
+    "triangle_relative_area_gap": 0.05227800599331198,
+    "max_relative_radial_gap": 0.026669351452368092,
+    "triangle_max_relative_radial_gap": 0.03743823266581607,
+    "reference_area": 0.18618425453623574,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.001516508932063697,
+    "relative_raw_output_error": 0.010155910617107888,
+    "assembly_solve_seconds": 0.031833693996304646
+  },
+  {
+    "nnode": 2118,
+    "ndof": 2030,
+    "ntri": 4146,
+    "fe_residual": 8.881784197001252e-15,
+    "equil_residual": 3.608224830031759e-16,
+    "gram_min_eig": 0.002092177227044429,
+    "time_primal_dual": 0.017891882002004422,
+    "time_flux": 0.05266061899601482,
+    "time_total": 0.07055322801170405,
+    "strategy": "energy",
+    "step": 4,
+    "contrast": 100.0,
+    "J": [
+      [
+        0.2507730294893161,
+        0.006546897504772603
+      ],
+      [
+        0.0065468975047726094,
+        0.2478552096922594
+      ],
+      [
+        0.01577639810011804,
+        0.015250602617226366
+      ]
+    ],
+    "C": [
+      [
+        0.251864885849211,
+        0.006575682517811599
+      ],
+      [
+        0.006575682517811623,
+        0.24891940225542605
+      ],
+      [
+        0.01586928382102056,
+        0.015328520218636624
+      ]
+    ],
+    "G": [
+      [
+        0.0021837127197890612,
+        5.757002607826245e-05
+      ],
+      [
+        5.757002607826245e-05,
+        0.0021283851263332676
+      ]
+    ],
+    "Z2": [
+      0.0021837127197890612,
+      0.0021283851263332676,
+      0.000626305463188063
+    ],
+    "area_in": 0.18459896481374666,
+    "triangle_area_in": 0.1840725717684126,
+    "area_out": 0.18828597090939495,
+    "triangle_area_out": 0.1888319758860229,
+    "area_gap": 0.0036870060956482875,
+    "triangle_area_gap": 0.004759404117610305,
+    "relative_area_gap": 0.019973059433829092,
+    "triangle_relative_area_gap": 0.025856128764247716,
+    "max_relative_radial_gap": 0.013250779335764148,
+    "triangle_max_relative_radial_gap": 0.01846509544950356,
+    "reference_area": 0.18618425453623574,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.0006914087991461535,
+    "relative_raw_output_error": 0.005697729594766377,
+    "assembly_solve_seconds": 0.07055322801170405
+  },
+  {
+    "nnode": 3892,
+    "ndof": 3767,
+    "ntri": 7657,
+    "fe_residual": 1.021405182655144e-14,
+    "equil_residual": 4.440892098500626e-16,
+    "gram_min_eig": 0.0010975086019331245,
+    "time_primal_dual": 0.033785199993872084,
+    "time_flux": 0.13097241600917187,
+    "time_total": 0.16475841699866578,
+    "strategy": "energy",
+    "step": 5,
+    "contrast": 100.0,
+    "J": [
+      [
+        0.2514052231578433,
+        0.006563370578271243
+      ],
+      [
+        0.006563370578271244,
+        0.24844488565578907
+      ],
+      [
+        0.015830276370644054,
+        0.015290335655395719
+      ]
+    ],
+    "C": [
+      [
+        0.25197053550088827,
+        0.006576142757248055
+      ],
+      [
+        0.00657614275724797,
+        0.24900349187977264
+      ],
+      [
+        0.015867501870986046,
+        0.015328692284673887
+      ]
+    ],
+    "G": [
+      [
+        0.0011306246860848315,
+        2.554435795292438e-05
+      ],
+      [
+        2.554435795292438e-05,
+        0.0011172124479626828
+      ]
+    ],
+    "Z2": [
+      0.0011306246860848315,
+      0.0011172124479626828,
+      0.0003367686224339275
+    ],
+    "area_in": 0.18533434992821046,
+    "triangle_area_in": 0.1850563416267361,
+    "area_out": 0.18725121038575673,
+    "triangle_area_out": 0.1875345686203992,
+    "area_gap": 0.001916860457546271,
+    "triangle_area_gap": 0.0024782269936630963,
+    "relative_area_gap": 0.01034271552083448,
+    "triangle_relative_area_gap": 0.013391743140917324,
+    "max_relative_radial_gap": 0.0068900814467081715,
+    "triangle_max_relative_radial_gap": 0.009610736180979228,
+    "reference_area": 0.18618425453623574,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.00029764034831422035,
+    "relative_raw_output_error": 0.002540339661551674,
+    "assembly_solve_seconds": 0.16475841699866578
+  },
+  {
+    "nnode": 7481,
+    "ndof": 7337,
+    "ntri": 14816,
+    "fe_residual": 1.1251416465185571e-14,
+    "equil_residual": 2.98209807542138e-16,
+    "gram_min_eig": 0.0005729750321958964,
+    "time_primal_dual": 0.07030395200126804,
+    "time_flux": 0.22068499500164762,
+    "time_total": 0.29099028299970087,
+    "strategy": "energy",
+    "step": 6,
+    "contrast": 100.0,
+    "J": [
+      [
+        0.25171412015617434,
+        0.006568141690922252
+      ],
+      [
+        0.0065681416909222495,
+        0.24875881317424256
+      ],
+      [
+        0.01584216223282182,
+        0.015308486437009477
+      ]
+    ],
+    "C": [
+      [
+        0.2520119701810884,
+        0.006576522193315571
+      ],
+      [
+        0.006576522193315577,
+        0.24905148179185158
+      ],
+      [
+        0.015869363749260165,
+        0.015330722900701914
+      ]
+    ],
+    "G": [
+      [
+        0.0005957000498235895,
+        1.6761004786246467e-05
+      ],
+      [
+        1.6761004786246467e-05,
+        0.000585337235211406
+      ]
+    ],
+    "Z2": [
+      0.0005957000498235895,
+      0.000585337235211406,
+      0.00018722687971675184
+    ],
+    "area_in": 0.18571980401044985,
+    "triangle_area_in": 0.18557418473408996,
+    "area_out": 0.18672843966892935,
+    "triangle_area_out": 0.18687552539266844,
+    "area_gap": 0.0010086356584795009,
+    "triangle_area_gap": 0.0013013406585784815,
+    "relative_area_gap": 0.0054309537092918116,
+    "triangle_relative_area_gap": 0.007012509096796939,
+    "max_relative_radial_gap": 0.003619095326189926,
+    "triangle_max_relative_radial_gap": 0.005030596305086274,
+    "reference_area": 0.18618425453623574,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.00016139968335576383,
+    "relative_raw_output_error": 0.001552966890146767,
+    "assembly_solve_seconds": 0.29099028299970087
+  },
+  {
+    "nnode": 13409,
+    "ndof": 13198,
+    "ntri": 26605,
+    "fe_residual": 1.865174681370263e-14,
+    "equil_residual": 6.765421556309548e-16,
+    "gram_min_eig": 0.0003095749311181131,
+    "time_primal_dual": 0.12804847799998242,
+    "time_flux": 0.48550559701106977,
+    "time_total": 0.613555190997431,
+    "strategy": "energy",
+    "step": 7,
+    "contrast": 100.0,
+    "J": [
+      [
+        0.2518803684653568,
+        0.006572031312271679
+      ],
+      [
+        0.006572031312271661,
+        0.2489175016143151
+      ],
+      [
+        0.015856223867777897,
+        0.015317394678566847
+      ]
+    ],
+    "C": [
+      [
+        0.25203997094640235,
+        0.006576575194873507
+      ],
+      [
+        0.006576575194873587,
+        0.24907657709705844
+      ],
+      [
+        0.015868882335545797,
+        0.015330561041092414
+      ]
+    ],
+    "G": [
+      [
+        0.0003192049620814953,
+        9.087765203212498e-06
+      ],
+      [
+        9.087765203212498e-06,
+        0.0003181509654738441
+      ]
+    ],
+    "Z2": [
+      0.0003192049620814953,
+      0.0003181509654738441,
+      0.00010733289314390052
+    ],
+    "area_in": 0.1859123641617122,
+    "triangle_area_in": 0.18583358195135657,
+    "area_out": 0.18645646380114742,
+    "triangle_area_out": 0.1865356734305485,
+    "area_gap": 0.0005440996394352193,
+    "triangle_area_gap": 0.0007020914791919242,
+    "relative_area_gap": 0.002926645798350157,
+    "triangle_relative_area_gap": 0.00377806568554279,
+    "max_relative_radial_gap": 0.0019572066451971643,
+    "triangle_max_relative_radial_gap": 0.0027203060833516785,
+    "reference_area": 0.18618425453623574,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.00015055285001342461,
+    "relative_raw_output_error": 0.0007084075444348187,
+    "assembly_solve_seconds": 0.613555190997431
+  },
+  {
+    "nnode": 289,
+    "ndof": 225,
+    "ntri": 512,
+    "fe_residual": 3.552713678800501e-15,
+    "equil_residual": 2.1315414711065017e-16,
+    "gram_min_eig": 0.03642807294586881,
+    "time_primal_dual": 0.003711580007802695,
+    "time_flux": 0.0062473550060531124,
+    "time_total": 0.009959561008145101,
+    "strategy": "envelope",
+    "step": 0,
+    "contrast": 100.0,
+    "J": [
+      [
+        0.22886397696955693,
+        0.00648986090806137
+      ],
+      [
+        0.00648986090806137,
+        0.22586778029645238
+      ],
+      [
+        0.01565265757440683,
+        0.014966729781370446
+      ]
+    ],
+    "C": [
+      [
+        0.2471894915676015,
+        0.006587578519769474
+      ],
+      [
+        0.006587578519769493,
+        0.24416747242271344
+      ],
+      [
+        0.015935700801989975,
+        0.015331509069198791
+      ]
+    ],
+    "G": [
+      [
+        0.03665102919608916,
+        0.00019543522341627231
+      ],
+      [
+        0.00019543522341627231,
+        0.03659938425252211
+      ]
+    ],
+    "Z2": [
+      0.03665102919608916,
+      0.03659938425252211,
+      0.0025392287079137633
+    ],
+    "area_in": 0.1644530565592932,
+    "triangle_area_in": 0.1570953899401772,
+    "area_out": 0.23116890651893976,
+    "triangle_area_out": 0.24494732281456316,
+    "area_gap": 0.06671584995964655,
+    "triangle_area_gap": 0.08785193287438597,
+    "relative_area_gap": 0.4056832469732315,
+    "triangle_relative_area_gap": 0.5592266769116553,
+    "max_relative_radial_gap": 0.2527795096464587,
+    "triangle_max_relative_radial_gap": 0.3726794253679821,
+    "reference_area": 0.18618425453623574,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.019713352256795567,
+    "relative_raw_output_error": 0.09318318700254943,
+    "assembly_solve_seconds": 0.009959561008145101
+  },
+  {
+    "nnode": 354,
+    "ndof": 290,
+    "ntri": 642,
+    "fe_residual": 2.0192181260370035e-15,
+    "equil_residual": 3.608224830031759e-16,
+    "gram_min_eig": 0.017528816807679627,
+    "time_primal_dual": 0.003976136998971924,
+    "time_flux": 0.008274997002445161,
+    "time_total": 0.012251834006747231,
+    "strategy": "envelope",
+    "step": 1,
+    "contrast": 100.0,
+    "J": [
+      [
+        0.2416374217214661,
+        0.006492444639900487
+      ],
+      [
+        0.006492444639900484,
+        0.2386147709518116
+      ],
+      [
+        0.01562987661204073,
+        0.014992121349158784
+      ]
+    ],
+    "C": [
+      [
+        0.2504783045404292,
+        0.006596356624124877
+      ],
+      [
+        0.006596356624124888,
+        0.24752037298816326
+      ],
+      [
+        0.01593292654877459,
+        0.015353944467276573
+      ]
+    ],
+    "G": [
+      [
+        0.017681765637925857,
+        0.00020782396844873865
+      ],
+      [
+        0.00020782396844873865,
+        0.017811204072703164
+      ]
+    ],
+    "Z2": [
+      0.017681765637925857,
+      0.017811204072703164,
+      0.0025254222650941327
+    ],
+    "area_in": 0.17403158669406688,
+    "triangle_area_in": 0.17007882756895867,
+    "area_out": 0.20481220540050993,
+    "triangle_area_out": 0.210147050542827,
+    "area_gap": 0.030780618706443053,
+    "triangle_area_gap": 0.040068222973868334,
+    "relative_area_gap": 0.17686800017834023,
+    "triangle_relative_area_gap": 0.2355861899249195,
+    "max_relative_radial_gap": 0.1145702275557928,
+    "triangle_max_relative_radial_gap": 0.1641577137447576,
+    "reference_area": 0.18618425453623574,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.006252084779566503,
+    "relative_raw_output_error": 0.0420064081533056,
+    "assembly_solve_seconds": 0.012251834006747231
+  },
+  {
+    "nnode": 622,
+    "ndof": 558,
+    "ntri": 1178,
+    "fe_residual": 3.247402347028583e-15,
+    "equil_residual": 4.757479132866393e-16,
+    "gram_min_eig": 0.008195456287964347,
+    "time_primal_dual": 0.006276132000493817,
+    "time_flux": 0.013036891003139317,
+    "time_total": 0.01931379501183983,
+    "strategy": "envelope",
+    "step": 2,
+    "contrast": 100.0,
+    "J": [
+      [
+        0.2468992301994909,
+        0.00651316857083653
+      ],
+      [
+        0.006513168570836525,
+        0.2441257452463522
+      ],
+      [
+        0.015652367640124263,
+        0.015131861974045889
+      ]
+    ],
+    "C": [
+      [
+        0.2511030939281372,
+        0.0065773863243853165
+      ],
+      [
+        0.006577386324385299,
+        0.24826232859506045
+      ],
+      [
+        0.015873615181947062,
+        0.015327616280266979
+      ]
+    ],
+    "G": [
+      [
+        0.008407727457292073,
+        0.00012843550709753848
+      ],
+      [
+        0.00012843550709753848,
+        0.008273166697416769
+      ]
+    ],
+    "Z2": [
+      0.008407727457292073,
+      0.008273166697416769,
+      0.0016071820891613308
+    ],
+    "area_in": 0.18051401904699116,
+    "triangle_area_in": 0.1785344127931636,
+    "area_out": 0.1948493867588916,
+    "triangle_area_out": 0.1971261538555458,
+    "area_gap": 0.014335367711900443,
+    "triangle_area_gap": 0.018591741062382205,
+    "relative_area_gap": 0.07941415180706092,
+    "triangle_relative_area_gap": 0.1041353359921775,
+    "max_relative_radial_gap": 0.05220478871771384,
+    "triangle_max_relative_radial_gap": 0.0733895899225822,
+    "reference_area": 0.18618425453623574,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.0037139230685320533,
+    "relative_raw_output_error": 0.02039333086334851,
+    "assembly_solve_seconds": 0.01931379501183983
+  },
+  {
+    "nnode": 1089,
+    "ndof": 1010,
+    "ntri": 2097,
+    "fe_residual": 4.73232564246473e-15,
+    "equil_residual": 6.058521739848999e-16,
+    "gram_min_eig": 0.004168010152205438,
+    "time_primal_dual": 0.009456775995204225,
+    "time_flux": 0.02222072500444483,
+    "time_total": 0.03167830400343519,
+    "strategy": "envelope",
+    "step": 3,
+    "contrast": 100.0,
+    "J": [
+      [
+        0.24955803592085082,
+        0.0065488440814860105
+      ],
+      [
+        0.006548844081486013,
+        0.24653185069900896
+      ],
+      [
+        0.01576599170760666,
+        0.0152249446036451
+      ]
+    ],
+    "C": [
+      [
+        0.2516532454667398,
+        0.006577526076885659
+      ],
+      [
+        0.006577526076885653,
+        0.24868927797855822
+      ],
+      [
+        0.015870118808034843,
+        0.015322809444848205
+      ]
+    ],
+    "G": [
+      [
+        0.004190419091776762,
+        5.736399079913748e-05
+      ],
+      [
+        5.736399079913748e-05,
+        0.0043148545590962735
+      ]
+    ],
+    "Z2": [
+      0.004190419091776762,
+      0.0043148545590962735,
+      0.0009315186804199069
+    ],
+    "area_in": 0.18317871385433226,
+    "triangle_area_in": 0.18213716308295258,
+    "area_out": 0.19043345043545645,
+    "triangle_area_out": 0.19155303197367504,
+    "area_gap": 0.007254736581124188,
+    "triangle_area_gap": 0.009415868890722462,
+    "relative_area_gap": 0.03960469220726877,
+    "triangle_relative_area_gap": 0.0516965825718615,
+    "max_relative_radial_gap": 0.02646299635530717,
+    "triangle_max_relative_radial_gap": 0.03725589321284728,
+    "reference_area": 0.18618425453623574,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.0015591502818017462,
+    "relative_raw_output_error": 0.010220816533388627,
+    "assembly_solve_seconds": 0.03167830400343519
+  },
+  {
+    "nnode": 2165,
+    "ndof": 2081,
+    "ntri": 4244,
+    "fe_residual": 1.0956513474269514e-14,
+    "equil_residual": 3.5475095083725705e-16,
+    "gram_min_eig": 0.00206617567993197,
+    "time_primal_dual": 0.019792252001934685,
+    "time_flux": 0.050657343002967536,
+    "time_total": 0.07045035499322694,
+    "strategy": "envelope",
+    "step": 4,
+    "contrast": 100.0,
+    "J": [
+      [
+        0.25081963950071806,
+        0.006554467313231455
+      ],
+      [
+        0.006554467313231455,
+        0.24786552189454045
+      ],
+      [
+        0.015783780021257608,
+        0.015267326343047402
+      ]
+    ],
+    "C": [
+      [
+        0.2518708641648096,
+        0.00657601190813533
+      ],
+      [
+        0.006576011908135392,
+        0.24892420239430396
+      ],
+      [
+        0.015866298986929532,
+        0.015329030242132908
+      ]
+    ],
+    "G": [
+      [
+        0.0021024493281791828,
+        4.308918980770626e-05
+      ],
+      [
+        4.308918980770626e-05,
+        0.002117360999523505
+      ]
+    ],
+    "Z2": [
+      0.0021024493281791828,
+      0.002117360999523505,
+      0.0005715847819284085
+    ],
+    "area_in": 0.18463425531645394,
+    "triangle_area_in": 0.1841142706886713,
+    "area_out": 0.18823307534354575,
+    "triangle_area_out": 0.18877202001197524,
+    "area_gap": 0.0035988200270918036,
+    "triangle_area_gap": 0.004657749323303928,
+    "relative_area_gap": 0.019491616119249405,
+    "triangle_relative_area_gap": 0.02529814395093776,
+    "max_relative_radial_gap": 0.01301494498471522,
+    "triangle_max_relative_radial_gap": 0.01820364875337456,
+    "reference_area": 0.18618425453623574,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.0006676890093929576,
+    "relative_raw_output_error": 0.00523248645736291,
+    "assembly_solve_seconds": 0.07045035499322694
+  },
+  {
+    "nnode": 3849,
+    "ndof": 3724,
+    "ntri": 7571,
+    "fe_residual": 1.0658141036401503e-14,
+    "equil_residual": 6.106226635438361e-16,
+    "gram_min_eig": 0.0011155290961121058,
+    "time_primal_dual": 0.03515713199158199,
+    "time_flux": 0.09902107701054774,
+    "time_total": 0.13417900798958726,
+    "strategy": "envelope",
+    "step": 5,
+    "contrast": 100.0,
+    "J": [
+      [
+        0.25139636864597437,
+        0.006567436648262627
+      ],
+      [
+        0.006567436648262625,
+        0.24843357907246344
+      ],
+      [
+        0.01583270970365129,
+        0.015296875943736677
+      ]
+    ],
+    "C": [
+      [
+        0.251961354547001,
+        0.006576490626085004
+      ],
+      [
+        0.006576490626085038,
+        0.24900269530416766
+      ],
+      [
+        0.01586702473313389,
+        0.015328876389075947
+      ]
+    ],
+    "G": [
+      [
+        0.0011299718020497508,
+        1.81079556444772e-05
+      ],
+      [
+        1.8107955644477202e-05,
+        0.0011382324634061588
+      ]
+    ],
+    "Z2": [
+      0.0011299718020497508,
+      0.0011382324634061588,
+      0.0003293659300678116
+    ],
+    "area_in": 0.18533515473562848,
+    "triangle_area_in": 0.18505211837157615,
+    "area_out": 0.18726454226359673,
+    "triangle_area_out": 0.1875530738660587,
+    "area_gap": 0.001929387527968257,
+    "triangle_area_gap": 0.002500955494482565,
+    "relative_area_gap": 0.010410262050502151,
+    "triangle_relative_area_gap": 0.013514870926582757,
+    "max_relative_radial_gap": 0.0069577991274487536,
+    "triangle_max_relative_radial_gap": 0.009741154308309786,
+    "reference_area": 0.18618425453623574,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.00030865596657691087,
+    "relative_raw_output_error": 0.00258573347488697,
+    "assembly_solve_seconds": 0.13417900798958726
+  },
+  {
+    "nnode": 7383,
+    "ndof": 7244,
+    "ntri": 14625,
+    "fe_residual": 1.0658141036401503e-14,
+    "equil_residual": 5.221517662690189e-16,
+    "gram_min_eig": 0.0005812891050673502,
+    "time_primal_dual": 0.07430231400940102,
+    "time_flux": 0.24579920999531168,
+    "time_total": 0.3201022900029784,
+    "strategy": "envelope",
+    "step": 6,
+    "contrast": 100.0,
+    "J": [
+      [
+        0.25171189055018334,
+        0.006569601316711638
+      ],
+      [
+        0.006569601316711646,
+        0.24875087884198735
+      ],
+      [
+        0.01584264854137514,
+        0.01531048480520186
+      ]
+    ],
+    "C": [
+      [
+        0.25200755717242823,
+        0.006576481843801773
+      ],
+      [
+        0.006576481843801745,
+        0.24905095011613174
+      ],
+      [
+        0.015867958694334397,
+        0.015330134982300682
+      ]
+    ],
+    "G": [
+      [
+        0.0005913332444844844,
+        1.3761054180451827e-05
+      ],
+      [
+        1.3761054180451828e-05,
+        0.0006001425482836297
+      ]
+    ],
+    "Z2": [
+      0.0005913332444844844,
+      0.0006001425482836297,
+      0.00017823993919543373
+    ],
+    "area_in": 0.1857200772130764,
+    "triangle_area_in": 0.1855720242562571,
+    "area_out": 0.18673546495066606,
+    "triangle_area_out": 0.18688502309980526,
+    "area_gap": 0.0010153877375896625,
+    "triangle_area_gap": 0.0013129988435481577,
+    "relative_area_gap": 0.005467301935399851,
+    "triangle_relative_area_gap": 0.007075413704250123,
+    "max_relative_radial_gap": 0.0036664833493834674,
+    "triangle_max_relative_radial_gap": 0.005112899705022329,
+    "reference_area": 0.18618425453623574,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.00012534069271581726,
+    "relative_raw_output_error": 0.001522317454476201,
+    "assembly_solve_seconds": 0.3201022900029784
+  },
+  {
+    "nnode": 13249,
+    "ndof": 13040,
+    "ntri": 26287,
+    "fe_residual": 1.199040866595169e-14,
+    "equil_residual": 1.577731001400906e-15,
+    "gram_min_eig": 0.00031457011963948253,
+    "time_primal_dual": 0.1349795650021406,
+    "time_flux": 0.5636819140054286,
+    "time_total": 0.6986627920123283,
+    "strategy": "envelope",
+    "step": 7,
+    "contrast": 100.0,
+    "J": [
+      [
+        0.2518774878406768,
+        0.0065731627622952656
+      ],
+      [
+        0.006573162762295257,
+        0.24891539191061374
+      ],
+      [
+        0.015856782339461143,
+        0.015318861920819596
+      ]
+    ],
+    "C": [
+      [
+        0.2520376308568402,
+        0.006576659663714782
+      ],
+      [
+        0.006576659663714775,
+        0.24907695566406216
+      ],
+      [
+        0.015868375658925765,
+        0.015330314592342579
+      ]
+    ],
+    "G": [
+      [
+        0.00032028603230855663,
+        6.99380283775149e-06
+      ],
+      [
+        6.99380283775149e-06,
+        0.000323127506878442
+      ]
+    ],
+    "Z2": [
+      0.00032028603230855663,
+      0.000323127506878442,
+      0.00010745769580655995
+    ],
+    "area_in": 0.18591182275593424,
+    "triangle_area_in": 0.18583160176669655,
+    "area_out": 0.18645973436361857,
+    "triangle_area_out": 0.18654039447046475,
+    "area_gap": 0.0005479116076843316,
+    "triangle_area_gap": 0.0007087927037681963,
+    "relative_area_gap": 0.002947158494614041,
+    "triangle_relative_area_gap": 0.0038141666811765122,
+    "max_relative_radial_gap": 0.001974358153079893,
+    "triangle_max_relative_radial_gap": 0.0027538001350014283,
+    "reference_area": 0.18618425453623574,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.00013447477871937537,
+    "relative_raw_output_error": 0.00065134521561752,
+    "assembly_solve_seconds": 0.6986627920123283
+  },
+  {
+    "nnode": 289,
+    "ndof": 225,
+    "ntri": 512,
+    "fe_residual": 3.552713678800501e-15,
+    "equil_residual": 2.1315414711065017e-16,
+    "gram_min_eig": 0.03642807294586881,
+    "time_primal_dual": 0.003278426011092961,
+    "time_flux": 0.006391468996298499,
+    "time_total": 0.00967058801325038,
+    "strategy": "goal",
+    "step": 0,
+    "contrast": 100.0,
+    "J": [
+      [
+        0.22886397696955693,
+        0.00648986090806137
+      ],
+      [
+        0.00648986090806137,
+        0.22586778029645238
+      ],
+      [
+        0.01565265757440683,
+        0.014966729781370446
+      ]
+    ],
+    "C": [
+      [
+        0.2471894915676015,
+        0.006587578519769474
+      ],
+      [
+        0.006587578519769493,
+        0.24416747242271344
+      ],
+      [
+        0.015935700801989975,
+        0.015331509069198791
+      ]
+    ],
+    "G": [
+      [
+        0.03665102919608916,
+        0.00019543522341627231
+      ],
+      [
+        0.00019543522341627231,
+        0.03659938425252211
+      ]
+    ],
+    "Z2": [
+      0.03665102919608916,
+      0.03659938425252211,
+      0.0025392287079137633
+    ],
+    "area_in": 0.1644530565592932,
+    "triangle_area_in": 0.1570953899401772,
+    "area_out": 0.23116890651893976,
+    "triangle_area_out": 0.24494732281456316,
+    "area_gap": 0.06671584995964655,
+    "triangle_area_gap": 0.08785193287438597,
+    "relative_area_gap": 0.4056832469732315,
+    "triangle_relative_area_gap": 0.5592266769116553,
+    "max_relative_radial_gap": 0.2527795096464587,
+    "triangle_max_relative_radial_gap": 0.3726794253679821,
+    "reference_area": 0.18618425453623574,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.019713352256795567,
+    "relative_raw_output_error": 0.09318318700254943,
+    "assembly_solve_seconds": 0.00967058801325038
+  },
+  {
+    "nnode": 364,
+    "ndof": 300,
+    "ntri": 662,
+    "fe_residual": 3.552713678800501e-15,
+    "equil_residual": 2.940356291780688e-16,
+    "gram_min_eig": 0.017335989863271468,
+    "time_primal_dual": 0.0034045549982693046,
+    "time_flux": 0.008672408992424607,
+    "time_total": 0.012077614999725483,
+    "strategy": "goal",
+    "step": 1,
+    "contrast": 100.0,
+    "J": [
+      [
+        0.24163469201293725,
+        0.006528592892742011
+      ],
+      [
+        0.00652859289274201,
+        0.23872033741229545
+      ],
+      [
+        0.015710395778528046,
+        0.01507956709238391
+      ]
+    ],
+    "C": [
+      [
+        0.25050364881719744,
+        0.006579282298180956
+      ],
+      [
+        0.006579282298180988,
+        0.24740111793251196
+      ],
+      [
+        0.015887568494496913,
+        0.01531375923372354
+      ]
+    ],
+    "G": [
+      [
+        0.01773791360852001,
+        0.00010137881087784651
+      ],
+      [
+        0.00010137881087784651,
+        0.017361561040432575
+      ]
+    ],
+    "Z2": [
+      0.01773791360852001,
+      0.017361561040432575,
+      0.0019201219557782835
+    ],
+    "area_in": 0.17428210650889017,
+    "triangle_area_in": 0.17034150616891458,
+    "area_out": 0.20468307900048832,
+    "triangle_area_out": 0.20998266454618453,
+    "area_gap": 0.03040097249159815,
+    "triangle_area_gap": 0.03964115837726995,
+    "relative_area_gap": 0.17443542025381353,
+    "triangle_relative_area_gap": 0.23271579117047878,
+    "max_relative_radial_gap": 0.11222918568394959,
+    "triangle_max_relative_radial_gap": 0.16131527290176964,
+    "reference_area": 0.18618425453623574,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.006730871481050041,
+    "relative_raw_output_error": 0.04158257859634206,
+    "assembly_solve_seconds": 0.012077614999725483
+  },
+  {
+    "nnode": 662,
+    "ndof": 598,
+    "ntri": 1258,
+    "fe_residual": 4.440892098500626e-15,
+    "equil_residual": 4.996003610813204e-16,
+    "gram_min_eig": 0.008289925505042423,
+    "time_primal_dual": 0.006262705996050499,
+    "time_flux": 0.01252425900020171,
+    "time_total": 0.01878770100302063,
+    "strategy": "goal",
+    "step": 2,
+    "contrast": 100.0,
+    "J": [
+      [
+        0.24680924154838071,
+        0.006545742631536867
+      ],
+      [
+        0.006545742631536866,
+        0.24399466296464575
+      ],
+      [
+        0.015786007601037023,
+        0.015210703939297333
+      ]
+    ],
+    "C": [
+      [
+        0.2511628166197039,
+        0.006566551399456466
+      ],
+      [
+        0.006566551399456482,
+        0.24814170136075717
+      ],
+      [
+        0.015862538728878942,
+        0.015313452370258187
+      ]
+    ],
+    "G": [
+      [
+        0.008707150142645509,
+        4.1617535839078706e-05
+      ],
+      [
+        4.1617535839078706e-05,
+        0.008294076792222558
+      ]
+    ],
+    "Z2": [
+      0.008707150142645509,
+      0.008294076792222558,
+      0.0008325121641429648
+    ],
+    "area_in": 0.18045928044652498,
+    "triangle_area_in": 0.17842205329905547,
+    "area_out": 0.1950265991684357,
+    "triangle_area_out": 0.19737559853752962,
+    "area_gap": 0.014567318721910721,
+    "triangle_area_gap": 0.018953545238474145,
+    "relative_area_gap": 0.08072357756201635,
+    "triangle_relative_area_gap": 0.10622871381659232,
+    "max_relative_radial_gap": 0.05261241594888174,
+    "triangle_max_relative_radial_gap": 0.07430097247676559,
+    "reference_area": 0.18618425453623574,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.0037575677930313206,
+    "relative_raw_output_error": 0.02075037321906147,
+    "assembly_solve_seconds": 0.01878770100302063
+  },
+  {
+    "nnode": 1173,
+    "ndof": 1095,
+    "ntri": 2266,
+    "fe_residual": 5.336009412104659e-15,
+    "equil_residual": 2.0816681711721685e-16,
+    "gram_min_eig": 0.004092384426664247,
+    "time_primal_dual": 0.010273908003000543,
+    "time_flux": 0.022667258002911694,
+    "time_total": 0.03294190499582328,
+    "strategy": "goal",
+    "step": 3,
+    "contrast": 100.0,
+    "J": [
+      [
+        0.24967167753211716,
+        0.006556414599071924
+      ],
+      [
+        0.006556414599071924,
+        0.24662619566320784
+      ],
+      [
+        0.015817406895124394,
+        0.015267210480277165
+      ]
+    ],
+    "C": [
+      [
+        0.2517245137694417,
+        0.006572713147530553
+      ],
+      [
+        0.006572713147530508,
+        0.2487123700744038
+      ],
+      [
+        0.015867573070233742,
+        0.01532566763961766
+      ]
+    ],
+    "G": [
+      [
+        0.004105672474648261,
+        3.2597096917219326e-05
+      ],
+      [
+        3.2597096917219326e-05,
+        0.0041723488223910565
+      ]
+    ],
+    "Z2": [
+      0.004105672474648261,
+      0.0041723488223910565,
+      0.0005190274264791491
+    ],
+    "area_in": 0.18321526662921275,
+    "triangle_area_in": 0.1821947525667994,
+    "area_out": 0.19025942404510918,
+    "triangle_area_out": 0.19135414237603227,
+    "area_gap": 0.007044157415896424,
+    "triangle_area_gap": 0.009159389809232865,
+    "relative_area_gap": 0.03844743697124456,
+    "triangle_relative_area_gap": 0.050272522562770795,
+    "max_relative_radial_gap": 0.025603977900522715,
+    "triangle_max_relative_radial_gap": 0.03613144012287244,
+    "reference_area": 0.18618425453623574,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.0014664398441614605,
+    "relative_raw_output_error": 0.009842039181236405,
+    "assembly_solve_seconds": 0.03294190499582328
+  },
+  {
+    "nnode": 2295,
+    "ndof": 2209,
+    "ntri": 4502,
+    "fe_residual": 7.105427357601002e-15,
+    "equil_residual": 3.7470027081099033e-16,
+    "gram_min_eig": 0.0021056767346098078,
+    "time_primal_dual": 0.019803960996796377,
+    "time_flux": 0.04905029801011551,
+    "time_total": 0.06885500998760108,
+    "strategy": "goal",
+    "step": 4,
+    "contrast": 100.0,
+    "J": [
+      [
+        0.2507182455992012,
+        0.006567598432570235
+      ],
+      [
+        0.006567598432570232,
+        0.24783780540360742
+      ],
+      [
+        0.015844203246023793,
+        0.015303001866244212
+      ]
+    ],
+    "C": [
+      [
+        0.2518427010397633,
+        0.006574335530327662
+      ],
+      [
+        0.006574335530327572,
+        0.24889127753719456
+      ],
+      [
+        0.01586627615553161,
+        0.015328882441118359
+      ]
+    ],
+    "G": [
+      [
+        0.002248910881121664,
+        1.3474195514313083e-05
+      ],
+      [
+        1.3474195514313083e-05,
+        0.0021069442671722534
+      ]
+    ],
+    "Z2": [
+      0.002248910881121664,
+      0.0021069442671722534,
+      0.0002288229063298176
+    ],
+    "area_in": 0.18463049897791028,
+    "triangle_area_in": 0.1840867541852279,
+    "area_out": 0.18833060815640762,
+    "triangle_area_out": 0.1888947107849308,
+    "area_gap": 0.003700109178497335,
+    "triangle_area_gap": 0.004807956599702901,
+    "relative_area_gap": 0.0200406173356008,
+    "triangle_relative_area_gap": 0.02611788458644417,
+    "max_relative_radial_gap": 0.01314292866070226,
+    "triangle_max_relative_radial_gap": 0.01848100362974911,
+    "reference_area": 0.18618425453623574,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.0007794300832584804,
+    "relative_raw_output_error": 0.005240861768693953,
+    "assembly_solve_seconds": 0.06885500998760108
+  },
+  {
+    "nnode": 4033,
+    "ndof": 3908,
+    "ntri": 7939,
+    "fe_residual": 1.021405182655144e-14,
+    "equil_residual": 4.0245584642661925e-16,
+    "gram_min_eig": 0.0011190324189927269,
+    "time_primal_dual": 0.034895089993369766,
+    "time_flux": 0.09946726099587977,
+    "time_total": 0.1343631500058109,
+    "strategy": "goal",
+    "step": 5,
+    "contrast": 100.0,
+    "J": [
+      [
+        0.2514001077339637,
+        0.006568529970726007
+      ],
+      [
+        0.006568529970726016,
+        0.24843758648390754
+      ],
+      [
+        0.01585456118099165,
+        0.015313076433214723
+      ]
+    ],
+    "C": [
+      [
+        0.2519696731623914,
+        0.006575600586769676
+      ],
+      [
+        0.006575600586769572,
+        0.24900207756872622
+      ],
+      [
+        0.015868528546689843,
+        0.015330312361127555
+      ]
+    ],
+    "G": [
+      [
+        0.0011391308568489006,
+        1.414123208744698e-05
+      ],
+      [
+        1.4141232087446984e-05,
+        0.001128982169634149
+      ]
+    ],
+    "Z2": [
+      0.0011391308568489006,
+      0.001128982169634149,
+      0.00014134745439559887
+    ],
+    "area_in": 0.18533131055477398,
+    "triangle_area_in": 0.18504732059724927,
+    "area_out": 0.1872584770468293,
+    "triangle_area_out": 0.18754797277662927,
+    "area_gap": 0.001927166492055321,
+    "triangle_area_gap": 0.002500652179380003,
+    "relative_area_gap": 0.010398493844815036,
+    "triangle_relative_area_gap": 0.013513582208642773,
+    "max_relative_radial_gap": 0.00692230421920348,
+    "triangle_max_relative_radial_gap": 0.00970461956894467,
+    "reference_area": 0.18618425453623574,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.0003033185421407799,
+    "relative_raw_output_error": 0.0025696444688793852,
+    "assembly_solve_seconds": 0.1343631500058109
+  },
+  {
+    "nnode": 7889,
+    "ndof": 7748,
+    "ntri": 15635,
+    "fe_residual": 1.0658141036401503e-14,
+    "equil_residual": 8.856305445947843e-16,
+    "gram_min_eig": 0.0005896105445202882,
+    "time_primal_dual": 0.07057033000455704,
+    "time_flux": 0.22827614699781407,
+    "time_total": 0.2988471910066437,
+    "strategy": "goal",
+    "step": 6,
+    "contrast": 100.0,
+    "J": [
+      [
+        0.25168740004783974,
+        0.006573436559214809
+      ],
+      [
+        0.0065734365592148136,
+        0.24874917569803812
+      ],
+      [
+        0.01586156155795923,
+        0.015322074415050601
+      ]
+    ],
+    "C": [
+      [
+        0.2520037338219882,
+        0.006576321521510496
+      ],
+      [
+        0.006576321521510465,
+        0.24904436757441753
+      ],
+      [
+        0.015868835755988582,
+        0.015330799479429003
+      ]
+    ],
+    "G": [
+      [
+        0.0006326675482910955,
+        5.7699245924094005e-06
+      ],
+      [
+        5.7699245924094005e-06,
+        0.0005903837527532461
+      ]
+    ],
+    "Z2": [
+      0.0006326675482910955,
+      0.0005903837527532461,
+      6.852992435397854e-05
+    ],
+    "area_in": 0.18571650270032067,
+    "triangle_area_in": 0.18556272429029008,
+    "area_out": 0.186754669320612,
+    "triangle_area_out": 0.18691004262081878,
+    "area_gap": 0.0010381666202913253,
+    "triangle_area_gap": 0.0013473183305287018,
+    "relative_area_gap": 0.005590061223404315,
+    "triangle_relative_area_gap": 0.007260716481080477,
+    "max_relative_radial_gap": 0.003673389470103197,
+    "triangle_max_relative_radial_gap": 0.005146841987942189,
+    "reference_area": 0.18618425453623574,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.00016610832991535314,
+    "relative_raw_output_error": 0.00139560813812298,
+    "assembly_solve_seconds": 0.2988471910066437
+  },
+  {
+    "nnode": 13856,
+    "ndof": 13646,
+    "ntri": 27500,
+    "fe_residual": 1.3322676295501878e-14,
+    "equil_residual": 9.662409761190816e-16,
+    "gram_min_eig": 0.00032322265434714495,
+    "time_primal_dual": 0.15378038000199012,
+    "time_flux": 0.587732383995899,
+    "time_total": 0.7415138340002159,
+    "strategy": "goal",
+    "step": 7,
+    "contrast": 100.0,
+    "J": [
+      [
+        0.2518721229735744,
+        0.006574748892538918
+      ],
+      [
+        0.006574748892538932,
+        0.24891612149251605
+      ],
+      [
+        0.015865450974994078,
+        0.015327087414684035
+      ]
+    ],
+    "C": [
+      [
+        0.25204018168374126,
+        0.006576677951020931
+      ],
+      [
+        0.006576677951020938,
+        0.24907830999444067
+      ],
+      [
+        0.015869323710272932,
+        0.015331399646247988
+      ]
+    ],
+    "G": [
+      [
+        0.00033611742032785936,
+        3.8581169656575195e-06
+      ],
+      [
+        3.8581169656575195e-06,
+        0.00032437700383615133
+      ]
+    ],
+    "Z2": [
+      0.00033611742032785936,
+      0.00032437700383615133,
+      3.920871862473896e-05
+    ],
+    "area_in": 0.18590257517907532,
+    "triangle_area_in": 0.18581942011090724,
+    "area_out": 0.1864632688849895,
+    "triangle_area_out": 0.18654688943961484,
+    "area_gap": 0.0005606937059141892,
+    "triangle_area_gap": 0.0007274693287075973,
+    "relative_area_gap": 0.003016062071082592,
+    "triangle_relative_area_gap": 0.003914926266982232,
+    "max_relative_radial_gap": 0.0019983206026660347,
+    "triangle_max_relative_radial_gap": 0.0027981607088897954,
+    "reference_area": 0.18618425453623574,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.00020526261619370603,
+    "relative_raw_output_error": 0.0006626945124064523,
+    "assembly_solve_seconds": 0.7415138340002159
+  },
+  {
+    "nnode": 289,
+    "ndof": 225,
+    "ntri": 512,
+    "fe_residual": 3.552713678800501e-15,
+    "equil_residual": 2.1315414711065017e-16,
+    "gram_min_eig": 0.03642807294586881,
+    "time_primal_dual": 0.0033138689905172214,
+    "time_flux": 0.006079161001252942,
+    "time_total": 0.009393790998728946,
+    "strategy": "uniform",
+    "step": 0,
+    "contrast": 100.0,
+    "J": [
+      [
+        0.22886397696955693,
+        0.00648986090806137
+      ],
+      [
+        0.00648986090806137,
+        0.22586778029645238
+      ],
+      [
+        0.01565265757440683,
+        0.014966729781370446
+      ]
+    ],
+    "C": [
+      [
+        0.2471894915676015,
+        0.006587578519769474
+      ],
+      [
+        0.006587578519769493,
+        0.24416747242271344
+      ],
+      [
+        0.015935700801989975,
+        0.015331509069198791
+      ]
+    ],
+    "G": [
+      [
+        0.03665102919608916,
+        0.00019543522341627231
+      ],
+      [
+        0.00019543522341627231,
+        0.03659938425252211
+      ]
+    ],
+    "Z2": [
+      0.03665102919608916,
+      0.03659938425252211,
+      0.0025392287079137633
+    ],
+    "area_in": 0.1644530565592932,
+    "triangle_area_in": 0.1570953899401772,
+    "area_out": 0.23116890651893976,
+    "triangle_area_out": 0.24494732281456316,
+    "area_gap": 0.06671584995964655,
+    "triangle_area_gap": 0.08785193287438597,
+    "relative_area_gap": 0.4056832469732315,
+    "triangle_relative_area_gap": 0.5592266769116553,
+    "max_relative_radial_gap": 0.2527795096464587,
+    "triangle_max_relative_radial_gap": 0.3726794253679821,
+    "reference_area": 0.18618425453623574,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.019713352256795567,
+    "relative_raw_output_error": 0.09318318700254943,
+    "assembly_solve_seconds": 0.009393790998728946
+  },
+  {
+    "nnode": 1089,
+    "ndof": 961,
+    "ntri": 2048,
+    "fe_residual": 5.329070518200751e-15,
+    "equil_residual": 3.152859917587847e-16,
+    "gram_min_eig": 0.010006631616802097,
+    "time_primal_dual": 0.007791341005940922,
+    "time_flux": 0.019579537998652086,
+    "time_total": 0.027371599004254676,
+    "strategy": "uniform",
+    "step": 1,
+    "contrast": 100.0,
+    "J": [
+      [
+        0.245711078008146,
+        0.006539813426767586
+      ],
+      [
+        0.006539813426767582,
+        0.2427473892994419
+      ],
+      [
+        0.0157683624197187,
+        0.01518752948006226
+      ]
+    ],
+    "C": [
+      [
+        0.2507603472083311,
+        0.006578391128630385
+      ],
+      [
+        0.006578391128630391,
+        0.24778309094538956
+      ],
+      [
+        0.015883492485978767,
+        0.01532898268785486
+      ]
+    ],
+    "G": [
+      [
+        0.010098538400370016,
+        7.715540372557878e-05
+      ],
+      [
+        7.71554037255788e-05,
+        0.010071403291894584
+      ]
+    ],
+    "Z2": [
+      0.010098538400370016,
+      0.010071403291894584,
+      0.000937272549392285
+    ],
+    "area_in": 0.17970073811401033,
+    "triangle_area_in": 0.17730627836249793,
+    "area_out": 0.19707520432946068,
+    "triangle_area_out": 0.19991045092874796,
+    "area_gap": 0.017374466215450357,
+    "triangle_area_gap": 0.022604172566250025,
+    "relative_area_gap": 0.09668555843341725,
+    "triangle_relative_area_gap": 0.12748658860255585,
+    "max_relative_radial_gap": 0.06320879421132188,
+    "triangle_max_relative_radial_gap": 0.0898924198758562,
+    "reference_area": 0.18618425453623574,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.005197321411473625,
+    "relative_raw_output_error": 0.02541471989031278,
+    "assembly_solve_seconds": 0.027371599004254676
+  },
+  {
+    "nnode": 4225,
+    "ndof": 3969,
+    "ntri": 8192,
+    "fe_residual": 8.881784197001252e-15,
+    "equil_residual": 4.926614671774132e-16,
+    "gram_min_eig": 0.002590583727275831,
+    "time_primal_dual": 0.026595138988341205,
+    "time_flux": 0.106449952989351,
+    "time_total": 0.1330458939919481,
+    "strategy": "uniform",
+    "step": 2,
+    "contrast": 100.0,
+    "J": [
+      [
+        0.2504197413274848,
+        0.0065620523908305715
+      ],
+      [
+        0.006562052390830576,
+        0.24745998423502438
+      ],
+      [
+        0.01582654088756029,
+        0.015275597086095341
+      ]
+    ],
+    "C": [
+      [
+        0.2517335008530111,
+        0.006577234073795958
+      ],
+      [
+        0.006577234073795981,
+        0.24876775648188956
+      ],
+      [
+        0.015872754590317416,
+        0.015330578766091254
+      ]
+    ],
+    "G": [
+      [
+        0.0026275190510482802,
+        3.0363365930704385e-05
+      ],
+      [
+        3.0363365930704385e-05,
+        0.002615544493731317
+      ]
+    ],
+    "Z2": [
+      0.0026275190510482802,
+      0.002615544493731317,
+      0.00035379605015736077
+    ],
+    "area_in": 0.1844230951783842,
+    "triangle_area_in": 0.18377218386317978,
+    "area_out": 0.18888904956163122,
+    "triangle_area_out": 0.18956953391400705,
+    "area_gap": 0.004465954383247012,
+    "triangle_area_gap": 0.005797350050827266,
+    "relative_area_gap": 0.02421580864873401,
+    "triangle_relative_area_gap": 0.03154639580897319,
+    "max_relative_radial_gap": 0.016097314937704936,
+    "triangle_max_relative_radial_gap": 0.022620948541143503,
+    "reference_area": 0.18618425453623574,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.0012440737968496562,
+    "relative_raw_output_error": 0.006494534307296458,
+    "assembly_solve_seconds": 0.1330458939919481
+  },
+  {
+    "nnode": 16641,
+    "ndof": 16129,
+    "ntri": 32768,
+    "fe_residual": 1.554312234475219e-14,
+    "equil_residual": 1.096345236817342e-15,
+    "gram_min_eig": 0.0006578083354343891,
+    "time_primal_dual": 0.12985438499890734,
+    "time_flux": 0.8767530040058773,
+    "time_total": 1.0066084650025005,
+    "strategy": "uniform",
+    "step": 3,
+    "contrast": 100.0,
+    "J": [
+      [
+        0.2516466473038191,
+        0.006571120826961522
+      ],
+      [
+        0.006571120826961518,
+        0.2486862763189611
+      ],
+      [
+        0.015851983511739217,
+        0.015309834573111957
+      ]
+    ],
+    "C": [
+      [
+        0.2519828626091953,
+        0.006577079619427349
+      ],
+      [
+        0.0065770796194276815,
+        0.2490200370779948
+      ],
+      [
+        0.015870362768156506,
+        0.015331261108391865
+      ]
+    ],
+    "G": [
+      [
+        0.000672430610750952,
+        1.1917584933181874e-05
+      ],
+      [
+        1.1917584933181872e-05,
+        0.0006675215180660091
+      ]
+    ],
+    "Z2": [
+      0.000672430610750952,
+      0.0006675215180660091,
+      0.00013539618685323482
+    ],
+    "area_in": 0.18569824146890052,
+    "triangle_area_in": 0.18553089048524546,
+    "area_out": 0.18683865459785892,
+    "triangle_area_out": 0.18700791658959326,
+    "area_gap": 0.0011404131289584063,
+    "triangle_area_gap": 0.0014770261043478006,
+    "relative_area_gap": 0.006141216631550035,
+    "triangle_relative_area_gap": 0.007961079152289536,
+    "max_relative_radial_gap": 0.004095399955472035,
+    "triangle_max_relative_radial_gap": 0.005723614421367265,
+    "reference_area": 0.18618425453623574,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.00023121447782244414,
+    "relative_raw_output_error": 0.001571201382609482,
+    "assembly_solve_seconds": 1.0066084650025005
+  },
+  {
+    "nnode": 66049,
+    "ndof": 65025,
+    "ntri": 131072,
+    "fe_residual": 1.4210854715202004e-14,
+    "equil_residual": 1.0894063429134349e-15,
+    "gram_min_eig": 0.00016640652099488208,
+    "time_primal_dual": 0.6089465359982569,
+    "time_flux": 6.895866759994533,
+    "time_total": 7.504814579995582,
+    "strategy": "uniform",
+    "step": 4,
+    "contrast": 100.0,
+    "J": [
+      [
+        0.2519595722508619,
+        0.006574721479235595
+      ],
+      [
+        0.006574721479235592,
+        0.2489984599977916
+      ],
+      [
+        0.015862533582764425,
+        0.015323101012399866
+      ]
+    ],
+    "C": [
+      [
+        0.2520456526240739,
+        0.006577058486580508
+      ],
+      [
+        0.0065770584865808635,
+        0.24908356155142586
+      ],
+      [
+        0.015869804729532082,
+        0.015331470360729996
+      ]
+    ],
+    "G": [
+      [
+        0.00017216074643254577,
+        4.674014700454429e-06
+      ],
+      [
+        4.674014700454429e-06,
+        0.00017020310728729093
+      ]
+    ],
+    "Z2": [
+      0.00017216074643254577,
+      0.00017020310728729093,
+      5.228629071605982e-05
+    ],
+    "area_in": 0.18602847260187838,
+    "triangle_area_in": 0.1859860585367789,
+    "area_out": 0.18632061814900613,
+    "triangle_area_out": 0.18636315558842415,
+    "area_gap": 0.0002921455471277534,
+    "triangle_area_gap": 0.00037709705164523655,
+    "relative_area_gap": 0.0015704345847798115,
+    "triangle_relative_area_gap": 0.0020275554770717683,
+    "max_relative_radial_gap": 0.0010484400228742165,
+    "triangle_max_relative_radial_gap": 0.001457560902540551,
+    "reference_area": 0.18618425453623574,
+    "reference_inside_intervals": true,
+    "relative_center_output_error": 0.00020987595865945753,
+    "relative_raw_output_error": 0.00033613200131909945,
+    "assembly_solve_seconds": 7.504814579995582
+  }
+]

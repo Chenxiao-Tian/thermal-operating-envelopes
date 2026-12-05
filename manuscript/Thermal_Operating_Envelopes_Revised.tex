@@ -1,0 +1,458 @@
+\pdfmapfile{+cm.map}
+\pdfmapfile{+lm.map}
+\pdfmapfile{+symbols.map}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx,array,longtable}
+\usepackage[margin=23mm,headheight=14pt]{geometry}
+\usepackage{xcolor,caption,enumitem,fancyhdr,hyperref}
+\definecolor{navy}{HTML}{17324D}
+\definecolor{teal}{HTML}{087F8C}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=teal,
+pdftitle={Shared Ritz enrichment for nested finite-element thermal operating envelopes},
+pdfauthor={Chenxiao Tian; Zehui Zhu}}
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{../figures/}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.04}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=20pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Shared Ritz enrichment}
+\fancyhead[R]{\small Thermal operating envelopes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\Sin}{\mathcal P_h^{\mathrm{in}}}
+\newcommand{\Sout}{\mathcal P_h^{\mathrm{out}}}
+\newcommand{\Sex}{\mathcal P}
+\newcommand{\figfull}[3]{\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{#1}\caption{#2}\label{#3}\end{figure}}
+\raggedbottom
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.80}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{18pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[proposition]{Remark}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Shared Ritz enrichment for nested finite-element thermal operating envelopes\par}
+\vspace{8pt}
+{\large Regional mean-temperature constraints with multiple sources and Robin cooling\par}
+\vspace{12pt}
+{\large Chenxiao Tian\textsuperscript{1,\dag}\quad Zehui Zhu (Loris)\textsuperscript{2,\dag}\par}
+\vspace{3pt}
+{\small \textsuperscript{1}Princeton University\quad \textsuperscript{2}University of Toronto\par}
+\vspace{5pt}
+{\small \href{mailto:ct3471@alumni.princeton.edu}{ct3471@alumni.princeton.edu}\par}
+{\small \href{mailto:loris.zhu@alumni.utoronto.ca}{loris.zhu@alumni.utoronto.ca}\par}
+\vspace{5pt}
+{\small \textsuperscript{\dag}These authors share first authorship and contributed equally.\par}
+\vspace{5pt}
+{\small Revised manuscript \quad 5 December 2026\par}
+\end{center}
+
+\begin{abstract}
+Thermal operating limits depend on discretization error as well as predicted temperatures. This paper develops shared spatial corrections that improve finite-element output bounds for an entire family of heat-source powers while preserving previously certified decisions. Starting from equilibrated primal--adjoint bounds, a common conforming Ritz direction updates every source and sensor field through a rank-one defect-Gram downdate and a half-cross correction of the output center. We prove interval nesting for every load vector, characterize endpoint-gain lower bounds, and derive one-right-hand-side correction directions. Shared divergence-free flux corrections obey the same nesting property with the opposite center-update sign and overcome the fixed-flux saturation limit. The formulation includes convective Robin boundaries. Numerical evaluation combines exact and Fourier verification, direct physical-quadrature audits, and an eight-source plate with five noncollocated temperature sensors. In the principal Robin case, full conforming enrichment reduces the normalized directional capacity gap from 0.11655 to 0.05262; alternating shared potential and flux corrections reduce it to 0.00943. Capacity-oriented selection is compared with energy and output-width policies on independent random test mixtures and common pure-source directions. Its advantage is case dependent, and the tested sparse-direct implementation does not outperform a fully batched solve in elapsed time. The contribution is the reusable nested certificate and its incremental realization, rather than a universal greedy or runtime advantage. Mathematical enclosures assume exact equilibrium and inner products; computations use ordinary double precision.
+\end{abstract}
+\textbf{Keywords:} finite elements; equilibrated flux; Ritz enrichment; output bounds; thermal operating envelope; Robin boundary conditions; adaptive computation
+
+\input{Revision_Introduction.tex}
+
+\section{Thermal model, outputs and engineering interpretation}\label{sec:model}
+
+\subsection{Fixed-operator heat conduction}
+
+Let $\Omega\subset\R^2$ be a bounded Lipschitz polygon with boundary divided into a prescribed-temperature part $\Gamma_D$ of positive boundary measure and a Robin part $\Gamma_R$. Set
+\[
+V=\{v\in H^1(\Omega):v|_{\Gamma_D}=0\}.
+\]
+Assume $0<k_{\min}\le k(x)\le k_{\max}<\infty$ and $0<h_{\min}\le h\le h_{\max}<\infty$ on $\Gamma_R$. The case $\Gamma_R=\varnothing$ recovers the fully Dirichlet benchmark. With $q$ unit-total source profiles $f_i$ and nonnegative power amplitudes $p_i$, the dimensionless temperature rise solves
+\begin{equation}
+-\nabla\cdot(k\nabla u(p))=\sum_{i=1}^q p_i f_i
+\quad\text{in }\Omega,\qquad
+u=0\ \text{on }\Gamma_D,\qquad
+k\partial_nu+h u=0\ \text{on }\Gamma_R.
+\label{eq:model}
+\end{equation}
+The weak problem is $a(u(p),v)=\sum_i p_iF_i(v)$ for all $v\in V$, where
+\begin{equation}
+a(v,w)=\int_\Omega k\nabla v\cdot\nabla w\dd x+
+       \int_{\Gamma_R}hvw\dd s,\qquad
+F_i(v)=\int_\Omega f_i v\dd x.
+\label{eq:weak}
+\end{equation}
+Coercivity gives a unique solution. Writing $a(u_i,v)=F_i(v)$ yields
+$u(p)=\sum_i p_i u_i$. Geometry, conductivity and cooling parameters remain fixed during each load-family calculation; a different cooling coefficient requires a separate offline calculation.
+
+For a finite sensor patch $S_m$, define
+\begin{equation}
+J_m(v)=|S_m|^{-1}\int_{S_m}v\dd x,\qquad
+a(v,z_m)=J_m(v),\qquad m=1,\ldots,M.
+\label{eq:outputs}
+\end{equation}
+The admissible region for positive limits $t_m$ is
+\begin{equation}
+\Sex=\{p\in\R_+^q:J_m(u(p))\le t_m,\ m=1,\ldots,M\}.
+\label{eq:admissible}
+\end{equation}
+These bounded linear outputs describe patch averages. They do not bound the pointwise maximum temperature. If $A_{mi}=J_m(u_i)$, then $\Sex=\{p\ge0:Ap\le t\}$ is a polyhedron.
+
+\subsection{Dimensionless plate model}
+
+For a thin plate of uniform thickness $b$, reference in-plane conductivity $\kappa_0$, length $L$, and temperature-rise scale $\Delta T_0$, set
+\[
+x=x_{\rm phys}/L,\quad u=(T-T_0)/\Delta T_0,\quad
+k=\kappa/\kappa_0,\quad
+p_i=P_i/(\kappa_0 b\Delta T_0),\quad
+h=h_{\rm phys}L/\kappa_0.
+\]
+The Robin condition models convection at the plate perimeter; through-thickness variation and face cooling are omitted. As an illustrative conversion, $L=0.10$ m, $b=0.002$ m, $\kappa_0=10$ W\,m$^{-1}$K$^{-1}$ and $\Delta T_0=50$ K give a power scale of 1 W. A dimensionless mean-temperature limit of 0.30 then represents a 15 K mean rise, and $h=2$ corresponds to $h_{\rm phys}=200$ W\,m$^{-2}$K$^{-1}$. These scales explain the model; they are not measurements or calibrated properties of a device.
+
+The common geometry is the unit square. The background conductivity is one and the higher-conductivity region is
+\begin{equation}
+\{4/16<y<6/16\}\ \cup\
+\{7/16<x<9/16,\ 4/16<y<14/16\}.
+\label{eq:path}
+\end{equation}
+Its contrast is 10 in the main Robin study. The left edge is $\Gamma_D$; the other three perimeter edges are $\Gamma_R$, with $h=\mathrm{Bi}\in\{0.5,2,8\}$. Every source is constant on a rectangular patch and integrates to one. Figure~\ref{fig:robin-model} and Table~\ref{tab:patches} specify the noncollocated sources and sensors.
+
+\figfull{Figure_11_Robin_Model.pdf}{Eight-source engineering benchmark and the computed temperature for equal powers $p_i=1/8$, $\mathrm{Bi}=2$, on a $64\times64$ Cartesian subdivision. Filled rectangles are sources; dashed rectangles are independent sensor patches. The left edge has prescribed zero temperature rise, and the remaining perimeter has Robin cooling. All plotted quantities are dimensionless.}{fig:robin-model}
+
+\begin{table}[tbp]\centering\small
+\caption{Patch coordinates for the Robin benchmark. Entries are integer numerators divided by 16. Every rectangle has area $1/64$; source and sensor interiors are disjoint.}\label{tab:patches}
+\begin{tabular}{lrrrr@{\qquad}lrrrr}\toprule
+Patch & $x_-$ & $x_+$ & $y_-$ & $y_+$ &
+Patch & $x_-$ & $x_+$ & $y_-$ & $y_+$\\\midrule
+$H_1$&2&4&11&13&$S_1$&4&6&10&12\\
+$H_2$&6&8&12&14&$S_2$&8&10&12&14\\
+$H_3$&10&12&11&13&$S_3$&12&14&5&7\\
+$H_4$&13&15&8&10&$S_4$&7&9&6&8\\
+$H_5$&10&12&5&7&$S_5$&3&5&7&9\\
+$H_6$&6&8&3&5&&&&&\\
+$H_7$&2&4&5&7&&&&&\\
+$H_8$&3&5&1&3&&&&&\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Equilibrated multi-load output bounds}\label{sec:bounds}
+
+\subsection{Conforming states and augmented Robin defects}
+
+Let $u_{h,i},z_{h,m}\in V$ be conforming approximate fields. The initial fields use continuous piecewise-linear triangles on an interface-fitted mesh. Define the residuals
+\[
+R_i(v)=F_i(v)-a(u_{h,i},v),\qquad
+R_m^*(v)=J_m(v)-a(z_{h,m},v).
+\]
+Choose physical flux reconstructions $\tau_i,\sigma_m\in H(\mathrm{div};\Omega)$ satisfying
+$\mathrm{div}\,\tau_i=f_i$ and $\mathrm{div}\,\sigma_m=g_m$, where
+$g_m=|S_m|^{-1}\mathbf1_{S_m}$. Their traces on $\Gamma_R$ are square integrable. Their normal components are free on $\Gamma_D$, and the Robin law is represented in the defect rather than imposed as an artificial Neumann condition. In the product space
+$\mathcal H=L^2(\Omega)^2\times L^2(\Gamma_R)$, define
+\begin{align}
+r_i&=\bigl(k^{-1/2}(\tau_i+k\nabla u_{h,i}),\
+ h^{-1/2}(h u_{h,i}-\tau_i\cdot n)\bigr),\nonumber\\
+s_m&=\bigl(k^{-1/2}(\sigma_m+k\nabla z_{h,m}),\
+ h^{-1/2}(h z_{h,m}-\sigma_m\cdot n)\bigr).
+\label{eq:defects}
+\end{align}
+For nonzero Robin loading $k\partial_nu+hu=r_R$, used only in the manufactured tests, the second primal component includes an additional $-r_R$ and $F$ includes $\int_{\Gamma_R}r_Rv\dd s$. The same integration-by-parts identities remain valid.
+
+Put
+\begin{equation}
+G_{ij}=\ip{r_i}{r_j},\qquad
+\eta_m^2=\ip{s_m}{s_m},\qquad
+C_{mi}=J_m(u_{h,i})+R_i(z_{h,m})+\tfrac12\ip{r_i}{s_m}.
+\label{eq:center}
+\end{equation}
+The residual correction is retained even when a Galerkin solve makes it small. Shared updates need not be interpreted using the original coarse Galerkin equations.
+
+\begin{proposition}[Established centered output bound]\label{prop:base}
+Under the stated conformity, equilibrium and exact-inner-product assumptions,
+\begin{equation}
+|J_m(u(p))-C_mp|\le
+\rho_m(p):=\tfrac12\eta_m\sqrt{p^TGp}
+\quad\text{for every }p\in\R^q.
+\label{eq:bound}
+\end{equation}
+Moreover, with $d_m=A_m^T-C_m^T$,
+\begin{equation}
+d_m\in\mathrm{range}(G),\qquad
+d_m^TG^\dagger d_m\le\tfrac14\eta_m^2.
+\label{eq:ellipsoid}
+\end{equation}
+Here $G^\dagger$ is the Moore--Penrose inverse.
+\end{proposition}
+
+\begin{proof}
+Let $\mathcal Yv=(k^{1/2}\nabla v,h^{1/2}v)$ and let $P$ be the orthogonal projection onto the closed subspace $\mathcal YV$. Integration by parts gives
+$Pr_i=-\mathcal Y(u_i-u_{h,i})$ and
+$Ps_m=-\mathcal Y(z_m-z_{h,m})$.
+Define $\mathcal R p=\sum_i p_i r_i$. The residual-corrected center yields
+$d_m=\tfrac12\mathcal R^*(2P-I)s_m$.
+Since $2P-I$ is an isometry and $G=\mathcal R^*\mathcal R$, Cauchy--Schwarz gives \eqref{eq:bound}. The standard range/pseudoinverse identity for $\mathcal R^*\mathcal R$ gives \eqref{eq:ellipsoid}.
+\end{proof}
+
+This is a specialization of established centered primal--dual bounds \cite{ainsworth2012,mozolevski2015,pares2021}, not a new general estimator. The retained cross-load inner products describe deterministic alignment of residual fields. They are not a statistical covariance. For $p\ge0$, triangle aggregation gives
+\[
+\rho_m(p)\le \tfrac12\eta_m\sum_i p_i\sqrt{G_{ii}}.
+\]
+The comparison must use the same center and fields. It isolates the information discarded by scalar aggregation; it does not by itself establish a new method.
+
+\subsection{Inner and outer operating sets}
+
+Let $U_m(p)=C_mp+\rho_m(p)$ and $L_m(p)=C_mp-\rho_m(p)$. Then
+\begin{equation}
+\Sin=\{p\ge0:U_m(p)\le t_m\ \forall m\},\qquad
+\Sout=\{p\ge0:L_m(p)\le t_m\ \forall m\}
+\label{eq:sets}
+\end{equation}
+satisfy $\Sin\subseteq\Sex\subseteq\Sout$. The inner set is convex and second-order-cone representable; the outer set need not be convex. A physical load vector $p\ge0$ outside the outer set violates at least one output constraint under the model.
+
+For a nonzero physical direction $w\ge0$, define the radial capacities
+\begin{equation}
+\lambda_{\rm in}(w)=\min_{m:U_m(w)>0}\frac{t_m}{U_m(w)},\qquad
+\lambda_{\rm out}(w)=\min_{m:L_m(w)>0}\frac{t_m}{L_m(w)}.
+\label{eq:rays}
+\end{equation}
+An empty minimum is $+\infty$. These quantities bracket the exact capacity. Two-source figures use $\norm{w}_2=1$; eight-source tests use $\sum_iw_i=1$, so $\lambda$ is total dimensionless power. For fixed $k,h$, changing only the power vector requires small-matrix evaluations after the offline stage.
+
+A nonsingular source-coordinate change $p=B\widetilde p$ gives
+$\widetilde G=B^TGB$ and $\widetilde C=CB$, provided the approximate fields and fluxes are transformed by the same $B$. The norm and outputs are invariant. The physical cone becomes $B\widetilde p\ge0$ and is not generally the nonnegative coordinate orthant.
+
+\subsection{Global RT$_0$ construction}
+
+The initial fluxes minimize the sum of squared bulk and Robin defects subject to exact elementwise divergence. Let $M_\Omega$ be the $k^{-1}$ RT$_0$ mass matrix, $M_R$ the $h^{-1}$ normal-trace mass matrix, $D$ the integrated-divergence matrix, and $H_\Omega,H_R$ the gradient and trace coupling matrices. For one field, solve
+\begin{equation}
+\begin{bmatrix}M_\Omega+M_R&D^T\\D&0\end{bmatrix}
+\begin{bmatrix}\tau\\\mu\end{bmatrix}
+=
+\begin{bmatrix}-H_\Omega u_h+H_Ru_h\\
+(\int_K f\dd x)_K\end{bmatrix}.
+\label{eq:kkt}
+\end{equation}
+For nonzero Robin loading, subtract $b_R$ from the first block, where $(b_R)_e=\int_{\Gamma_R}h^{-1}r_R\varphi_e\cdot n\dd s$ for RT basis function $\varphi_e$. One factorization serves all right-hand sides. The reconstruction is global; it is not presented as a cheap local recovery. Robust local alternatives are an important separate development \cite{cai2012}.
+
+All engineering coefficients, source densities and sensor densities are constant on fitted cells; $h$ is constant on each Robin edge. Degree-two quadrature exactly integrates the P1/RT$_0$ products in exact arithmetic. Thus these cases introduce no unreported source-projection oscillation term. The polynomial Robin manufacturing data use degree-six quadrature.
+
+\input{Shared_Ritz_Theory.tex}
+
+\section{Selection policies and computational realization}\label{sec:algorithm}
+
+\subsection{A capacity objective and inexpensive target screening}
+
+A finite set $\mathcal W_{\rm train}$ chooses enrichment directions. For fixed initial inner capacities $\lambda_{\rm in}^{(0)}(w)>0$, define
+\begin{equation}
+B_{\mathcal W}=
+\frac1{|\mathcal W|}\sum_{w\in\mathcal W}
+\frac{\lambda_{\rm out}(w)-\lambda_{\rm in}(w)}
+     {\lambda_{\rm in}^{(0)}(w)}.
+\label{eq:objective}
+\end{equation}
+The workload is initialized with finite outer capacities and finite positive inner capacities; otherwise its initial approximation must be improved before using this objective. The fixed denominators make it a nonnegative weighted sum of widths, so interval nesting makes it nonincreasing. This is a directional workload measure. In eight dimensions it is not a volume estimate or an operational probability.
+
+Let $K_f$ be the fine P1 energy matrix on free nodes and
+$\mathsf R=F_f-K_f U$ the matrix of current primal and adjoint residuals.
+The inexpensive screening matrix
+\begin{equation}
+P_J=\mathsf R^T\mathrm{diag}(K_f)^{-1}\mathsf R
+\label{eq:jacobi-proxy}
+\end{equation}
+approximates residual interactions for target ranking. It never enters the certificate. A normalized sum/difference coefficient vector $a_{w,m,\pm}$ from \eqref{ritz:target-functionals} produces the score
+\[
+\widehat\Delta_{w,m,\pm}
+=\tfrac14 e(w)\eta_m\,a_{w,m,\pm}^T P_Ja_{w,m,\pm}.
+\]
+For each currently active inner or outer endpoint $D_m(w)$, the capacity policy multiplies this score by
+\[
+\frac{t_m}{D_m(w)^2\lambda_{\rm in}^{(0)}(w)}
+\]
+and chooses its largest value. This sensitivity freezes the active constraint. All exact small-matrix constraints are reevaluated after the accepted update, so switching is handled in the reported capacities. The proxy and the selection rule are heuristic; the nesting theorem is independent of their quality.
+
+\subsection{Comparators and accepted-mode accounting}
+
+Three policies use the same correction space, solver and matrix updates:
+\begin{enumerate}
+\item \emph{Energy}: select the primal or adjoint field maximizing its Jacobi residual norm squared divided by its initial complete defect norm squared.
+\item \emph{Output width}: choose the largest $2\rho_m(w)/t_m$ over the training directions and sensors; select the sum or difference with the larger Jacobi score.
+\item \emph{Capacity}: use the active-endpoint sensitivity score above.
+\end{enumerate}
+The output-width comparator addresses the goal-oriented enrichment principle in \cite{hoang2016,zahm2017}; it is not a reproduction of every reduced model or implementation choice in those papers. Energy selection can use all $q+M$ fields, rather than an artificially weaker primal-only set.
+
+For a chosen target, one fine residual solve generates a conforming mode. Two-pass energy orthogonalization precedes normalization and evaluation of all $q+M$ correction coefficients. Every accepted mode updates the whole certificate. If the selected energy is below $10^{-24}$, the run stops and records that selected-target exhaustion. It does not assert that all other residuals vanish. Attempted solves, including rejected exhaustion attempts, are counted separately from accepted modes.
+
+The all-field comparison solves the $q+M$ residual right-hand sides as a batch, retains the original fluxes, and computes the full Ritz projection. It gives the fixed-flux search-space floor. It is computed after the policy runs and supplies no information to target selection. A second comparison reconstructs fine equilibrated fluxes. Both factorization and right-hand-side costs matter: a smaller accepted-mode count is not automatically a wall-time saving.
+
+\subsection{Selective flux correction}
+
+In the two-field experiment, potential and flux corrections alternate. Each flux mode is a unit-norm vector in the fine discrete divergence-free space and uses the center sign in \eqref{ritz:flux-gram-update}. The inner-endpoint target uses a sum of normalized flux defects and the outer target uses a difference, reversing the potential signs. Each field has its own residual screening metric, and the field schedule is fixed rather than optimized.
+
+On the simply connected two-dimensional meshes with all boundary RT$_0$ coefficients free, the discrete divergence-free space equals the curl of continuous P1 functions modulo constants. A single streamfunction gauge removes the constant kernel. Let $T$ collect the current flux coefficients and let
+\[
+\mathsf R_\tau=(M_\Omega+M_R)T+(H_\Omega-H_R)U+\mathsf b_R
+\]
+collect the weighted defect functionals on RT$_0$, where $\mathsf b_R$ contains the known nonzero Robin-load terms and vanishes in the engineering cases. For the normalized source--adjoint target vector $a$, set $r_{\rm flux}=\mathsf R_\tau a$. If $Z$ is the sparse discrete-curl map and $M=M_\Omega+M_R$, one shared flux projection solves
+\[
+Z^TMZ\,\chi=Z^T r_{\rm flux},\qquad \psi=Z\chi.
+\]
+Target screening uses $X^T\mathrm{diag}(Z^TMZ)^{-1}X$, where $X=Z^T\mathsf R_\tau$, in place of the potential Jacobi matrix. This screening is also a heuristic, not an error bound. The SPD realization is compared independently with the equivalent constrained saddle solve. The streamfunction identity is specific to this topology and boundary treatment; extensions with prescribed normal flux or nontrivial topology require an appropriate nullspace construction.
+
+Coarse RT$_0$ fluxes transfer to the nested fine mesh through exact facet normal moments. For fine edge $F_j$ and its RT basis trace $\varphi_j\cdot n_j$, the coefficient is
+\[
+\tau_j^f=
+\frac{\int_{F_j}(\tau^c\cdot n_j)(\varphi_j\cdot n_j)\dd s}
+     {\int_{F_j}(\varphi_j\cdot n_j)^2\dd s}.
+\]
+Only local normalization is required; the normal factors are constant on each fitted fine edge, so midpoint integration is exact. The transferred fields retain the source divergence. The implementation does not precompute all fine primal or flux solutions to construct the selective modes.
+
+\section{Verification and experimental protocol}\label{sec:verification}
+
+\subsection{Independent checks}
+
+The initial Dirichlet implementation is checked with an affine patch test, a smooth manufactured polynomial, source normalization, superposition and reciprocity. The polynomial gives second-order $L^2$ and first-order energy error. An additional mixed Dirichlet/Neumann problem has exact average $1/12$ and directly checks the centered enclosure.
+
+For constant conductivity on the unit square, an independent double-sine expansion yields the source-to-sensor response. At $2048^2$ modes, its computed Parseval/Cauchy truncation bound is below $2.445\times10^{-9}$ per response entry; Appendix~\ref{app:fourier} gives the formula. Every vertex of each corresponding coefficient box lies in the finite-element response ellipsoid, with largest normalized quadratic value 0.072846. These checks concern all load directions through convexity, subject to ordinary floating-point evaluation.
+
+The Robin extension has two separate manufactured tests. For $u=x-x^2/2$, $f=1$ and the exact Robin loading, the mean is $1/3$. All four meshes $n=8,16,32,64$ enclose it. For the exactly representable affine field $u=x$, the theoretical primal defect vanishes. Ordinary arithmetic leaves center errors up to $5.50\times10^{-15}$ while the computed half-width can be smaller, so strict uninflated floating-point intervals fail this degenerate test. This observation is retained: the implementation is not a validated interval-arithmetic solver.
+
+\figfull{Figure_16_Robin_Verification.pdf}{Independent Robin verification. Left: exact quadratic mean $1/3$, showing raw output error, corrected-center error and enclosing radius. Right: the affine field is represented exactly in the approximation space, exposing a roundoff limit when a theoretically zero defect is evaluated numerically. The latter is not counted as a strict machine-verified enclosure.}{fig:robin-verification}
+
+Shared-update identities are also checked independently of their matrix downdates. For a $16\to32$ Robin case after three selected modes, the original RT$_0$ fields are evaluated at fine volume and boundary quadrature points, and the augmented defects are integrated directly. The largest Gram discrepancy is $3.12\times10^{-17}$ and the center discrepancy is $9.71\times10^{-16}$. The fine flux-removal matrix agrees with the directly integrated difference-flux Gram to $6.25\times10^{-17}$. Ten thousand signed load vectors show no nesting violation in that audit. The continuous-load guarantee follows from the proof, not from sampling.
+
+\subsection{Workloads, parameter changes and references}
+
+The legacy Dirichlet study contains 89 mesh cases across contrasts 1, 10 and 100, with uniform, energy, multi-goal and operating-area mesh refinement. Adaptive sequences use a 0.5 D\"orfler bulk fraction \cite{dorfler1996}. They are retained as supporting evidence for the original Gram representation. The new shared-enrichment comparisons comprise nine configurations: three Dirichlet contrasts, three Robin cooling strengths, one finer Robin search pair, and two altered Robin threshold sets.
+
+The main Robin study has $q=8$ and $M=5$, with thirteen distinct right-hand sides. The primary thresholds are $t_m=0.30$. The two additional sets multiply this vector by $(1,1,0.65,1,1)$ and $(1.3,0.8,1.2,0.8,1.3)$. They change which constraints dominate without changing the PDE solutions or data. All five sensors are active somewhere in the main reference workload.
+
+For two-source selection, 65 equally spaced first-quadrant angles choose modes and 1,025 angles evaluate them. The denser grid includes the training angles. For eight sources, training uses 128 simplex samples for each of the Dirichlet distributions with concentration parameters $0.2,1,5$, plus all eight pure-source vertices: 392 directions in total. Evaluation uses 2,048 samples per distribution, plus the vertices: 6,152 directions. The random seeds are 20261205 and 20261206, respectively. The random mixtures are independent of training; the pure-source vertices are intentionally shared. The separate twelve-mesh Robin verification workload uses seed 20261205 and has no training phase. These distributions stress sparse and balanced powers and are not asserted to model device operation.
+
+Coarse and search meshes are nested Cartesian triangulations, primarily $16\to64$, with a $32\to128$ Robin case. The mesh subdivisions resolve every material and patch interface. The Robin comparisons use $n=256$ P1 response references and record the change from $n=128$. These are finite numerical references, not exact PDE solutions. Each of twelve Robin certificate cases ($n=16,32,64,128$ at three cooling strengths) contains its finite reference at all 6,152 sampled output and capacity queries.
+
+\subsection{Reproducibility and measured cost}
+
+The implementation uses Python, NumPy, SciPy and scikit-fem \cite{skfem2020}; versions and seeds are pinned or recorded. The potential-only enrichment runs explicitly used one BLAS thread. The original Robin and two-field runs used the execution environment's defaults, so timings are compared within each experiment and not pooled across drivers. The supplied revision runner pins one thread for subsequent reproductions. Saved results distinguish assembly, factorization, residual solves, target selection, orthogonalization, certificate updates, evaluation and audits. Attempted RHS counts include rejected modes. Algorithm times exclude separately measured audit and evaluation work; full run times retain them. File output and plotting are outside the numerical kernel timings. Reference solves and comparison calculations are reported separately and are not attributed to a selective run.
+
+\section{Results}\label{sec:results}
+
+\subsection{Shared enrichment beyond scalar aggregation}
+
+The retained Gram representation narrows the original two-source unresolved area by 19.94--24.06\% across the 89 saved mesh cases. On the final uniform meshes the reductions are 20.51\%, 22.67\% and 22.53\%. These are same-field comparisons with triangle aggregation; they quantify a known norm inequality's practical effect. They do not carry the main methodological claim of the revised formulation.
+
+Figure~\ref{fig:shared-dirichlet} instead compares actual shared corrections from the same starting full-Gram certificate. At contrast 10, the normalized directional gap decreases from 0.20179 to 0.13247 after one capacity-selected mode, a reduction of 34.35\%. The corresponding output-width value is 0.14399. Three independent modes reach the fine Ritz floor of 0.08264; a subsequent full fine flux reconstruction gives 0.01565. Only three distinct right-hand sides occur in this visualization example, so the larger noncollocated case is the more informative budget test.
+
+\figfull{Figure_12_Shared_Ritz_Enrichment.pdf}{Two-source shared-enrichment example, contrast 10 and $16\to64$ search meshes. Left: inner admissible boundaries expand with accepted modes. Right: all policies improve the full-Gram starting certificate, then reach the fixed-flux floor. The dotted level uses fine potentials and fine equilibrated fluxes. Every curve is computed from stored fields and matrix updates.}{fig:shared-dirichlet}
+
+\subsection{Eight-source Robin case and fixed-flux saturation}
+
+Figure~\ref{fig:robin-curves} shows the complete accepted-mode histories for three cooling strengths. The shared updates are monotone for every strategy, independently of its ranking quality. The all-field floors in Table~\ref{tab:floor} quantify the information that conforming enrichment can obtain while reusing the original coarse fluxes.
+
+\figfull{Figure_13_Robin_Enrichment_Comparison.pdf}{Eight-source comparisons at three Robin coefficients. All policies use the same $16\to64$ correction space and one fine potential RHS per accepted mode. Dashed levels are the independently computed all-field fixed-flux floors; dotted levels additionally refresh the fluxes. Rejected terminal solve attempts are retained in the data's separate RHS counts.}{fig:robin-curves}
+\input{Revision_Floor_Table.tex}
+
+At $\mathrm{Bi}=2$, the initial $B=0.116548$ falls to $0.052619$ with all fine potential corrections, a 54.85\% reduction. Refining the equilibrium representation as well gives $0.009427$, 91.91\% below the initial value. The much larger remaining gap with fixed fluxes is consistent with the orthogonal-component analysis. It is not a failure of numerical convergence in the potential solver.
+
+The $32\to128$ pair gives the same qualitative conclusion at a finer resolution: $B$ changes from 0.032689 to 0.014812 with fixed fluxes and to 0.002477 after flux refresh. No parameter interpolation is certified by these separate computations.
+
+\subsection{Capacity selection versus output-width selection}
+
+\input{Revision_Budget_Table.tex}
+\figfull{Figure_14_Constraint_Sensitivity.pdf}{Ratio of capacity-selected to output-width-selected $B$ at matched accepted-mode budgets. Values below one favor capacity selection. Both favorable and unfavorable cases are retained, including altered sensor thresholds and a finer search pair. Random mixture evaluation uses a distinct seed; pure-source vertices are common.}{fig:thresholds}
+
+The comparison in Table~\ref{tab:shared-budgets} does not support universal dominance of the capacity policy. For the principal $\mathrm{Bi}=2$ case at four modes, its gap is 5.94\% larger than the output-width comparator. Under the tighter third-sensor limit, it is 7.28\% smaller at four modes. Under the alternating limits, it is 9.04\% smaller at eight modes but worse at one mode. The active capacity constraints therefore change the usefulness of a locally ranked correction; the endpoint-gain theorem does not imply global greedy optimality.
+
+The alternating-threshold capacity run stops after eleven accepted modes when its selected target is numerically exhausted. Its test gap remains $3.72\times10^{-5}$ above the all-field floor: target exhaustion does not imply residual-space saturation.
+
+Across the saved nine configurations and three policy sequences, all sampled reference-output and capacity comparisons pass. No signed-load interval-nesting violation is observed, and the largest direct assembled-center identity discrepancy is $4.08\times10^{-15}$. These diagnostics supplement the analytical nesting result.
+
+\input{Two_Field_Results.tex}
+
+\subsection{Cost and interpretation}
+
+The sparse-direct results favor the fully batched calculation in elapsed time at the tested sizes. In the principal potential-only experiment, complete thirteen-mode algorithm kernels take approximately 0.05--0.10 s across the policies, whereas the all-field batch comparison takes about 0.03 s; the shared coarse solve and fine assembly are additional, separately recorded costs. At the larger search mesh the transfer/setup cost is substantial for all methods. Such timings are implementation and hardware dependent, and the recorded single-run values are descriptive rather than a general performance law.
+
+The purpose of the selective formulation is explicit incremental control: a user can stop after any accepted spatial correction and retain a nested, reusable certificate for all powers. The current experiments establish this property and measure the resulting partial-budget accuracy. They do not establish that incremental execution is the fastest way to obtain the final fully enriched certificate. Future performance claims require larger problems, iterative solves, or another setting where the cost of additional spatial information is material.
+
+\section{Discussion and limitations}\label{sec:discussion}
+
+The central mechanism differs from collecting independent estimates after each solve. A shared correction changes the complete Gram geometry and center coherently, preserving a single conic representation while shrinking every output interval. This permits an inner decision made earlier to remain valid under subsequent conforming or compatible flux corrections. The mathematical result is independent of the finite training workload and independent of which policy happens to perform best.
+
+The two correction types address complementary error components. Potential enrichment can stop at a substantial flux-controlled floor; admissible flux enrichment removes information that potential correction cannot reach. The explicit opposite center signs are essential. Ignoring the center movement, or subtracting only diagonal error estimates, would not establish the nesting theorem.
+
+The theory concerns exact equilibrium and inner products for the stated linear PDE. Modeling error, uncertain conductivity, uncertain cooling coefficients, geometry error and measurement error are not covered. Parameters are fixed in each offline family. The plate is a two-dimensional engineering representative, with regional mean-temperature limits and idealized perimeter cooling. Three-dimensional packaging, contact resistance, transient peaks and nonlinear heat transfer require additional formulations and evidence.
+
+Implementation limitations are also material. Exact polynomial quadrature removes integration approximation for the fitted benchmarks, but IEEE double arithmetic does not provide outward-rounded enclosures. The affine test demonstrates this distinction directly. The finite reference and held-out directions check consistency; they cannot replace the continuous proof or establish machine verification. Repeated rank-one downdates require monitoring near linear dependence. Direct defect integration is used for independent audits, while a full verified-computing implementation remains future work.
+
+Finally, the selection policy is an allocation heuristic within a certified update mechanism. It has no proven global optimality, contraction rate or superiority over output-width selection. The theoretical distinction and the practical implementation should therefore be assessed separately from whether a particular target policy wins a given benchmark.
+
+\section{Conclusions}
+
+A common conforming Ritz direction can improve all source and adjoint fields while updating a multi-load output certificate through one Gram downdate and one center correction. We proved that the resulting intervals nest for every load vector. Normalized residual sums and differences maximize specified endpoint-gain lower bounds in the available correction space. Shared divergence-free flux projections preserve the same nesting property with the opposite center sign and address the fixed-flux saturation limit.
+
+The reproducible Dirichlet and Robin experiments support the algebra, including independent physical-quadrature and exact-output checks. The noncollocated eight-source problem shows substantial certificate tightening and illustrates how cooling and sensor thresholds change selective performance. Capacity-based selection is sometimes better and sometimes worse than the close output-width comparator. Batched sparse-direct solves are faster at the tested sizes. The established result is a reusable, monotone incremental certificate for thermal operating envelopes, with explicit assumptions and a measured account of its accuracy and cost.
+
+\section*{Data and code availability}
+The accompanying archive contains the complete source code, original and revised numerical datasets, editable \LaTeX{} sources, vector figures, environment requirements and execution instructions. The revision drivers are \texttt{revision\_engineering.py}, \texttt{revision\_enrichment.py}, \texttt{revision\_twofield.py}, and the independent quadrature audit. Figure scripts use saved arrays; no synthetic convergence curves are substituted. The package supplied with this manuscript is not represented as a public DOI-backed repository deposit.
+
+\appendix
+\section{Independent Fourier response}\label{app:fourier}
+
+For unit conductivity, full Dirichlet boundary and a normalized rectangle $B=[a,b]\times[c,d]$, the coefficient in the orthonormal sine basis is
+\[
+\widehat f_{B,jk}=
+\frac{2}{|B|}
+\frac{\cos(j\pi a)-\cos(j\pi b)}{j\pi}
+\frac{\cos(k\pi c)-\cos(k\pi d)}{k\pi}.
+\]
+The response is the sum of source/sensor coefficient products divided by $\pi^2(j^2+k^2)$. For truncation to $j,k\le N$, define
+\[
+\epsilon_B^2=|B|^{-1}-\sum_{j,k\le N}\widehat f_{B,jk}^2 .
+\]
+Parseval and the smallest omitted eigenvalue give
+\begin{equation}
+|A_{mi}-A^{(N)}_{mi}|
+\le\frac{\epsilon_{H_i}\epsilon_{S_m}}
+          {\pi^2[(N+1)^2+1]}.
+\label{eq:fourier-tail}
+\end{equation}
+At $N=2048$ the original two-source response is
+\[
+A^{(2048)}=
+\begin{bmatrix}
+0.304844925292&0.036105812571\\
+0.036105812571&0.312867740294\\
+0.096297085807&0.091505096453
+\end{bmatrix}.
+\]
+Each entry's computed tail bound is below $2.445\times10^{-9}$. For each row, all four vertices of its coefficient box are tested against \eqref{eq:ellipsoid}; convexity then gives box containment. The spectral sums and matrix checks are evaluated in ordinary floating-point arithmetic.
+
+\section{Supplementary data inventory}
+
+\begin{longtable}{p{0.35\linewidth}p{0.59\linewidth}}
+\toprule Item & Contents and interpretation\\\midrule\endhead
+Original Dirichlet datasets & 89 mesh cases, reference matrices, four-source and shifted-source studies, manufactured and spectral checks.\\
+Robin engineering datasets & Twelve certificate cases, three finite reference pairs, eight-source geometry, five sensor definitions and all 6,152-direction query arrays.\\
+Shared enrichment datasets & Nine configurations and three policies, every accepted-mode certificate, actual RHS counts, separate algorithm/evaluation/audit times, and all-field floors.\\
+Two-field datasets & Alternating shared potential/flux sequences, separate field solve counts, streamfunction/KKT comparison, transfer checks and batched comparisons.\\
+Independent quadrature audit & Direct volume and Robin defect integration after shared updates, signed-load nesting and flux-removal identity checks.\\
+Figure sources & Original ten figure groups and additional revision groups, each exported as PDF, SVG and PNG.\\\bottomrule
+\end{longtable}
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+ChatGPT (OpenAI) assisted literature scoping, mathematical formulation, code development, independent computational checks, plotting-script development and manuscript preparation. The reported numerical values were obtained by executing the supplied finite-element, spectral or projection scripts. Figures were drawn programmatically from the specified geometry or computed data. The exact workflow, validation scripts and numerical assumptions are documented in the methods and reproducibility materials. This document is provided for the named authors' scientific review; it does not assert that their final independent review or journal submission has already occurred.
+
+\begin{thebibliography}{99}\small
+\input{Revised_References_Ordered.tex}
+\end{thebibliography}
+\end{document}
+

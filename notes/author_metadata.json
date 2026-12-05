@@ -1,0 +1,27 @@
+{
+  "authors": [
+    {
+      "name": "Chenxiao Tian",
+      "name_zh": "田晨霄",
+      "email": "ct3471@alumni.princeton.edu",
+      "affiliation": "Princeton University",
+      "affiliation_number": 1,
+      "equal_first_author": true
+    },
+    {
+      "name": "Zehui Zhu",
+      "preferred_name": "Loris",
+      "email": "loris.zhu@alumni.utoronto.ca",
+      "affiliation": "University of Toronto",
+      "affiliation_number": 2,
+      "equal_first_author": true
+    }
+  ],
+  "author_order": "Chenxiao Tian, Zehui Zhu (both equal first authors)",
+  "affiliations": {"1": "Princeton University", "2": "University of Toronto"},
+  "corresponding_author": null,
+  "funding": null,
+  "competing_interests": null,
+  "CRediT_roles": null,
+  "source": "User explicitly supplied names/emails and equal-first authorship, then confirmed Chenxiao Tian at Princeton University and Zehui Zhu at University of Toronto. Other declarations have not been supplied."
+}

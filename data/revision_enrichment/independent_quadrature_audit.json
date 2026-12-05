@@ -1,0 +1,19 @@
+{
+  "case": "Robin h=2,contrast10,n16\u2192n32,8sources5outputs",
+  "accepted_modes": 3,
+  "coarse_flux_reintegration_gram_max_abs_error": 2.7755575615628914e-17,
+  "three_mode_direct_bulk_robin_gram_max_abs_error": 3.122502256758253e-17,
+  "three_mode_direct_center_max_abs_error": 9.71445146547012e-16,
+  "three_mode_direct_gram_min_eigenvalue": 0.008203534234500284,
+  "three_mode_boundary_gram_trace": 0.0011892305157671984,
+  "three_mode_bulk_gram_trace": 0.30450936343955093,
+  "all_field_direct_gram_max_abs_error": 5.898059818321144e-17,
+  "all_field_direct_center_max_abs_error": 9.71445146547012e-16,
+  "fresh_and_independent_potential_max_abs_difference": 0.0,
+  "flux_removal_vs_direct_flux_difference_gram_max_abs_error": 6.245004513516506e-17,
+  "flux_removal_min_eigenvalue": 0.0027571009107606936,
+  "flux_center_update_error": 9.43689570931383e-16,
+  "flux_refresh_signed_nesting_violation_10000_loads": 0.0,
+  "elapsed_seconds": 0.9690633919963147,
+  "precision": "All direct quadratures and solves are ordinary double; these tests independently check implementation identities, not directed-rounding certification."
+}

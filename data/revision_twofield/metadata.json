@@ -1,0 +1,9 @@
+{
+  "algorithm": "Fixed alternating selective potential/flux shared corrections; one residual RHS for each attempted mode.",
+  "flux_solution": "Exact ker(div RT0)=curl(P1)/constants on simply connected square with all boundary flux DOFs free. One streamfunction vertex fixes only the constant gauge. SPD streamfunction solve validated once against mixed KKT.",
+  "transfer": "All-facet normal projection with exact edge-midpoint rule for constant RT0 normal traces; diagonal trace-mass division, no global transfer solve.",
+  "selection": "Active capacity endpoint criterion. Potential inner uses source-minus-dual residual; flux inner uses source-plus-dual. Reverse for outer. Jacobi scaling in potential/curl coordinates is selection only.",
+  "hidden_solve_policy": "No fine optimal fields or all-field corrections are used during selection. Complete block solves and one KKT equivalence solve occur afterward as explicit comparisons/audits.",
+  "timing": "Incremental algorithm includes fine potential assembly, flux/curl assembly, exact RT transfer, both SPD factorizations, selection, attempted solves and updates; excludes evaluation, direct audits, comparisons and file I/O, which are separately reported. Coarse common certificate separately reported.",
+  "limitations": "Ordinary double precision; finite training set selects modes; stopping at candidate exhaustion need not attain every held-out oracle output. Fixed alternation is not claimed optimal. Streamfunction equivalence assumes simply connected2D mesh and unconstrained boundary flux DOFs."
+}

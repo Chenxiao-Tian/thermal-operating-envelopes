@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: >-
+  Please cite this repository and the accompanying manuscript if you use these
+  research materials. Chenxiao Tian and Zehui Zhu (Loris) contributed equally
+  and share first authorship.
+title: "Shared Ritz enrichment for nested finite-element thermal operating envelopes"
+type: software
+authors:
+  - given-names: "Chenxiao"
+    family-names: "Tian"
+    affiliation: "Princeton University"
+    email: "ct3471@alumni.princeton.edu"
+  - given-names: "Zehui"
+    family-names: "Zhu"
+    affiliation: "University of Toronto"
+    email: "loris.zhu@alumni.utoronto.ca"
+repository-code: "https://github.com/Chenxiao-Tian/thermal-operating-envelopes"
+url: "https://github.com/Chenxiao-Tian/thermal-operating-envelopes"
+date-released: "2026-12-05"
+abstract: >-
+  Research code, numerical data, editable manuscripts, and figures for shared
+  potential and divergence-free flux corrections of finite-element thermal
+  operating envelopes. The materials include mixed Dirichlet-Robin cooling,
+  multiple independently controlled heat sources, regional mean-temperature
+  constraints, independent numerical audits, and reproducibility instructions.
+keywords:
+  - finite element method
+  - heat conduction
+  - equilibrated flux
+  - goal-oriented error estimation
+  - reproducible research

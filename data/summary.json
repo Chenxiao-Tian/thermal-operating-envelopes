@@ -1,0 +1,131 @@
+{
+  "main_mesh_count": 89,
+  "all_n512_reference_radial_coverages": true,
+  "max_fe_residual": 1.865174681370263e-14,
+  "max_equilibration_integrated_residual": 1.577731001400906e-15,
+  "min_gram_eigenvalue": 0.00016211603952040208,
+  "first_sampled_below_half_percent": [
+    {
+      "contrast": 1.0,
+      "strategy": "uniform",
+      "step": 4,
+      "ndof": 65025,
+      "ntri": 131072,
+      "relative_area_gap": 0.0024529017209780775,
+      "area_gap": 0.00016512950846452046,
+      "triangle_area_gap": 0.0002077317601391626
+    },
+    {
+      "contrast": 1.0,
+      "strategy": "energy",
+      "step": 8,
+      "ndof": 29246,
+      "ntri": 58831,
+      "relative_area_gap": 0.004364683186982567,
+      "area_gap": 0.0002935537561329915,
+      "triangle_area_gap": 0.0003711376566124247
+    },
+    {
+      "contrast": 1.0,
+      "strategy": "goal",
+      "step": 7,
+      "ndof": 17652,
+      "ntri": 35620,
+      "relative_area_gap": 0.004397530888007944,
+      "area_gap": 0.0002957708888635807,
+      "triangle_area_gap": 0.00037271842601750704
+    },
+    {
+      "contrast": 1.0,
+      "strategy": "envelope",
+      "step": 8,
+      "ndof": 28072,
+      "ntri": 56477,
+      "relative_area_gap": 0.0027410538244675786,
+      "area_gap": 0.00018450721629184597,
+      "triangle_area_gap": 0.00023141122740111264
+    },
+    {
+      "contrast": 10.0,
+      "strategy": "uniform",
+      "step": 4,
+      "ndof": 65025,
+      "ntri": 131072,
+      "relative_area_gap": 0.0023142759865755233,
+      "area_gap": 0.00031284565930359,
+      "triangle_area_gap": 0.00040457584115197176
+    },
+    {
+      "contrast": 10.0,
+      "strategy": "energy",
+      "step": 7,
+      "ndof": 14771,
+      "ntri": 29796,
+      "relative_area_gap": 0.004558520564185868,
+      "area_gap": 0.0006155666028519191,
+      "triangle_area_gap": 0.0007980892314006227
+    },
+    {
+      "contrast": 10.0,
+      "strategy": "goal",
+      "step": 7,
+      "ndof": 16729,
+      "ntri": 33736,
+      "relative_area_gap": 0.00344472984538681,
+      "area_gap": 0.00046541677934638925,
+      "triangle_area_gap": 0.0006023566078943443
+    },
+    {
+      "contrast": 10.0,
+      "strategy": "envelope",
+      "step": 7,
+      "ndof": 16245,
+      "ntri": 32772,
+      "relative_area_gap": 0.0035204367862292953,
+      "area_gap": 0.0004756250704656684,
+      "triangle_area_gap": 0.000616857322592701
+    },
+    {
+      "contrast": 100.0,
+      "strategy": "uniform",
+      "step": 4,
+      "ndof": 65025,
+      "ntri": 131072,
+      "relative_area_gap": 0.0015704345847798115,
+      "area_gap": 0.0002921455471277534,
+      "triangle_area_gap": 0.00037709705164523655
+    },
+    {
+      "contrast": 100.0,
+      "strategy": "energy",
+      "step": 7,
+      "ndof": 13198,
+      "ntri": 26605,
+      "relative_area_gap": 0.002926645798350157,
+      "area_gap": 0.0005440996394352193,
+      "triangle_area_gap": 0.0007020914791919242
+    },
+    {
+      "contrast": 100.0,
+      "strategy": "goal",
+      "step": 7,
+      "ndof": 13646,
+      "ntri": 27500,
+      "relative_area_gap": 0.003016062071082592,
+      "area_gap": 0.0005606937059141892,
+      "triangle_area_gap": 0.0007274693287075973
+    },
+    {
+      "contrast": 100.0,
+      "strategy": "envelope",
+      "step": 7,
+      "ndof": 13040,
+      "ntri": 26287,
+      "relative_area_gap": 0.002947158494614041,
+      "area_gap": 0.0005479116076843316,
+      "triangle_area_gap": 0.0007087927037681963
+    }
+  ],
+  "all_series_ellipsoid_checks": true,
+  "max_series_ellipsoid_normalized_value": 0.07284604934171304
+}

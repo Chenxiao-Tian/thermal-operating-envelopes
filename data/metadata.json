@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-05",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "skfem": "12.0.2",
+  "source_boxes": [
+    [
+      0.1875,
+      0.3125,
+      0.625,
+      0.75
+    ],
+    [
+      0.6875,
+      0.8125,
+      0.5625,
+      0.6875
+    ]
+  ],
+  "sensor_boxes": [
+    [
+      0.1875,
+      0.3125,
+      0.625,
+      0.75
+    ],
+    [
+      0.6875,
+      0.8125,
+      0.5625,
+      0.6875
+    ],
+    [
+      0.4375,
+      0.5625,
+      0.6875,
+      0.8125
+    ]
+  ],
+  "limits": [
+    0.12,
+    0.1,
+    0.035
+  ],
+  "geometry": "Unit square. Conductivity contrast in horizontal band 4/16<y<6/16 OR vertical branch 7/16<x<9/16 and 4/16<y<14/16; background 1.",
+  "boundary": "Homogeneous Dirichlet on all four sides. Boundary flux DOFs are free in reconstruction.",
+  "quadrature": "degree 2 exact for fitted piecewise constant data and RT0 defect products",
+  "floating_point_caveat": "Algebraic solves use IEEE double, not outward-rounded interval arithmetic; enclosure is theoretically guaranteed under exact equilibration and integration.",
+  "marking": "Doerfler bulk fraction 0.5; conforming skfem adaptive triangle refinement.",
+  "angle_quadrature": "65 equally spaced angles for marking, 361 for reported areas; trapezoidal rule.",
+  "reference": "Main comparison uses independent uniform P1 n=512 reference; stored reference_c*.npz full-field snapshots remain n=256, while reference_response_c*.npz and JSON response matrices use n=512. Contrast1 additionally checked against independent M=2048 sine series with explicit truncation tail.",
+  "uniform_extension": "supplementary.py adds n=256 (65025 free P1 DOFs), so every strategy reaches the sampled 0.5% area-band criterion.",
+  "assembly_solve_seconds": "time_total and assembly_solve_seconds measure matrix assembly, P1 solves, RT0 constrained reconstruction and defect integration. They exclude angle evaluation, marking, refinement, snapshot I/O and setup. They are not end-to-end walltime.",
+  "area_definition": "0.5 times trapezoidal integral of rho(theta)^2 from 0 to pi/2. Area gap is diagnostic quadrature, not an interval-arithmetic certified area.",
+  "angle_quadrature_audit": "On contrast10 n32, 361 vs5761 angle gap estimates differ2.0852e-6 relative.",
+  "main_mesh_rows": 89
+}

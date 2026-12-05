@@ -1,0 +1,531 @@
+\pdfmapfile{+cm.map}
+\pdfmapfile{+lm.map}
+\pdfmapfile{+symbols.map}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx,array,longtable}
+\usepackage[margin=23mm,headheight=14pt]{geometry}
+\usepackage{xcolor,caption,enumitem,fancyhdr,hyperref}
+\definecolor{navy}{HTML}{17324D}
+\definecolor{teal}{HTML}{087F8C}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=teal,pdftitle={Residual-Gram output bounds for adaptive finite-element thermal operating envelopes},pdfauthor={Research manuscript draft}}
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{../figures/}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.04}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=20pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Thermal operating envelopes}
+\fancyhead[R]{\small Research manuscript draft}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\Sin}{\mathcal{P}_h^{\mathrm{in}}}
+\newcommand{\Sout}{\mathcal{P}_h^{\mathrm{out}}}
+\newcommand{\Sex}{\mathcal{P}}
+\newcommand{\figfull}[3]{\begin{figure}[tbp]\centering\includegraphics[width=\linewidth]{#1}\caption{#2}\label{#3}\end{figure}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[proposition]{Remark}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Residual-Gram output bounds for adaptive finite-element thermal operating envelopes\par}
+\vspace{7pt}
+{\large Regional mean-temperature constraints under multiple heat sources\par}
+\vspace{10pt}
+{\small Computational research draft \quad 5 December 2026\par}
+\end{center}
+
+\begin{abstract}
+Thermal design with independently controlled heat sources requires admissible power combinations as well as temperature predictions. Discretization error makes the boundary of this operating region uncertain. This paper formulates an equilibrated finite-element procedure that retains cross-load residual inner products when certifying regional mean-temperature constraints. A residual Gram matrix and primal--adjoint cross terms compress the output bounds into a small set of load-dependent quadratic forms. The resulting error ellipsoids yield a second-order-cone inner approximation of the continuous-PDE admissible region and explicit inner and outer radial capacities. We derive load-basis invariance, dominance over triangle-aggregated bounds, and a conditional envelope-convergence estimate. An adaptive marking heuristic allocates refinement using the sensitivity of the unresolved power-domain area. The method is evaluated with conforming linear elements and globally equilibrated lowest-order Raviart--Thomas fluxes in an edge-cooled heterogeneous plate. The main study comprises 89 mesh cases. On the final uniform meshes across three conductivity contrasts, retaining residual interactions reduces the unresolved area by 20.5--22.7\% relative to scalar aggregation on the same fields. A four-source study with 2,052 load directions reduces the median interval radius by 38.34\%. Independent polynomial, exact mixed-boundary, and Fourier-series checks support the implementation. Envelope-oriented marking performs comparably to a conventional multi-goal strategy; a uniform advantage is not observed. The certificates concern the stated linear PDE and patch-average constraints. Their implementation uses ordinary double precision, and the reported area integrals are numerical quadratures.
+\end{abstract}
+\textbf{Keywords:} finite element method; equilibrated flux; goal-oriented error bounds; thermal operating envelope; residual Gram matrix; adaptive refinement
+
+\section{Introduction}
+
+A thermal model with several heat sources is often used repeatedly while source powers are adjusted. For a fixed geometry and linear conductivity law, superposition makes these repeated predictions inexpensive after a small number of basis solves. The design question, however, remains sensitive to discretization error: which power combinations satisfy all prescribed temperature limits, and which combinations are still unresolved by the current mesh? A temperature contour alone does not answer this question. A useful numerical result is an admissible power region accompanied by a computable uncertainty band around its boundary.
+
+This paper studies regional mean-temperature constraints in an idealized edge-cooled heat spreader. The outputs are averages over finite sensor patches. They are bounded linear functionals on the energy space and allow a precise primal--adjoint analysis. Their engineering interpretation is deliberately limited to the prescribed sensor regions. Certification of these averages does not establish a bound on the pointwise maximum temperature of the plate.
+
+Guaranteed output bounds are well established. Ainsworth and Rankin developed fully computable bounds for quantities of interest in elliptic finite-element problems \cite{ainsworth2012}. Equilibrated-flux goal estimates were investigated by Mozolevski and Prudhomme \cite{mozolevski2015}; potential and equilibrated-flux reconstruction frameworks also provide upper and lower output bounds \cite{pares2021}. These approaches build on complementary-energy and hypercircle ideas \cite{prager1947}. Their mathematical foundation is inherited here.
+
+Certification in parameter spaces also has substantial precedent. Sen et al. used certified reduced-basis outputs to construct parameter possibility regions \cite{sen2006}. Yano developed exact-solution certificates and combined finite-element and reduced-basis refinement \cite{yano2015,yano2016}. Offline--online residual evaluation is a standard ingredient of such methods; its numerical stability requires care \cite{casenave2014}. Certified trust-region methods have been applied to thermal-fin optimization \cite{qian2017}. Multiple-output adaptivity \cite{endtmayer2019} and error-estimator-assisted safe/fail classification \cite{mell2023} further constrain any novelty claim based solely on using several sensors or refining near a decision boundary.
+
+The question addressed here is more specific. When the source vector varies continuously, independently aggregating the scalar source bounds replaces the norm of a combined residual field by the sum of its component norms. This discards deterministic residual alignment. We preserve that information in a Gram matrix and convert the resulting family of established output bounds into an explicit power-domain representation. We then assess a refinement criterion tied to the geometry of the unresolved domain. The term \emph{residual interaction} refers to inner products of numerical error-related fields; it does not denote a statistical correlation or a learned covariance.
+
+The contributions are an integrated formulation and a reproducible numerical evaluation:
+\begin{enumerate}
+\item A shared residual Gram matrix represents simultaneous output bounds over all load amplitudes. A coefficient-error ellipsoid exposes load-basis invariance and the information lost by scalar triangle aggregation.
+\item The bounds produce a convex inner admissible set, an outer set, and radial capacity brackets. Set containment holds for the continuum of load vectors under the stated mathematical assumptions.
+\item A frozen-center sensitivity of the unresolved power-domain area defines a local refinement indicator. Its performance is tested against uniform, energy-based, and multi-goal refinement.
+\item Independent verification separates the analytical certificate, floating-point diagnostics, and finite-reference comparisons. The numerical study includes a homogeneous spectral reference, material-contrast cases, a shifted source, and four source powers.
+\end{enumerate}
+
+The scalar estimator, residual compression principle, and certified parameter-region concept are established ingredients. The present contribution lies in their operating-envelope formulation, its explicit algebraic properties, the associated refinement objective, and the measured behavior. The results support tighter reusable power bounds; they give more limited support for a distinct advantage of the proposed mesh indicator.
+
+\section{Thermal model and admissible power region}
+\label{sec:model}
+
+\subsection{Fixed-operator heat conduction}
+
+Let $\Omega\subset\R^2$ be a bounded polygon, $V=H_0^1(\Omega)$, and let the scalar conductivity satisfy $0<k_{\min}\le k(x)\le k_{\max}<\infty$. For $q$ source profiles $f_i\in L^2(\Omega)$ and amplitudes $p\in\R_+^q$, the temperature rise satisfies
+\begin{equation}
+-\nabla\cdot(k\nabla u(p))=\sum_{i=1}^{q}p_i f_i\quad\text{in }\Omega,
+\qquad u(p)=0\quad\text{on }\partial\Omega.
+\label{eq:pde}
+\end{equation}
+Define
+\begin{equation}
+a(v,w)=\int_\Omega k\nabla v\cdot\nabla w\dd x,
+\qquad F_i(v)=\int_\Omega f_i v\dd x.
+\end{equation}
+Coercivity gives a unique weak solution. If $a(u_i,v)=F_i(v)$ for every $v\in V$, then $u(p)=\sum_i p_i u_i$. The conductivity and geometry are fixed during this superposition. Changing a material contrast requires a new offline solve and a new certificate.
+
+In a thin plate of thickness $b$, conductivity scale $\kappa_0$, length scale $L$, and temperature scale $\Delta T_0$, put $x_{\rm phys}=Lx$, $T-T_b=\Delta T_0u$, and $k=\kappa/\kappa_0$. If $f_i=|H_i|^{-1}\mathbf{1}_{H_i}$, the dimensionless power is $p_i=P_i/(\kappa_0 b\Delta T_0)$. The two-dimensional model assumes temperature uniformity through the thickness and heat removal through the prescribed edge temperatures. Radiation, convection on the faces, contact resistance, and temperature-dependent material properties are excluded from this benchmark. All reported numerical values are dimensionless.
+
+\subsection{Regional outputs and the exact set}
+
+For sensor patches $S_m$ of positive area, $m=1,\ldots,M$, define
+\begin{equation}
+g_m=|S_m|^{-1}\mathbf{1}_{S_m},\qquad
+J_m(v)=\int_\Omega g_m v\dd x,
+\qquad a(v,z_m)=J_m(v)\quad\forall v\in V.
+\end{equation}
+With thresholds $t_m>0$, the exact continuous-PDE admissible region is
+\begin{equation}
+\Sex=\{p\in\R_+^q:\ A_mp\le t_m,\ m=1,\ldots,M\},
+\qquad A_{mi}=J_m(u_i).
+\label{eq:exactset}
+\end{equation}
+For this fixed linear model, $\Sex$ is a polyhedron. The matrix $A$ is not known exactly. The curved boundaries introduced below represent uncertainty in its coefficients, rather than a nonlinear thermal constitutive law.
+
+\figfull{Figure_01_Model.pdf}{Engineering representative model. (a) A square plate with a connected conductive path, two unit-total-power source patches, and three average-temperature sensors. The first two sensor regions coincide with the source patches. (b) Model quantities and prescribed limits. This schematic defines a numerical benchmark; it is not a drawing of tested hardware.}{fig:model}
+
+\subsection{Conforming discretization}
+
+Let $\mathcal T_h$ be a conforming triangulation fitted to all coefficient and patch boundaries. Use $V_h\subset V$ of continuous, piecewise affine functions. The primal and adjoint approximations satisfy
+\begin{equation}
+a(u_{h,i},v_h)=F_i(v_h),\qquad
+a(v_h,z_{h,m})=J_m(v_h)\quad\forall v_h\in V_h.
+\end{equation}
+The bounds below also allow arbitrary conforming approximations if the algebraic residual term is retained. With stiffness matrix $K$, source vectors $b_i$, and output vectors $\ell_m$, one factorization of the Dirichlet-reduced $K$ serves all right-hand sides. The main example has five nominal right-hand sides but only three distinct ones because two sources and sensors coincide.
+
+\figfull{Figure_02_Temperature_Fields.pdf}{Computed temperature fields for conductivity contrast 10 on the $128\times128$ structured triangulation. The first two panels show unit-source responses; the third is their exact discrete superposition with powers $(0.25,0.20)$. Each color bar gives the dimensionless temperature rise. These fields illustrate the model, while the operating-domain certificate is based on regional averages and equilibrated defects.}{fig:fields}
+
+\section{Equilibrated fields and simultaneous output bounds}
+\label{sec:bounds}
+
+\subsection{Global lowest-order Raviart--Thomas reconstruction}
+
+For each primal field choose an equilibrated physical flux $\tau_{h,i}\in H(\operatorname{div},\Omega)$ with $\nabla\cdot\tau_{h,i}=f_i$. For each adjoint choose $\sigma_{h,m}$ with $\nabla\cdot\sigma_{h,m}=g_m$. Since the boundary temperature is prescribed everywhere, the normal trace of these reconstructed fluxes is free on the boundary.
+
+The implementation uses the lowest-order Raviart--Thomas space and minimizes
+\begin{equation}
+\min_{\tau_h\in\mathrm{RT}_0(\mathcal T_h),\,\nabla\cdot\tau_h=f_i}
+\frac12\norm{k^{-1/2}(\tau_h+k\nabla u_{h,i})}_{L^2}^2.
+\label{eq:fluxmin}
+\end{equation}
+This is a \emph{global} mixed reconstruction. In an oriented edge basis $\psi_e$ and elementwise constant multiplier basis, the system is
+\begin{equation}
+\begin{bmatrix} M_k&D^\top\\D&0\end{bmatrix}
+\begin{bmatrix}t_i\\\lambda_i\end{bmatrix}
+=\begin{bmatrix}-H u_{h,i}\\b_i^0\end{bmatrix},
+\quad
+\begin{aligned}
+(M_k)_{ef}&=\int_\Omega k^{-1}\psi_e\cdot\psi_f\dd x,\\
+D_{Te}&=\int_T\nabla\cdot\psi_e\dd x,\\
+H_{ea}&=\int_\Omega\psi_e\cdot\nabla\varphi_a\dd x,\\
+(b_i^0)_T&=\int_T f_i\dd x.
+\end{aligned}
+\label{eq:mixed}
+\end{equation}
+The same mixed factorization handles the adjoint right-hand sides. Fitted piecewise constant data make the divergence constraints exactly representable. Degree-two quadrature integrates all defect products exactly in exact arithmetic: RT$_0$ fluxes are affine on each triangle, P1 gradients are constant, and $k$ is elementwise constant. Thus the stated benchmark introduces no source-projection or coefficient-quadrature remainder. Unfitted or nonpolynomial data would require additional terms.
+
+\subsection{Classical centered certificate in a shared load basis}
+
+Use scaled defects in the Hilbert space $\mathcal H=L^2(\Omega;\R^2)$:
+\begin{equation}
+r_i=k^{-1/2}(\tau_{h,i}+k\nabla u_{h,i}),\quad
+s_m=k^{-1/2}(\sigma_{h,m}+k\nabla z_{h,m}),\quad
+\eta_m=\norm{s_m}_{\mathcal H}.
+\end{equation}
+Define the source residual $R_i(v)=F_i(v)-a(u_{h,i},v)$, and set
+\begin{equation}
+G_{ij}=\ip{r_i}{r_j},\qquad
+C_{mi}=J_m(u_{h,i})+R_i(z_{h,m})+\frac12\ip{r_i}{s_m}.
+\label{eq:GC}
+\end{equation}
+The matrix $G$ is positive semidefinite. The algebraic residual correction vanishes for exact Galerkin solves, but is retained in the implementation. This avoids silently assuming that the linear systems were solved exactly.
+
+\begin{proposition}[Coefficient ellipsoid and all-load enclosure]
+\label{prop:ellipsoid}
+Assume the primal and adjoint fields are conforming and their reconstructed fluxes satisfy the stated divergence conditions exactly. For each output, let $d_m=A_m^\top-C_m^\top$. Then
+\begin{equation}
+d_m\in\operatorname{range}(G),\qquad
+d_m^\top G^\dagger d_m\le\eta_m^2/4,
+\label{eq:ellipse}
+\end{equation}
+where $G^\dagger$ is the Moore--Penrose inverse. Consequently, for every $p\in\R^q$,
+\begin{equation}
+\boxed{\quad |J_m(u(p))-C_mp|\le\rho_m(p),\qquad
+\rho_m(p)=\frac{\eta_m}{2}\sqrt{p^\top Gp}.\quad}
+\label{eq:mainbound}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $P$ be the orthogonal projection of $\mathcal H$ onto the closed weighted-gradient space $\mathcal Y=\{k^{1/2}\nabla v:v\in V\}$. If $e_i=u_i-u_{h,i}$, integration by parts and equilibration give $Pr_i=-k^{1/2}\nabla e_i$. Similarly, $Ps_m=-k^{1/2}\nabla(z_m-z_{h,m})$. Therefore
+\begin{equation}
+A_{mi}-J_m(u_{h,i})-R_i(z_{h,m})
+=\ip{Pr_i}{Ps_m}.
+\end{equation}
+The operator $T=2P-I$ is an isometric reflection. Subtracting the half cross term in \eqref{eq:GC} yields
+\begin{equation}
+(d_m)_i=\frac12\ip{r_i}{Ts_m}.
+\label{eq:reflection}
+\end{equation}
+Let $\mathcal R:\R^q\to\mathcal H$ map $p$ to $\sum_i p_i r_i$. Then $G=\mathcal R^*\mathcal R$ and $d_m=\frac12\mathcal R^*Ts_m$. It follows that $d_m\in\operatorname{range}(G)$, and
+\begin{equation}
+d_m^\top G^\dagger d_m
+=\frac14\norm{\Pi_{\operatorname{range}(\mathcal R)}Ts_m}^2
+\le\frac14\norm{s_m}^2.
+\end{equation}
+Taking the support function of this ellipsoid gives \eqref{eq:mainbound}. The same inequality follows directly from \eqref{eq:reflection} and Cauchy--Schwarz.
+\end{proof}
+
+Proposition~\ref{prop:ellipsoid} repackages the established centered primal--dual hypercircle bound \cite{ainsworth2012,pares2021} as a simultaneous source-coefficient statement. Its role is to make the continuum of load combinations explicit. The matrix representation is not a new general error-estimation principle.
+
+\subsection{Residual interactions and basis invariance}
+
+For $p\ge0$, a scalar triangle-aggregated radius is
+\begin{equation}
+\rho_m^{\triangle}(p)=\frac{\eta_m}{2}\sum_i p_i\sqrt{G_{ii}}.
+\end{equation}
+The triangle inequality gives $\rho_m(p)\le\rho_m^\triangle(p)$ on every mesh using the same fields and the same center $C$. Equality occurs for a single active source, and can occur when the weighted defects align. The gain is therefore a consequence of retaining geometric information, not of additional PDE solves. In general it is unsafe to discard the off-diagonal entries and use only $\sum_i p_i^2G_{ii}$ as an upper bound, because positive cross terms would be omitted.
+
+For an invertible change of source basis $\widetilde f=fB$, with physical load coordinates related by $p=B\widetilde p$, the transformed quantities are
+\begin{equation}
+\widetilde C=CB,\qquad\widetilde G=B^\top GB,\qquad
+\widetilde p^\top\widetilde G\widetilde p=p^\top Gp.
+\end{equation}
+When the approximate primal fields and equilibrated fluxes are transformed by the same matrix $B$, the certificate is invariant under this reparameterization. The transformed coordinate cone must remain $\{\widetilde p:B\widetilde p\ge0\}$; imposing a new nonnegative orthant would change the physical problem. Scalar triangle bounds are generally basis dependent.
+
+\figfull{Figure_03_Residual_Interactions.pdf}{Why source aggregation matters. (a) A two-dimensional embedding reproducing the actual $2\times2$ residual Gram matrix for contrast 10 on the $32\times32$ grid; vector lengths are normalized by $\norm{r_1}$. (b) The Gram-to-triangle radius ratio for mixtures with fixed total dimensionless power. The bounds agree at the single-source endpoints and differ for combined loading. The plotted interaction is deterministic, with no statistical covariance model.}{fig:gram}
+
+\section{Inner sets, capacity brackets, and convergence}
+
+\subsection{Conic inner approximation}
+Define $U_m(p)=C_mp+\rho_m(p)$ and $L_m(p)=C_mp-\rho_m(p)$. The computable sets are
+\begin{align}
+\Sin&=\{p\ge0:U_m(p)\le t_m\ \forall m\},\\
+\Sout&=\{p\ge0:L_m(p)\le t_m\ \forall m\}.
+\end{align}
+The enclosure \eqref{eq:mainbound} implies
+\begin{equation}
+\Sin\subseteq\Sex\subseteq\Sout.
+\label{eq:contain}
+\end{equation}
+If $B_G^\top B_G=G$, each inner constraint is $C_mp+(\eta_m/2)\norm{B_Gp}_2\le t_m$, a second-order-cone constraint. Thus $\Sin$ is convex. The outer set is generally nonconvex. A point outside $\Sout$ violates at least one modeled constraint; points in $\Sout\setminus\Sin$ remain unresolved.
+
+With triangle radii and identical centers, the nested relation is
+\begin{equation}
+\mathcal P_{h,\triangle}^{\mathrm{in}}\subseteq\Sin
+\subseteq\Sex\subseteq\Sout
+\subseteq\mathcal P_{h,\triangle}^{\mathrm{out}}.
+\end{equation}
+No angular sampling is needed for this containment statement. Sampling is used for plotting, numerical integration, and adaptive marking.
+
+\subsection{Radial capacity}
+
+For a direction $w\ge0$, $\norm{w}_2=1$, write $p=\lambda w$ with $\lambda\ge0$. Let $c_m=C_mw$ and $r_m=\rho_m(w)$. The exact directional capacity is $\lambda_*(w)=\min_m t_m/(A_mw)$ when all responses are positive. Bounds are
+\begin{equation}
+\lambda_h^-(w)=\min_{m:c_m+r_m>0}\frac{t_m}{c_m+r_m},\qquad
+\lambda_h^+(w)=\min_{m:c_m-r_m>0}\frac{t_m}{c_m-r_m},
+\label{eq:radial}
+\end{equation}
+with the minimum of an empty index set equal to $+\infty$. Nonpositive coefficients impose no restriction along a nonnegative ray. Then $\lambda_h^-\le\lambda_*\le\lambda_h^+$. The benchmark has positive upper coefficients and finite capacities. The implementation explicitly masks nonpositive denominators.
+
+For two sources, use $w(\theta)=(\cos\theta,\sin\theta)$, $0\le\theta\le\pi/2$. The unresolved area is
+\begin{equation}
+\mathcal B_h=\frac12\int_0^{\pi/2}\big[(\lambda_h^+)^2-(\lambda_h^-)^2\big]\dd\theta.
+\label{eq:bandarea}
+\end{equation}
+The reported relative metric is $\mathcal B_h/\mathcal A_h^-$, where $\mathcal A_h^-=\frac12\int(\lambda_h^-)^2\dd\theta$. Numerical values use trapezoidal quadrature; they are not interval-certified area integrals.
+
+\figfull{Figure_04_Operating_Envelopes.pdf}{Power-domain enclosures for contrast 10. Green shading is the Gram-certified inner set, amber shading is the unresolved band, and the dashed curve is the $512\times512$ P1 response reference. The three panels show the initial mesh, one uniform refinement, and the final envelope-oriented mesh. The exact PDE admissible set is polyhedral; the certificate curvature reflects discretization uncertainty.}{fig:envelopes}
+
+\subsection{Conditional convergence of the envelope gap}
+
+\begin{proposition}[Inherited product-estimator rate]
+Suppose, for fixed finite $q$ and $M$, exponents $s_u,s_z>0$, and constants $a_i,b_m$ independent of $h$, the primal defect norms satisfy $\norm{r_i}\le a_i h^{s_u}$ and adjoint norms satisfy $\eta_m\le b_mh^{s_z}$. Assume the exact responses obey $A_mw\ge j_{\min}>0$ uniformly on a compact set $W\subseteq\{w\ge0:\norm{w}_2=1\}$ of directions. For sufficiently small $h$,
+\begin{equation}
+0\le\lambda_h^+(w)-\lambda_h^-(w)
+\le\frac{4t_{\max}}{j_{\min}^2}\max_m\rho_m(w)
+=O(h^{s_u+s_z})
+\label{eq:rate}
+\end{equation}
+uniformly in those directions.
+\end{proposition}
+\begin{proof}
+The finite number of source modes implies $\norm{\sum_i w_i r_i}=O(h^{s_u})$ uniformly, and hence $\rho_m=O(h^{s_u+s_z})$. When $\rho_m\le j_{\min}/4$, the exact enclosure gives $c_m-r_m\ge j_{\min}/2$ and $c_m+r_m\ge j_{\min}$. For each sensor,
+\begin{equation}
+\frac{t_m}{c_m-r_m}-\frac{t_m}{c_m+r_m}
+=\frac{2t_mr_m}{c_m^2-r_m^2}
+\le\frac{4t_{\max}r_m}{j_{\min}^2}.
+\end{equation}
+Taking minima changes the difference by at most the largest componentwise difference. This also accommodates a change of the active sensor.
+\end{proof}
+The rate is inherited from primal--adjoint product estimation. It is not a proof that the adaptive algorithm below attains those energy rates. If the capacities are uniformly bounded, the area band has the same conditional order. A power point with a nonzero true constraint margin is eventually classifiable when the certificate radius becomes sufficiently small. A point exactly on a threshold need not be classified after any finite refinement.
+
+\section{Envelope-oriented mesh refinement}
+\label{sec:adapt}
+
+Write $G=\sum_TG_T$ and $\eta_m^2=\sum_T\eta_{m,T}^2$. For a direction $w$, let $e(w)=\sqrt{w^\top Gw}$. A local allocation of the output radius is
+\begin{equation}
+\delta_{m,T}(w)=\frac14\left[
+\frac{\eta_m}{e(w)}w^\top G_Tw+
+\frac{e(w)}{\eta_m}\eta_{m,T}^2\right],\qquad
+\sum_T\delta_{m,T}(w)=\rho_m(w).
+\label{eq:local}
+\end{equation}
+Zero-norm cases are interpreted by continuity. The allocation is also the first variation of the radius when the local squared defect contributions are scaled.
+
+At a fixed angle, let $m_-$ and $m_+$ be active indices defining the inner and outer capacities. Holding the interval centers and active indices fixed, differentiation of the area integrand in \eqref{eq:bandarea} gives the nonnegative local sensitivity
+\begin{equation}
+\chi_T=\sum_{a}\omega_a\left[
+\frac{t_{m_-}^2\,\delta_{m_-,T}(w_a)}{(c_{m_-}+r_{m_-})^3}
++\frac{t_{m_+}^2\,\delta_{m_+,T}(w_a)}{(c_{m_+}-r_{m_+})^3}
+\right].
+\label{eq:indicator}
+\end{equation}
+Only positive denominators enter. The common angular step size can be omitted without changing the marked set. This is a frozen-center, frozen-active-set heuristic. Mesh changes also alter $C$, sensor activity, and error distribution; \eqref{eq:indicator} does not account for all those changes. No adaptive optimality or monotone-area-reduction theorem is asserted.
+
+\textbf{Algorithm: certificate-driven operating-envelope refinement.}
+\begin{enumerate}
+\item Construct a mesh fitted to the coefficient, source, and sensor regions; prescribe $t_m$, a mesh budget, and the area-gap tolerance.
+\item Solve all distinct primal and adjoint P1 systems and reconstruct their global RT$_0$ fluxes with the correct physical-flux sign.
+\item Assemble $C$, $G$, $G_T$, and $\eta_{m,T}^2$. Check symmetry, positive semidefiniteness, and the algebraic equilibrium diagnostics.
+\item Evaluate inner and outer capacities. Stop when the numerically integrated relative area gap reaches the target, or report budget exhaustion.
+\item Compute \eqref{eq:indicator}. Select a minimal sorted set of triangles whose indicators sum to at least one half of the total, following the bulk-marking principle \cite{dorfler1996}.
+\item Refine conformingly and repeat. Preserve the material and patch interfaces in every mesh.
+\end{enumerate}
+
+The comparison strategies use the same output certificate. Energy marking uses $\chi_T^{\rm en}=\operatorname{trace}G_T$. The multi-goal comparator uses
+\begin{equation}
+\chi_T^{\rm goal}=\sum_{i,m}\frac1{t_m}\left[
+\frac12\frac{\eta_m}{\sqrt{G_{ii}}}(G_T)_{ii}
++\frac12\frac{\sqrt{G_{ii}}}{\eta_m}\eta_{m,T}^2\right].
+\end{equation}
+It balances all source--sensor product estimators and normalizes by the permitted temperature rise. It is a conventional product-estimator multi-goal baseline, not an implementation of every variant of multigoal DWR in \cite{endtmayer2019}.
+
+\figfull{Figure_05_Adaptive_Meshes.pdf}{Actual conforming meshes for contrast 10: the common initial mesh, the third multi-goal refinement, and the third envelope refinement. Colors locate the conductive path. Both adaptive strategies concentrate elements around source boundaries, the central sensor, and material interfaces. Similar mesh patterns help explain their similar convergence in this benchmark.}{fig:meshes}
+
+\subsection{Offline and online cost}
+
+The offline stage uses at most $q+M$ right-hand sides for the primal and mixed matrices and stores $q(q+1)/2+Mq+M$ scalar certificate entries after assembly. At query time, evaluating all interval centers costs $O(Mq)$ and the shared quadratic form costs $O(q^2)$. No new spatial system is solved for a new $p$. This advantage relies on a fixed linear operator; superposition itself is classical. Global RT$_0$ reconstruction introduces additional edge and multiplier unknowns and can dominate offline cost. P1 degree-of-freedom counts therefore measure mesh size, not the total number of unknowns across all systems.
+
+\section{Numerical protocol and independent verification}
+\label{sec:numerics}
+
+\subsection{Benchmark definition}
+
+The domain is $(0,1)^2$. The conductive path is
+\begin{equation}
+\{4/16<y<6/16\}\ \cup\ 
+\{7/16<x<9/16,\ 4/16<y<14/16\}.
+\end{equation}
+Its conductivity is $c\in\{1,10,100\}$, with background conductivity 1. Each contrast is a separate fixed-operator experiment. The rectangular source and sensor coordinates are listed in Table~\ref{tab:geometry}. Thresholds are $(0.12,0.10,0.035)$ and remain fixed across all three contrasts.
+
+\begin{table}[tbp]\centering\small
+\caption{Rectangular regions in the two-source benchmark. All patches have area $1/64$.}\label{tab:geometry}
+\begin{tabular}{llll}\toprule
+Region & $x$ interval & $y$ interval & Role\\\midrule
+$H_1=S_1$ & $[3/16,5/16]$ & $[10/16,12/16]$ & Source 1 and sensor 1\\
+$H_2=S_2$ & $[11/16,13/16]$ & $[9/16,11/16]$ & Source 2 and sensor 2\\
+$S_3$ & $[7/16,9/16]$ & $[11/16,13/16]$ & Central sensor\\\bottomrule
+\end{tabular}
+\end{table}
+
+The initial grid has 16 subdivisions per side, 512 triangles, and 225 free P1 degrees of freedom. Uniform refinement reaches 256 subdivisions per side. Adaptive runs use a bulk fraction of 0.5, with a target relative area gap of 0.5\% and a finite mesh budget. All reported strategies attain the target; their attained gaps differ because refinement occurs in discrete steps. The main study contains 89 solved mesh cases. The refinement indicator uses 65 angular directions, while reported areas use 361. A denser 5,761-angle check on the contrast-10 $32\times32$ case changes the band area by $2.09\times10^{-6}$ relatively. This is a numerical integration check on one representative case, not a rigorous uniform area certificate.
+
+ChatGPT (OpenAI) assisted the research formulation, code development, and verification design; the accompanying scripts were executed to obtain the reported values. The scope of AI assistance is recorded in the declaration at the end of this draft.
+
+The implementation uses Python 3.12, NumPy 2.3.5, SciPy 1.17.0, and scikit-fem 12.0.2 \cite{skfem2020}. Sparse direct factorizations are reused across right-hand sides. All matrices and quadrature evaluations use IEEE double precision. Across the main runs, the maximum free-row FE residual is $1.87\times10^{-14}$ and the maximum element-integrated divergence residual is $1.58\times10^{-15}$. These diagnostics support the numerical solves without enclosing roundoff by directed rounding.
+
+\subsection{Assembly and certificate checks}
+
+An affine harmonic patch test gives a maximum nodal error of $6.7\times10^{-16}$. A separate manufactured solution $u=x(1-x)y(1-y)$ uses its exact polynomial source and degree-six quadrature. It recovers the expected P1 $L^2$ and energy-seminorm orders, approximately two and one. This test verifies assembly and convergence; its quadratic source is not used to claim an RT$_0$ certificate without a data-oscillation term.
+
+The certificate itself is checked with $u=x(1-x)/2$, constant source 1, zero Dirichlet conditions on the vertical sides, and zero flux on the horizontal sides. With $J(u)=\int_\Omega u$, the exact value is $1/12$. Reconstruction fixes the normal flux to zero on the horizontal boundaries. Every interval at $n=8,16,32,64$ contains the exact output. The centered value agrees to roundoff in this special example, while the radius decreases quadratically. This observation is specific to the test and is not a general superconvergence claim.
+
+The supplementary checks also verify load superposition, reciprocity of collocated outputs, complementary-energy identities, and load-basis invariance. The latter uses an invertible source sum/difference basis and includes negative transformed coordinates. The center difference is $5.55\times10^{-17}$ and the quadratic-form difference is $5.20\times10^{-18}$.
+
+\figfull{Figure_09_Verification.pdf}{Independent verification. (a) P1 convergence for the manufactured polynomial solution, with first- and second-order guides. (b) Centered output intervals for the exact mixed-boundary solution $u=x(1-x)/2$. The zero line is the exact error and orange crosses show the raw P1 error. The mixed-boundary test imposes zero reconstructed normal flux where the Neumann condition is prescribed.}{fig:verification}
+
+\subsection{Independent spectral reference and finite-element references}
+
+For $c=1$, an independent double-sine-series reference is available. With orthonormal eigenfunctions $e_{ab}=2\sin(a\pi x)\sin(b\pi y)$, the response coefficients are
+\begin{equation}
+A_{mi}=\sum_{a,b\ge1}\frac{\widehat g_{m,ab}\widehat f_{i,ab}}{\pi^2(a^2+b^2)}.
+\end{equation}
+Appendix~\ref{app:spectral} gives the exact patch coefficients and a truncation bound. At $2048^2$ modes, the computed bound is at most $2.445\times10^{-9}$ per response entry. For every homogeneous mesh and sensor, all four vertices of the corresponding two-dimensional coefficient box lie inside the output-error ellipsoid \eqref{eq:ellipse}; the largest normalized quadratic value is 0.072846, below 1. Since both sets are convex, this vertex test covers the complete coefficient box and every load direction, subject to floating-point evaluation. It is stronger than merely inspecting selected angular samples.
+
+For $c=10$ and 100, a $512\times512$ P1 solve supplies a numerical reference. The largest response change from $n=256$ to $n=512$ is respectively $2.97\times10^{-4}$ and $3.36\times10^{-4}$ relative. These references remain approximations. All 89 main mesh cases contain the fine-reference radial boundary at the 361 sampled directions. One early comparison against the coarser $n=256$ homogeneous reference failed; the independent spectral solution showed that the reference error caused that discrepancy. This illustrates why a finite reference should not be substituted for the analytical enclosure argument.
+
+\section{Results}
+
+\subsection{Power-domain convergence and adaptive behavior}
+
+Figure~\ref{fig:convergence} shows the complete convergence sequences. The uncertainty band contracts for all reported strategies. At contrast 10, envelope marking reaches a 0.352\% area gap at 16,245 free P1 degrees of freedom; the multi-goal comparator reaches 0.344\% at 16,729. At contrast 100, the corresponding figures are 0.295\% at 13,040 and 0.302\% at 13,646. These differences are modest. At contrast 1, multi-goal refinement crosses the 0.5\% target with 17,652 free degrees of freedom, while envelope refinement requires an additional recorded step and reaches 28,072.
+
+\figfull{Figure_06_Convergence.pdf}{Complete main convergence sequences. The vertical quantity is the numerically integrated unresolved area divided by the inner admissible area. The dotted line is the 0.5\% target. All strategies use the full Gram certificate; only mesh selection differs. The homogeneous case retains the result unfavorable to envelope marking, and establishes that the new indicator is not consistently superior to the multi-goal comparator.}{fig:convergence}
+
+Table~\ref{tab:target} lists the first recorded target crossings. Uniform refinement crosses at 65,025 free degrees of freedom in each case and overshoots the tolerance substantially. These count ratios therefore do not measure equal-error speedups; the full curves are more informative. Recorded times cover assembly, solves, reconstruction, and defect integration. They exclude marking, refinement, angular queries, reference solves, and data writing, so they do not establish end-to-end wall-time superiority.
+
+\begin{table}[tbp]\centering\small
+\caption{First recorded crossing of the 0.5\% relative area-gap target. Counts refer only to free P1 degrees of freedom. The actual attained gaps expose refinement overshoot.}\label{tab:target}
+\begin{tabular}{llrr}\toprule
+Contrast & Strategy & Free P1 DOFs & Attained gap (\%)\\\midrule
+1 & Uniform & 65,025 & 0.245\\
+1 & Energy & 29,246 & 0.436\\
+1 & Multi-goal & 17,652 & 0.440\\
+1 & Envelope & 28,072 & 0.274\\\addlinespace
+10 & Uniform & 65,025 & 0.231\\
+10 & Energy & 14,771 & 0.456\\
+10 & Multi-goal & 16,729 & 0.344\\
+10 & Envelope & 16,245 & 0.352\\\addlinespace
+100 & Uniform & 65,025 & 0.157\\
+100 & Energy & 13,198 & 0.293\\
+100 & Multi-goal & 13,646 & 0.302\\
+100 & Envelope & 13,040 & 0.295\\\bottomrule
+\end{tabular}
+\end{table}
+
+\figfull{Figure_10_Target_Work.pdf}{Mesh-size comparison at the first recorded target crossing. (a) Free P1 degree-of-freedom counts. (b) The actual relative area gaps at those points. Uniform refinement overshoots the tolerance, and adaptive strategies differ in attained accuracy. Additional mixed-system unknowns and unmeasured workflow costs prevent interpretation of these bars as end-to-end speedup factors.}{fig:cost}
+
+\subsection{Same-mesh Gram ablation}
+
+The clearest repeatable gain concerns certificate aggregation. Figure~\ref{fig:ablation} evaluates both radii on exactly the same primal fields, adjoints, flux reconstructions, and meshes. On the final uniform meshes, the Gram-to-triangle uncertainty-area ratios are 0.794917, 0.773268, and 0.774722 for contrasts 1, 10, and 100. These correspond to reductions of 20.51\%, 22.67\%, and 22.53\%. Similar ratios persist across refinement. The result is consistent with the strict triangle inequality for the residual combinations, and is separate from the choice of adaptive strategy.
+
+The reduction of the \emph{uncertainty band} must be distinguished from an increase of the physical allowable power region. The exact region is unchanged by the estimator. The sharper bound increases what can be accepted by the current computation and decreases what remains unresolved. As both bounds converge, the absolute difference between their inner regions decreases.
+
+To perturb the geometry, the second heater and its collocated sensor are shifted left by $2/16$ while the remaining setup is held fixed. On the $64\times64$ grid, the uncertainty-area ratio is 0.805371, a 19.46\% reduction. This provides a limited source-separation check; it is not a broad industrial geometry validation.
+
+\figfull{Figure_07_Gram_Ablation.pdf}{Controlled certificate ablation. Both methods reuse identical finite-element fields and equilibrated fluxes. (a) Percentage reduction of the unresolved area from retaining the full residual Gram matrix. (b) Original and shifted-source geometries at three identical structured mesh resolutions. The comparison isolates aggregation of error information from changes in mesh selection.}{fig:ablation}
+
+\subsection{Four-source extension}
+
+Two additional normalized source patches are introduced:
+\begin{equation}
+\begin{aligned}
+H_3&=[3/16,5/16]\times[2/16,4/16],\\
+H_4&=[11/16,13/16]\times[1/16,3/16].
+\end{aligned}
+\end{equation} Each source has a collocated average-temperature sensor. The four limits are $(0.12,0.10,0.11,0.09)$. Conductivity contrast is 10. The study draws 2,048 simplex samples from a Dirichlet distribution with concentration vector $(1,1,1,1)$ and seed 20261205, then adds the four coordinate directions. The sample distribution is a benchmark choice, not a probabilistic model of actual operation.
+
+On the $64\times64$ grid, the median Gram-to-triangle radius ratio is 0.616556, giving a 38.34\% median reduction. The median ratio of radial capacity widths is 0.616502. The smallest radius ratio is 0.505077; the maximum is 1 at coordinate directions. All sampled outputs and capacities include the $256\times256$ P1 reference. The analytical all-load certificate continues to follow from Proposition~\ref{prop:ellipsoid}; the sampled reference comparison is a separate implementation check.
+
+\figfull{Figure_08_Four_Source_Study.pdf}{Four-source extension at contrast 10. (a) Source and sensor geometry. (b) Distribution of interval-radius ratios for 2,052 sampled load directions. (c) Radial capacity widths from the same fields, with the equality line shown dashed. The median radius reduction is 38.34\%; pure single-source directions retain equality. No four-dimensional volume estimate or mesh-adaptivity superiority is inferred from this directional study.}{fig:four}
+
+\section{Discussion and limitations}
+
+\subsection{What is gained by the matrix certificate?}
+
+The offline certificate retains an entire family of residual combinations with a small amount of additional storage. It supports arbitrary admissible power queries, conic inner constraints for optimization, and a clear unresolved category. Its algebraic dominance over triangle aggregation is unconditional for the same center and reconstructions. The measured gain depends on source geometry, residual alignment, output sensitivity, and power direction. With $q$ equally weighted mutually orthogonal equal-norm defects, the norm ratio is $1/\sqrt q$; aligned defects yield no gain. The four-source findings reflect this geometric mechanism rather than an added approximation model.
+
+The coefficient ellipsoid also clarifies what a plot establishes. A finite set of angle evaluations cannot prove an all-load bound. The projection argument can, and the homogeneous spectral-box check provides an additional independent numerical test of that stronger statement. Reparameterization invariance is useful when the same physical loads are expressed through grouped or sum/difference modes, provided the physical cone is transformed consistently.
+
+\subsection{Why envelope marking does not dominate here}
+
+The proposed indicator spends refinement where a local reduction of the current certificate radius is most valuable to the power-domain area. This connects a numerical operation to a design object. However, the main geometry uses a small number of nearby, partly collocated outputs; much of the work needed by envelope and multi-goal indicators is consequently shared. The frozen-center approximation omits changes of interval centers and active sensors. Discrete bulk-refinement steps also cause tolerance overshoot. These effects are compatible with the near-equal heterogeneous results and the inferior target-crossing count in the homogeneous case. Establishing a robust adaptive advantage requires more diverse constraints and geometries, cost-aware local reconstruction, and a stronger convergence analysis.
+
+\subsection{Scope of certification}
+
+The mathematical guarantees concern discretization of the stated PDE. They exclude modeling error, uncertain material data, unknown boundary temperatures, and measurement error. The constraints apply to regional averages, not pointwise maxima. The steady, linear, fixed-operator model does not directly cover transient peaks, thermal runaway, radiative exchange, changing contact conditions, or geometry optimization. The scalar conductivity assumption could be generalized analytically to uniformly positive definite tensors with consistent weighted inner products; that extension is not tested here.
+
+The implementation is not an outward-rounded verified-computing solver. Flux equilibrium, matrix integration, Gram assembly, and spectral sums are evaluated in double precision. Small algebraic residuals and independent checks are reported transparently. Strict machine-level certificates would require enclosing these numerical errors or verified linear algebra. A materially indefinite Gram matrix is treated as an error; only the tiny numerical floor in evaluating nonnegative quadratic forms is guarded against roundoff. Cancellation-aware residual evaluation deserves attention for larger or nearly dependent source bases \cite{casenave2014}.
+
+The global mixed reconstruction is suitable for this reproducible prototype but adds considerable offline cost. Local equilibrated reconstructions are a natural development, especially for large three-dimensional meshes and high contrast \cite{cai2012}. The current experiments do not establish dimension-independent efficiency, polynomial-degree robustness, or an advantage over optimized industrial thermal solvers.
+
+\section{Conclusions}
+
+This study formulates a residual-Gram representation of equilibrated output bounds for thermal power-domain analysis. A coefficient-error ellipsoid supports continuum-of-loads intervals, a convex inner admissible set, explicit capacity brackets, basis invariance, and a precise comparison with scalar bound aggregation. An envelope-area sensitivity supplies an interpretable adaptive refinement heuristic.
+
+The reproducible computations show a stable 20--23\% reduction in two-source uncertainty-band area on the reported final uniform meshes and a 38.34\% median radius reduction in a four-source directional study. These improvements reuse the same discrete fields. Independent exact and spectral checks support the bound implementation. All adaptive strategies use fewer free P1 unknowns at the first recorded tolerance crossing than the tested uniform sequence. The envelope indicator shows performance comparable to the chosen multi-goal comparator and no consistent dominance.
+
+The immediate result is a computational prototype for regional mean-temperature constraints supported by independent checks. Further work should address machine-verified arithmetic, local reconstruction, noncollocated sensor collections, realistic cooling boundaries, and higher-dimensional or transient engineering models. Those developments would strengthen both the methodological distinction and the engineering evidence needed for a mature journal submission.
+
+\section*{Data and code availability}
+The accompanying source archive contains the complete Python solver, verification scripts, pinned dependencies, JSON/CSV metrics, mesh and field arrays, figure-generation code, vector figures, and this \LaTeX{} source. The principal execution order is \texttt{run\_all.py}, followed by \texttt{make\_figures.py}. The numerical pipeline uses the specified synthetic geometry and openly available Python packages. Recorded times are environment dependent. The reference full-field files and upgraded response references are explicitly distinguished in the archive README.
+
+\appendix
+\section{Independent spectral response and truncation bound}
+\label{app:spectral}
+
+For a rectangle $B=[a,b]\times[c,d]$ of area $|B|$ and profile $f_B=|B|^{-1}\mathbf{1}_B$, the coefficient in the orthonormal sine basis is
+\begin{equation}
+\widehat f_{B,mn}=\frac{2}{|B|}
+\frac{\cos(m\pi a)-\cos(m\pi b)}{m\pi}
+\frac{\cos(n\pi c)-\cos(n\pi d)}{n\pi}.
+\end{equation}
+Truncate both indices at $N$. Let
+\begin{equation}
+\epsilon_B^2=|B|^{-1}-\sum_{m,n\le N}\widehat f_{B,mn}^2.
+\end{equation}
+Parseval gives the squared norm of the omitted coefficients. Since every omitted eigenvalue is at least $\pi^2[(N+1)^2+1]$, Cauchy--Schwarz yields
+\begin{equation}
+|A_{si}-A_{si}^{(N)}|
+\le\frac{\epsilon_{H_i}\epsilon_{S_s}}{\pi^2[(N+1)^2+1]}.
+\label{eq:spectral-tail}
+\end{equation}
+The right-hand side is an exact-arithmetic bound, with its numerical ingredients evaluated in double precision here. For $N=2048$, the main homogeneous response matrix is
+\begin{equation}
+A^{(2048)}=\begin{bmatrix}
+0.304844925292&0.036105812571\\
+0.036105812571&0.312867740294\\
+0.096297085807&0.091505096453
+\end{bmatrix},
+\end{equation}
+and every entry has a computed bound below $2.445\times10^{-9}$. Each row defines a two-dimensional coefficient box about the displayed approximation. Testing its four vertices in \eqref{eq:ellipse} is sufficient for box containment because the ellipsoid is convex. This check is applied independently to every homogeneous mesh and sensor.
+
+\section{Reproducibility and interpretation of saved metrics}
+
+\begin{longtable}{p{0.34\linewidth}p{0.60\linewidth}}
+\toprule Saved item & Purpose and interpretation\\\midrule\endhead
+\texttt{fem\_envelope.py} & Main fitted P1/RT$_0$ implementation, four mesh strategies, original validation tests.\\
+\texttt{supplementary.py} & Additional uniform level, upgraded finite references, shifted heater, four sources, exact mixed-boundary certificate.\\
+\texttt{independent\_checks.py} & Fourier series and tail bound, coefficient-ellipsoid containment, basis invariance, complementary identity, angle-resolution check.\\
+\texttt{convergence.json/csv} & All 89 main mesh cases; both Gram and triangle metrics use the same fields.\\
+\texttt{reference\_c*.npz} & Full fields on $n=256$, retained for visualization.\\
+\texttt{reference\_response\_c*.npz} & Upgraded $n=512$ response references. Their metadata are also in the corresponding JSON files.\\
+\texttt{time\_total} & Historical key for assembly, solve, reconstruction, and defect-integration time only. The exported descriptive alias is \texttt{assembly\_solve\_seconds}.\\
+\texttt{make\_figures.py} & Regenerates ten figures in PDF, SVG, and PNG from saved numerical data.\\\bottomrule
+\end{longtable}
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This draft was developed using ChatGPT (OpenAI) for literature scoping, mathematical formulation, code generation, numerical cross-checks, plotting-script development, and manuscript preparation. All reported numerical values were obtained by executing the supplied finite-element or spectral scripts; the figures were produced programmatically from the stated model or computed data. This document remains a research draft. Independent review and the final responsibility statement must be completed by the submitting researchers after they have verified the analysis, software, references, and conclusions. No completed human-author validation or journal submission is asserted here.
+
+\begin{thebibliography}{99}\small
+\bibitem{ainsworth2012} M. Ainsworth and R. Rankin, Guaranteed computable bounds on quantities of interest in finite element computations, \emph{International Journal for Numerical Methods in Engineering} 89 (2012) 1605--1634. \href{https://doi.org/10.1002/nme.3276}{doi:10.1002/nme.3276}.
+\bibitem{mozolevski2015} I. Mozolevski and S. Prudhomme, Goal-oriented error estimation based on equilibrated-flux reconstruction for finite element approximations of elliptic problems, \emph{Computer Methods in Applied Mechanics and Engineering} 288 (2015) 127--145. \href{https://doi.org/10.1016/j.cma.2014.09.025}{doi:10.1016/j.cma.2014.09.025}.
+\bibitem{pares2021} N. Par\'es, N. C. Nguyen, P. D\'iez, and J. Peraire, A posteriori goal-oriented bounds for the Poisson problem using potential and equilibrated flux reconstructions: Application to the hybridizable discontinuous Galerkin method, \emph{Computer Methods in Applied Mechanics and Engineering} 386 (2021) 114088. \href{https://doi.org/10.1016/j.cma.2021.114088}{doi:10.1016/j.cma.2021.114088}.
+\bibitem{prager1947} W. Prager and J. L. Synge, Approximations in elasticity based on the concept of function space, \emph{Quarterly of Applied Mathematics} 5 (1947) 241--269. \href{https://doi.org/10.1090/qam/25902}{doi:10.1090/qam/25902}.
+\bibitem{sen2006} S. Sen, K. Veroy, D. B. P. Huynh, S. Deparis, N. C. Nguyen, and A. T. Patera, ``Natural norm'' a posteriori error estimators for reduced basis approximations, \emph{Journal of Computational Physics} 217 (2006) 37--62. \href{https://doi.org/10.1016/j.jcp.2006.02.012}{doi:10.1016/j.jcp.2006.02.012}.
+\bibitem{yano2015} M. Yano, A reduced basis method with exact-solution certificates for steady symmetric coercive equations, \emph{Computer Methods in Applied Mechanics and Engineering} 287 (2015) 290--309. \href{https://doi.org/10.1016/j.cma.2015.01.003}{doi:10.1016/j.cma.2015.01.003}.
+\bibitem{yano2016} M. Yano, A minimum-residual mixed reduced basis method: Exact residual certification and simultaneous finite-element reduced-basis refinement, \emph{ESAIM: Mathematical Modelling and Numerical Analysis} 50 (2016) 163--185. \href{https://doi.org/10.1051/m2an/2015039}{doi:10.1051/m2an/2015039}.
+\bibitem{casenave2014} F. Casenave, A. Ern, and T. Leli\`evre, Accurate and online-efficient evaluation of the a posteriori error bound in the reduced basis method, \emph{ESAIM: Mathematical Modelling and Numerical Analysis} 48 (2014) 207--229. \href{https://doi.org/10.1051/m2an/2013097}{doi:10.1051/m2an/2013097}.
+\bibitem{qian2017} E. Qian, M. Grepl, K. Veroy, and K. Willcox, A certified trust region reduced basis approach to PDE-constrained optimization, \emph{SIAM Journal on Scientific Computing} 39 (2017) S434--S460. \href{https://doi.org/10.1137/16M1081981}{doi:10.1137/16M1081981}.
+\bibitem{endtmayer2019} B. Endtmayer, U. Langer, and T. Wick, Multigoal-oriented error estimates for non-linear problems, \emph{Journal of Numerical Mathematics} 27 (2019) 215--236. \href{https://doi.org/10.1515/jnma-2018-0038}{doi:10.1515/jnma-2018-0038}.
+\bibitem{mell2023} L. Mell, V. Rey, and F. Schoefs, Support vectors machines for the estimation of probability of failure: Multifidelity classifiers built from a posteriori discretization error estimators, \emph{Structural Safety} 102 (2023) 102321. \href{https://doi.org/10.1016/j.strusafe.2023.102321}{doi:10.1016/j.strusafe.2023.102321}.
+\bibitem{dorfler1996} W. D\"orfler, A convergent adaptive algorithm for Poisson's equation, \emph{SIAM Journal on Numerical Analysis} 33 (1996) 1106--1124. \href{https://doi.org/10.1137/0733054}{doi:10.1137/0733054}.
+\bibitem{skfem2020} T. Gustafsson and G. D. McBain, scikit-fem: A Python package for finite element assembly, \emph{Journal of Open Source Software} 5 (2020) 2369. \href{https://doi.org/10.21105/joss.02369}{doi:10.21105/joss.02369}.
+\bibitem{cai2012} Z. Cai and S. Zhang, Robust equilibrated residual error estimator for diffusion problems: Conforming elements, \emph{SIAM Journal on Numerical Analysis} 50 (2012) 151--170. \href{https://doi.org/10.1137/100803857}{doi:10.1137/100803857}.
+\end{thebibliography}
+\end{document}

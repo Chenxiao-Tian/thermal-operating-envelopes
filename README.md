@@ -1,5 +1,45 @@
 # Shared Ritz enrichment for nested finite-element thermal operating envelopes
 
+## Paper and materials
+
+[**Revised paper (PDF)**](deliverables/Thermal_Operating_Envelopes.pdf) ·
+[Chinese review and revision report](deliverables/Review_and_Revision_CN.pdf) ·
+[Highlights](deliverables/Highlights.docx) ·
+[Editable manuscript](manuscript/Thermal_Operating_Envelopes_Revised.tex)
+
+[Research guide](deliverables/Research_Guide_CN.pdf) ·
+[Original meta-prompt](deliverables/Meta_Prompt.md) ·
+[Citation](CITATION.cff) ·
+[Package contents](deliverables/Package_Contents.md)
+
+[**Download the complete v1.0.0 materials**](https://github.com/Chenxiao-Tian/thermal-operating-envelopes/releases/tag/v1.0.0)
+
+This repository includes **all archived numerical arrays**, the complete code,
+all 18 figure groups, and the current manuscript deliverables. The revised
+manuscript is the primary paper; the earlier manuscript and research guide
+remain available as historical supporting material.
+
+![Shared potential and flux corrections for three Robin cooling strengths](figures/Figure_15_Two_Field_Updates.png)
+
+*Alternating shared corrections reduce the measured capacity uncertainty beyond
+the fixed-flux potential-only floor. The manuscript also reports the faster
+batched comparator and the limits of ordinary floating-point verification.*
+
+To regenerate the revised experiments and figures, install `requirements.txt`
+and run `python run_revision.py`. To redraw the revised figures directly from
+the included arrays, run `python make_revision_figures.py`. Detailed commands,
+assumptions, dataset descriptions and timing qualifications follow below.
+
+**Archive provenance.** [Archive_Manifest.json](deliverables/Archive_Manifest.json)
+is preserved unchanged as the manifest of the original complete source ZIP.
+Repository-only additions to this README, citation and Git configuration, and
+the packaging helper's directory setup were made afterward; that archived
+manifest is not a checksum manifest for these later repository changes. All
+research arrays, manuscript sources, figures and manuscript deliverables retain
+their original bytes.
+
+---
+
 This package accompanies the revised research manuscript
 `manuscript/Thermal_Operating_Envelopes_Revised.tex`. It contains executable
 finite-element experiments, original and revised numerical datasets, independent
@@ -31,17 +71,17 @@ spatial correction to all source and adjoint fields**. For a unit-energy
 potential mode, with residual coefficients b, the complete defect Gram and
 output center update as
 
-\[
+$$
 S^+=S-bb^T,\qquad
 C^+=C+\tfrac12 b_{\rm dual}b_{\rm primal}^T.
-\]
+$$
 
 A shared divergence-free flux mode has the corresponding updates
 
-\[
+$$
 S^+=S-gg^T,\qquad
 C^+=C-\tfrac12 g_{\rm dual}g_{\rm primal}^T.
-\]
+$$
 
 The opposite center signs are essential. Under the stated exact-equilibrium,
 conformity and exact-inner-product assumptions, every successive output
@@ -184,10 +224,10 @@ retain their direction arrays or generation seeds.
 
 The main scalar objective averages
 
-\[
+$$
 (\lambda_{\rm out}-\lambda_{\rm in})/
 \lambda_{\rm in}^{(0)}
-\]
+$$
 
 over the evaluation directions. Its denominator is fixed at the initial inner
 capacity. It is not an eight-dimensional volume. This workload objective is

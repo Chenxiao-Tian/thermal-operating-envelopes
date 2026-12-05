@@ -1,0 +1,32 @@
+{
+  "basis_T": [
+    [
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      -1.0
+    ]
+  ],
+  "max_abs_center_difference": 5.551115123125783e-17,
+  "max_abs_primal_variance_difference": 5.204170427930421e-18,
+  "transformed_coordinate_negative_count": 180,
+  "gram_complementary_identity_max_abs_error": 7.771561172376096e-16,
+  "primal_self_dual_compliance_identity_abs_errors": [
+    2.220446049250313e-16,
+    2.7755575615628914e-16
+  ],
+  "divergence_L2_residual_per_rhs": [
+    2.1797139058101067e-14,
+    2.0714296713033355e-14,
+    2.1797139058101067e-14,
+    2.0714296713033355e-14,
+    3.660911813147672e-14
+  ],
+  "max_algebraic_center_correction": 3.950066677600422e-16,
+  "G_min_eigenvalue": 0.009977765347417785,
+  "area_gap_361": 0.014331168245024006,
+  "area_gap_5761": 0.014331138362387502,
+  "area_gap_relative_angular_difference": 2.0851544202930626e-06
+}

@@ -1,0 +1,353 @@
+\section{Shared enrichment and nested certificates}\label{sec:ritz}
+
+The residual-Gram representation permits a common spatial correction to improve
+every source and adjoint approximation simultaneously. This section derives the
+resulting matrix updates, identifies correction directions with a guaranteed
+endpoint benefit, and characterizes the limitation of retaining the original
+fluxes. The statements concern exact arithmetic, admissible equilibrated fluxes,
+and exact inner products. They do not require a particular greedy selection rule.
+
+\subsection{Energy geometry and the complete defect matrix}
+
+For the Robin formulation, introduce
+\begin{equation}
+\mathcal H=L^2(\Omega)^d\times L^2(\Gamma_R),\qquad
+\mathcal Yv=(k^{1/2}\nabla v,h^{1/2}v),\qquad
+\ip{\mathcal Yv}{\mathcal Yw}=a(v,w).
+\label{ritz:energy-map}
+\end{equation}
+The boundary component is omitted when $\Gamma_R$ is empty. Flux traces entering
+this product space are assumed square integrable. Equilibration and integration
+by parts give, for every admissible test function $v$,
+\begin{equation}
+\ip{r_i}{\mathcal Yv}=-R_i(v),\qquad
+\ip{s_m}{\mathcal Yv}=-R_m^*(v),\qquad
+R_m^*(v)=J_m(v)-a(z_{h,m},v).
+\label{ritz:residual-pairing}
+\end{equation}
+These identities include the Robin contribution to both the bilinear form and
+the load. They hold for arbitrary conforming approximations, rather than only
+for exact Galerkin solutions.
+
+Collect all defects as $v_i=r_i$ for $i\le q$ and $v_{q+m}=s_m$, and define
+\begin{equation}
+S_{\alpha\beta}=\ip{v_\alpha}{v_\beta},\qquad
+G=S_{1:q,1:q},\qquad \eta_m^2=S_{q+m,q+m}.
+\label{ritz:full-gram}
+\end{equation}
+Let $C$ denote the residual-corrected center defined previously. Write the
+corresponding output endpoints as
+\begin{equation}
+L_m(p)=C_mp-\rho_m(p),\quad U_m(p)=C_mp+\rho_m(p),\quad
+\rho_m(p)=\tfrac12\eta_m e(p),\quad e(p)=\sqrt{p^TGp}.
+\label{ritz:endpoints}
+\end{equation}
+
+\subsection{A shared conforming correction}
+
+\begin{proposition}[Rank-one update]\label{ritz:prop-rank-one}
+Let $\phi\in V$ satisfy $a(\phi,\phi)=1$. Define
+\begin{equation}
+b_i^u=R_i(\phi),\qquad b_m^z=R_m^*(\phi),\qquad
+b=((b^u)^T,(b^z)^T)^T,
+\label{ritz:coefficients}
+\end{equation}
+and, with all fluxes unchanged, set
+\begin{equation}
+u_{h,i}^+=u_{h,i}+b_i^u\phi,\qquad
+z_{h,m}^+=z_{h,m}+b_m^z\phi.
+\label{ritz:state-update}
+\end{equation}
+The complete defect matrix and center obey
+\begin{equation}
+S^+=S-bb^T,\qquad
+C^+=C+\tfrac12 b^z(b^u)^T.
+\label{ritz:rank-one}
+\end{equation}
+In particular, $G^+=G-b^u(b^u)^T$ and
+$(\eta_m^+)^2=\eta_m^2-(b_m^z)^2$.
+\end{proposition}
+
+\begin{proof}
+Since $\norm{\mathcal Y\phi}=1$, \eqref{ritz:residual-pairing} implies
+\begin{equation}
+r_i^+=r_i+b_i^u\mathcal Y\phi
+=r_i-\ip{r_i}{\mathcal Y\phi}\mathcal Y\phi,
+\label{ritz:projection}
+\end{equation}
+and the same projection applies to every $s_m$. This proves the Gram update.
+For the center, the change in
+$J_m(u_{h,i})+R_i(z_{h,m})$ is $b_i^ub_m^z$, whereas the defect cross term
+changes by $-b_i^ub_m^z$. Its coefficient of one half therefore gives the
+second identity in \eqref{ritz:rank-one}. Retaining the algebraic residual
+correction is essential to this argument for non-Galerkin starting fields.
+\end{proof}
+
+\begin{corollary}[All-load interval nesting]\label{ritz:cor-nesting}
+Every update in Proposition~\ref{ritz:prop-rank-one} satisfies
+\begin{equation}
+L_m(p)\le L_m^+(p)\le J_m(u(p))\le U_m^+(p)\le U_m(p)
+\quad\text{for all }p\in\mathbb R^q\text{ and every }m.
+\label{ritz:nesting}
+\end{equation}
+Consequently, inner admissible sets increase, outer sets decrease, and radial
+capacity brackets are nested on the physical load cone.
+\end{corollary}
+
+\begin{proof}
+For fixed $p,m$ with $e=e(p)>0$ and $z=\eta_m>0$, put
+$x=(b^u)^Tp/e$ and $y=b_m^z/z$. Orthogonal projection gives $|x|,|y|\le1$.
+The center changes by $ezxy/2$, while the new radius is
+$ez\sqrt{(1-x^2)(1-y^2)}/2$. Cauchy--Schwarz gives
+\begin{equation}
+|xy|+\sqrt{(1-x^2)(1-y^2)}\le1,
+\label{ritz:two-dimensional-cs}
+\end{equation}
+which proves both endpoint inequalities. If either norm vanishes, its projection
+coefficient also vanishes and the conclusion follows directly.
+\end{proof}
+
+The vector $\phi$ need not be orthogonal to earlier corrections for this
+one-step result. Energy orthogonalization is nevertheless useful: it prevents
+repeated corrections and identifies the accumulated update with a Ritz
+projection onto a growing common space. More generally, for a correction basis
+$\{w_\alpha\}$ with energy matrix $K_W$ and residual evaluation matrix $B_W$,
+the correction Gram matrix is $E=B_W^TK_W^{-1}B_W$. The block version is
+\begin{equation}
+S^+=S-E,\qquad C^+=C+\tfrac12E_{\rm dual,primal}.
+\label{ritz:block-update}
+\end{equation}
+Nested correction spaces therefore give nested certificates. Full fine-space
+Ritz corrections bound what this conforming enrichment family can attain with
+the original fluxes; they supply a saturation comparator, not an exact PDE
+solution. Nesting also makes any fixed nonnegative weighted sum of finite
+directional widths nonincreasing. In two load dimensions, the same holds for
+the exact unresolved area and its positive-weight quadrature.
+
+The update preserves the original small-matrix representation: each new upper
+constraint remains a linear function plus a seminorm defined by a positive
+semidefinite Gram matrix. The inner admissible set therefore remains
+second-order-cone representable, without accumulating separate certificates
+from all previous iterations. Neither the center matrix nor its individual
+entries need vary monotonically. It is the simultaneous change of the center
+and radius that establishes endpoint nesting. This distinction is relevant
+when a correction improves one endpoint much more than the other.
+
+\subsection{Endpoint improvement and one-solve correction directions}
+
+For the normalized coefficients in the preceding proof, the exact endpoint
+improvements are
+\begin{align}
+\Delta U_m&:=U_m-U_m^+
+=\rho_m\left[1-xy-\sqrt{(1-x^2)(1-y^2)}\right],\nonumber\\
+\Delta L_m&:=L_m^+-L_m
+=\rho_m\left[1+xy-\sqrt{(1-x^2)(1-y^2)}\right].
+\label{ritz:exact-gains}
+\end{align}
+The arithmetic--geometric mean inequality gives computable guarantees
+\begin{equation}
+\Delta U_m\ge\tfrac14ez(x-y)^2,\qquad
+\Delta L_m\ge\tfrac14ez(x+y)^2.
+\label{ritz:gain-lower-bounds}
+\end{equation}
+Indeed, $\sqrt{(1-x^2)(1-y^2)}\le1-(x^2+y^2)/2$.
+These bounds also identify the leading quadratic improvements for small
+projection coefficients.
+
+\begin{proposition}[Ritz maximizer of the guaranteed gain]
+\label{ritz:prop-optimizer}
+Fix a load $p$, an output $m$, and a finite-dimensional eligible correction
+space $W_f\subset V$, with $e(p),\eta_m>0$. Define $R_p=\sum_i p_iR_i$ and
+\begin{equation}
+\ell_U(v)=\frac{R_p(v)}{e(p)}-\frac{R_m^*(v)}{\eta_m},\qquad
+\ell_L(v)=\frac{R_p(v)}{e(p)}+\frac{R_m^*(v)}{\eta_m}.
+\label{ritz:target-functionals}
+\end{equation}
+For $s\in\{U,L\}$, solve one Ritz problem
+\begin{equation}
+a(\psi_s,v)=\ell_s(v)\quad\forall v\in W_f.
+\label{ritz:target-solve}
+\end{equation}
+If $\psi_s\ne0$, then $\phi_s=\psi_s/\norm{\psi_s}_a$ maximizes the
+corresponding lower bound in \eqref{ritz:gain-lower-bounds} among all
+unit-energy vectors in $W_f$. The guaranteed endpoint improvement is at least
+\begin{equation}
+\tfrac14e(p)\eta_m\norm{\psi_s}_a^2.
+\label{ritz:optimal-lower-bound}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For a unit-energy candidate $\phi$, $x-y=\ell_U(\phi)$ and
+$x+y=\ell_L(\phi)$. Riesz representation gives
+$\sup_{\norm{\phi}_a=1,\,\phi\in W_f}|\ell_s(\phi)|^2
+=\norm{\psi_s}_a^2$, attained by the stated normalized vector.
+Substitution in \eqref{ritz:gain-lower-bounds} proves the claim.
+\end{proof}
+
+Thus a difference of normalized residuals targets a smaller upper temperature
+bound, whereas their sum targets a larger lower bound. One spatial solve
+supplies the shared correction; its coefficients for all other sources and
+outputs require residual evaluations. The proposition optimizes a guaranteed
+gain surrogate for one endpoint. It does not establish optimality for the exact
+gain, the complete operating set, or a sequence of greedy choices. An inexact
+Ritz solve still supplies a permissible normalized conforming vector for
+Corollary~\ref{ritz:cor-nesting}, but need not attain the optimizer above.
+
+\subsection{Finite-space construction and stable evaluation}
+
+Suppose the current fields are Galerkin on a common space $V_c$ contained in a
+fine space $V_f$. Both residuals in \eqref{ritz:target-functionals} vanish on
+$V_c$. Consequently, the Ritz representative computed in $V_f$ is
+energy-orthogonal to $V_c$: choosing $v\in V_c$ in
+\eqref{ritz:target-solve} gives $a(\psi_s,v)=0$. The eligible space may thus be
+understood as the orthogonal complement of the current approximation space
+inside $V_f$. With arbitrary starting fields this orthogonality is not
+automatic. One may either construct the desired complement explicitly or
+allow the whole fine space; the latter choice still satisfies the update and
+nesting propositions. In an implementation, orthogonalization must precede
+normalization and the final residual evaluations defining $b$.
+
+There is also a finite-dimensional saturation structure. Let $E_\alpha\in V_f$
+be the fine Ritz representative of each initial primal or adjoint residual.
+Every initial target right-hand side is a linear combination of those
+residuals, so its representative belongs to
+$\operatorname{span}\{E_1,\ldots,E_{q+M}\}$. After a correction, a residual
+changes by the energy functional of that correction, which belongs to the
+same span. Induction shows that all subsequent target representatives remain
+in this space. Thus at most $q+M$ independent correction vectors are needed
+to represent the full fine Ritz correction family. A particular selection
+rule need not discover them efficiently or exhaust that span; a vanishing
+selected direction is not proof that every other target has saturated.
+
+The rank-one identities provide inexpensive exact-arithmetic updates, but
+repeatedly subtracting positive matrices can lose relative accuracy when the
+remaining defects become small. A stable implementation can retain the
+accepted spatial vectors and reconstruct the current conforming fields, then
+evaluate their defects directly against the original fluxes on a common
+integration mesh. The volume and Robin components must use the same signs,
+weights, and coefficient representation as the original certificate. Fitted
+polynomial data permit exact-order quadrature on a common refinement. The
+center can then be recomputed from its output, residual, and defect-cross
+terms rather than accumulated only through rank-one changes.
+
+For example, form a matrix $\mathsf D$ whose columns contain the scaled defect
+values multiplied by square roots of quadrature weights. Direct evaluation
+gives $S=\mathsf D^T\mathsf D$. A thin QR factorization of the primal columns,
+$\mathsf D_u=\mathsf Q\mathsf R$, permits evaluation of
+$e(p)=\norm{\mathsf Rp}_2$ without cancellation in a quadratic-form expansion.
+The factor preserves the Gram geometry, including dependent source modes.
+Disagreement between direct recomputation and the update identities is a
+numerical diagnostic. A materially indefinite Gram matrix must not be
+silently repaired and interpreted as a valid enclosure.
+
+These constructions distinguish the number of accepted spatial corrections
+from the total computational cost. A target Ritz problem uses one fine-space
+right-hand side after an energy-matrix factorization, while evaluating the
+coefficients updates all source and adjoint fields. Orthogonalization, residual
+evaluation, defect integration, and any trial directions that are rejected
+remain additional work. Conversely, a batch solve for all fine Ritz
+representatives can exploit the same factorization. The algebraic rank bound
+and the nesting theorem alone do not establish which strategy is faster.
+
+\subsection{Capacity targets, switching, and fixed-flux saturation}
+
+For positive directional coefficients and threshold $t_m$, the selected
+sensor's inner-capacity increase and outer-capacity decrease are respectively
+\begin{equation}
+\delta_m=\frac{t_m\Delta U_m}{U_m(U_m-\Delta U_m)},\qquad
+\epsilon_m=\frac{t_m\Delta L_m}{L_m(L_m+\Delta L_m)}.
+\label{ritz:capacity-gains}
+\end{equation}
+The overall capacities take minima over sensors. If $m$ is an old active inner
+constraint, its increase $\delta_m$ is an upper bound on the overall increase.
+If its old separation from the other constraints is $\gamma$, nesting supplies
+the lower bound $\min(\delta_m,\gamma)$. At a tie this lower bound can vanish.
+For an old active outer constraint, $\epsilon_m$ is a lower bound on the overall
+outer-capacity decrease. Recomputing all small-matrix constraints after each
+update handles switching without freezing the active index.
+
+The convergence limit with fixed fluxes need not have zero width. Let $P$ be
+the orthogonal projection onto the closed energy-gradient space
+$\mathcal YV$. Even exact conforming fields leave defects
+\begin{equation}
+r_i^\infty=(I-P)r_i,\qquad s_m^\infty=(I-P)s_m,
+\label{ritz:flux-floor}
+\end{equation}
+which represent the remaining flux errors. The limiting center is
+$A_{mi}+\ip{r_i^\infty}{s_m^\infty}/2$ and the radius retains the product of
+their norms. In the compliant case, with identical load and output functionals
+and identical primal and adjoint approximations, $x=y$ for every conforming
+correction. Equation~\eqref{ritz:exact-gains} then gives $\Delta U_m=0$:
+the complementary upper bound is unchanged, although the lower bound can
+improve. A zero difference-mode right-hand side is therefore an exact
+obstruction, not necessarily a failed linear solve. Flux improvement is
+required to reduce this part of the certificate.
+
+\subsection{Shared solenoidal corrections and nested flux refresh}
+
+A flux correction supplies the complementary projection. Let
+$\psi\in H(\operatorname{div},\Omega)$ have zero divergence and zero normal
+trace on any prescribed-flux boundary. Its augmented representation is
+\begin{equation}
+\zeta=(k^{-1/2}\psi,-h^{-1/2}\psi\cdot n),\qquad
+\ip{\zeta}{\mathcal Yv}=0\quad\forall v\in V.
+\label{ritz:solenoidal-map}
+\end{equation}
+The orthogonality follows by integration by parts, using homogeneous test
+values on the Dirichlet boundary. Assume $\norm{\zeta}=1$.
+
+\begin{proposition}[Shared flux correction]\label{ritz:prop-flux}
+Set $g_i^u=\ip{r_i}{\zeta}$, $g_m^z=\ip{s_m}{\zeta}$, and
+$g=((g^u)^T,(g^z)^T)^T$. Keep the conforming fields fixed and update the
+physical fluxes by
+\begin{equation}
+\tau_{h,i}^+=\tau_{h,i}-g_i^u\psi,\qquad
+\sigma_{h,m}^+=\sigma_{h,m}-g_m^z\psi.
+\label{ritz:flux-update}
+\end{equation}
+They remain admissible, and
+\begin{equation}
+S^+=S-gg^T,\qquad C^+=C-\tfrac12g^z(g^u)^T.
+\label{ritz:flux-gram-update}
+\end{equation}
+All output intervals are nested for every load vector.
+\end{proposition}
+
+\begin{proof}
+The zero divergence and prescribed normal trace preserve equilibrium.
+The new defects are $r_i-g_i^u\zeta$ and $s_m-g_m^z\zeta$, giving the Gram
+update by orthogonal projection. The state-dependent part of the center is
+unchanged, so its half cross term changes by $-g_i^ug_m^z/2$.
+The absolute center displacement and new radius satisfy
+\eqref{ritz:two-dimensional-cs}, proving nesting.
+\end{proof}
+
+The center shift has the opposite sign to conforming enrichment. Accordingly,
+a normalized sum targets upper-endpoint reduction for flux corrections, and a
+difference targets lower-endpoint increase. The relevant Riesz problem is now
+restricted to the admissible divergence-free flux space.
+
+\begin{corollary}[Nested global flux refresh]\label{ritz:cor-refresh}
+Suppose the original fluxes are feasible in an enriched common flux space with
+unchanged data and boundary conditions. Exact global minimum-defect
+reconstruction in that space yields output intervals contained in the original
+ones. In particular, this holds for nested fitted Raviart--Thomas spaces with
+exactly represented divergence data and consistent boundary terms.
+\end{corollary}
+
+\begin{proof}
+Differences of feasible fluxes form a common linear solenoidal space.
+Global minimization removes the orthogonal projection of each defect onto
+that space. In an orthonormal basis, this is a sequence of the updates in
+Proposition~\ref{ritz:prop-flux}; equivalently,
+$S^+=S-E_{\rm flux}$ and
+$C^+=C-(E_{\rm flux})_{\rm dual,primal}/2$.
+Each projection nests the intervals.
+\end{proof}
+
+Conforming enrichment and nested global flux refresh can therefore be composed
+without losing all-load nesting. This conclusion requires the stated common
+admissible spaces and minimizations; unrelated flux recovery procedures do not
+automatically satisfy it. Neither nesting result establishes a rate-optimal
+greedy policy or an end-to-end computational advantage.
